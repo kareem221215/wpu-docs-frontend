@@ -1,0 +1,28 @@
+name: Gitea Actions Demo
+run-name: ${{ gitea.actor }} is testing out Gitea Actions 🚀
+on:
+  push:
+    branches: [main]
+jobs:
+  Build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Build Image
+        run: |
+          docker build -t wpu-docs-frontend:latest .
+      - name: Stop Container
+        run: |
+          docker stop wpu-docs-frontend || true
+      - name: Remove Container
+        run: |
+          docker rm wpu-docs-frontend || true
+      - name: Run Container
+        run: |
+          docker run \
+            -d \
+            --name wpu-docs-frontend \
+            --restart unless-stopped \
+            -p 3015:80 \
+            wpu-docs-frontend

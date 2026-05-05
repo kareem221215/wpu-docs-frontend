@@ -11,8 +11,8 @@ export class StaffCollegeHttpService {
   readonly #baseUrl = 'http://172.25.3.20/wpu-docs/apis/staff-college';
   // readonly #baseUrl = 'http://localhost:3000/wpu-docs/apis/staff-college';
 
-  create$(formData: FormData) {
-    return this.#httpClient.post<void>(this.#baseUrl, formData, {
+  create$(data: { collegeId: number; staffId: number }) {
+    return this.#httpClient.post<void>(this.#baseUrl, data, {
       headers: {
         Authorization: `Bearer ${this.#authService.accessToken}`,
       },

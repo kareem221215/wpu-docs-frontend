@@ -1,5 +1,6 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { MessageService } from 'primeng/api';
 import { AutoComplete, AutoCompleteCompleteEvent } from 'primeng/autocomplete';
 import { Button } from 'primeng/button';
 import { DynamicDialogRef } from 'primeng/dynamicdialog';
@@ -7,6 +8,7 @@ import { IconField } from 'primeng/iconfield';
 import { InputIcon } from 'primeng/inputicon';
 import { DialogHeader } from '../../../shared/components/dialog-header/dialog-header';
 import { CollegesHttpService } from '../../http-services/colleges.http-service';
+import { StaffCollegeHttpService } from '../../http-services/staff-college.http-service';
 import { StaffHttpService } from '../../http-services/staff.http-service';
 import { ICollege } from '../../interfaces/college.interface';
 import { IStaff } from '../../interfaces/staff.interface';
@@ -19,13 +21,16 @@ import { IStaff } from '../../interfaces/staff.interface';
 export class AssignStaffForm implements OnInit {
   readonly #collegesHttpService = inject(CollegesHttpService);
   readonly #fb = inject(NonNullableFormBuilder);
+  readonly #messageService = inject(MessageService);
   readonly #ref = inject(DynamicDialogRef);
+  readonly #staffCollegeHttpService = inject(StaffCollegeHttpService);
   readonly #staffHttpService = inject(StaffHttpService);
 
   #colleges: ICollege[] = [];
 
   readonly colleges = signal<ICollege[]>([]);
   readonly staff = signal<IStaff[]>([]);
+  readonly loading = signal(false);
 
   readonly form = this.#fb.group({
     collegeId: this.#fb.control(null as unknown as number, Validators.required),
@@ -56,5 +61,28 @@ export class AssignStaffForm implements OnInit {
     });
   }
 
-  submit() {}
+  submit() {
+    this.loading.set(true);
+
+    this.#staffCollegeHttpService.create$(this.form.getRawValue()).subscribe({
+      next: () => {
+        this.loading.set(false);
+
+        this.#messageService.add({
+          closable: true,
+          severity: 'success',
+          summary: 'تم تعيين المشرف بنجاح',
+        });
+
+        this.close();
+      },
+      error: () => {
+        this.#messageService.add({
+          closable: true,
+          severity: 'error',
+          summary: 'حدث خطأ أثناء تعيين المشرف',
+        });
+      },
+    });
+  }
 }

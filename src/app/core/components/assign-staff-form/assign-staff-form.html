@@ -60,7 +60,8 @@
 
     <div class="flex justify-between">
       <p-button
-        [disabled]="form.invalid"
+        [disabled]="form.invalid || loading()"
+        [loading]="loading()"
         icon="pi pi-check"
         label="تعيين"
         size="small"

@@ -43,6 +43,14 @@ body {
   .p-card {
     @apply bg-white/80 shadow-md hover:shadow-lg hover:bg-white/95 duration-300 border border-surface;
   }
+
+  .p-dialog {
+    @apply overflow-hidden mx-4;
+
+    .p-dialog-content {
+      @apply overflow-hidden flex flex-col;
+    }
+  }
 }
 
 footer {

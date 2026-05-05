@@ -63,7 +63,7 @@ export class Staff implements OnInit {
             this.#messageService.add({
               closable: true,
               detail: `تمت ازالة المشرف ${staffCollege.staffName} من الاشراف على كلية ${staffCollege.collegeName}`,
-              severity: 'error',
+              severity: 'success',
               summary: 'تمت ازالة المشرف بنجاح',
             });
           });

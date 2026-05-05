@@ -8,3 +8,69 @@
     'Tajawal', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
     'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+body {
+  @apply bg-fixed;
+
+  background: linear-gradient(135deg, var(--color-surface-300) 0%, var(--color-primary-500) 70%);
+}
+
+@layer components {
+  .p-button {
+    @apply shadow-sm transition-all;
+
+    &:hover:not([disabled]) {
+      @apply scale-104 shadow-lg;
+    }
+  }
+
+  .section-header {
+    @apply flex items-center gap-3 text-white;
+
+    span {
+      @apply text-2xl md:text-3xl font-medium drop-shadow-md;
+    }
+
+    span.pi {
+      @apply text-surface-500;
+    }
+  }
+
+  hr {
+    @apply border-zinc-300;
+  }
+
+  .p-card {
+    @apply bg-white/80 shadow-md hover:shadow-lg hover:bg-white/95 duration-300 border border-surface;
+  }
+}
+
+footer {
+  @apply bg-primary-950;
+
+  position: relative;
+
+  &::before {
+    @apply absolute -top-px inset-0 h-1 content-[''];
+
+    background: linear-gradient(
+      90deg,
+      var(--color-primary-950),
+      var(--color-surface-500),
+      var(--color-primary-950)
+    );
+
+    background-size: 200% auto;
+
+    animation: shimmer 1.5s linear infinite;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 0% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}

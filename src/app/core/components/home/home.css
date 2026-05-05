@@ -1,0 +1,10 @@
+section {
+  display: flex;
+  gap: calc(var(--spacing) * 8);
+}
+
+.section-title {
+  font-size: var(--text-xl);
+  text-align: center;
+  font-weight: var(--font-weight-medium);
+}

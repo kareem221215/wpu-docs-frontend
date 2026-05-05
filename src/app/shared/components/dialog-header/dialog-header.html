@@ -1,0 +1,17 @@
+<div class="flex flex-col gap-4">
+  <div class="flex justify-between items-start">
+    <ng-content />
+    <button
+      (click)="close.emit()"
+      class="aspect-square"
+      outlined
+      pButton
+      severity="secondary"
+      size="small"
+    >
+      <span pButtonIcon class="pi pi-times"></span>
+    </button>
+  </div>
+
+  <hr />
+</div>

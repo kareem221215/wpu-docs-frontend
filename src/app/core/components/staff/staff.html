@@ -1,0 +1,48 @@
+<div class="flex flex-col gap-4">
+  <div class="flex flex-col gap-2">
+    <div class="flex justify-between">
+      <h2 class="section-header">
+        <span class="pi pi-book"> </span>
+        <span>المشرفين</span>
+      </h2>
+
+      <p-button
+        (click)="openAddStaffDialog()"
+        icon="pi pi-plus"
+        id="add-staff-btn"
+        label="تعيين مشرف"
+        pButton
+      />
+    </div>
+
+    <hr />
+  </div>
+
+  <div class="flex flex-col gap-4">
+    @if (staffCollegeList().length) {
+      @for (staffCollege of staffCollegeList(); track $index) {
+        <p-card [pt]="{ content: { class: 'flex gap-8 items-center' } }">
+          <div class="flex gap-1 font-medium">
+            <span>المشرف:</span>
+            <span>{{ staffCollege.staffName }}</span>
+          </div>
+          <div class="flex gap-1 font-medium grow">
+            <span>الكلية:</span>
+            <span>{{ staffCollege.collegeName }}</span>
+          </div>
+          <p-button
+            icon="pi pi-trash"
+            label="ازالة"
+            size="small"
+            severity="danger"
+            (onClick)="delete($event, staffCollege)"
+          />
+        </p-card>
+      }
+    } @else {
+      <span class="text-2xl text-center text-white font-medium drop-shadow-md"
+        >لم يتم تعيين أي مشرف حتى الآن</span
+      >
+    }
+  </div>
+</div>

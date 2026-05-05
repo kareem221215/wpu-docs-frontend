@@ -1,0 +1,46 @@
+<div class="flex flex-col gap-6 p-6">
+  <app-dialog-header (close)="close()">
+    <h2 class="text-xl font-bold leading-snug capitalize">تعيين مشرف</h2>
+  </app-dialog-header>
+
+  <form class="flex flex-col gap-6" [formGroup]="form" (ngSubmit)="submit()">
+    <p class="text-sm">
+      جميع الحقول المعلمة بالنجمة الحمراء (<sup class="text-red-500">*</sup>) الزامية
+    </p>
+
+    <div class="flex flex-col gap-1 grow">
+      <label for="collegeId">
+        <span>الكلية</span>
+        <sup class="text-red-500">*</sup>
+      </label>
+      <!-- <p-iconfield>
+        <p-inputicon class="pi pi-user" />
+        <p-autocomplete
+          [suggestions]="students()"
+          completeOnFocus
+          dropdown
+          emptyMessage="لم يتم العثور على أي كلية"
+          fluid
+          forceSelection
+          formControlName="collegeId"
+          inputId="collegeId"
+          optionLabel="name"
+          optionValue="userId"
+          placeholder="مثال: غيث الأنصاري"
+        />
+      </p-iconfield> -->
+    </div>
+
+    <hr />
+
+    <div class="flex justify-between">
+      <p-button
+        [disabled]="form.invalid"
+        icon="pi pi-check"
+        label="تعيين"
+        size="small"
+        type="submit"
+      />
+    </div>
+  </form>
+</div>

@@ -1,22 +1,59 @@
-import { Component, inject } from '@angular/core';
-import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AutoComplete, AutoCompleteCompleteEvent } from 'primeng/autocomplete';
 import { Button } from 'primeng/button';
 import { DynamicDialogRef } from 'primeng/dynamicdialog';
+import { IconField } from 'primeng/iconfield';
+import { InputIcon } from 'primeng/inputicon';
 import { DialogHeader } from '../../../shared/components/dialog-header/dialog-header';
+import { CollegesHttpService } from '../../http-services/colleges.http-service';
+import { StaffHttpService } from '../../http-services/staff.http-service';
+import { ICollege } from '../../interfaces/college.interface';
+import { IStaff } from '../../interfaces/staff.interface';
 
 @Component({
   selector: 'app-assign-staff-form',
   templateUrl: './assign-staff-form.html',
-  imports: [DialogHeader, ReactiveFormsModule, Button],
+  imports: [DialogHeader, ReactiveFormsModule, Button, IconField, InputIcon, AutoComplete],
 })
-export class AssignStaffForm {
-  readonly #ref = inject(DynamicDialogRef);
+export class AssignStaffForm implements OnInit {
+  readonly #collegesHttpService = inject(CollegesHttpService);
   readonly #fb = inject(NonNullableFormBuilder);
+  readonly #ref = inject(DynamicDialogRef);
+  readonly #staffHttpService = inject(StaffHttpService);
 
-  readonly form = this.#fb.group({});
+  #colleges: ICollege[] = [];
+
+  readonly colleges = signal<ICollege[]>([]);
+  readonly staff = signal<IStaff[]>([]);
+
+  readonly form = this.#fb.group({
+    collegeId: this.#fb.control(null as unknown as number, Validators.required),
+    staffId: this.#fb.control(null as unknown as number, Validators.required),
+  });
+
+  ngOnInit() {
+    this.#collegesHttpService.fetch$().subscribe((colleges) => {
+      this.#colleges = colleges;
+    });
+  }
 
   close() {
     this.#ref.close();
+  }
+
+  onSearchCollege({ query }: AutoCompleteCompleteEvent) {
+    this.colleges.set(
+      query
+        ? this.#colleges.filter(({ alias, name }) => alias.includes(query) || name.includes(query))
+        : [...this.#colleges],
+    );
+  }
+
+  onSearchStaff({ query }: AutoCompleteCompleteEvent) {
+    this.#staffHttpService.fetch$({ searchTxt: query, take: 5 }).subscribe(({ data }) => {
+      this.staff.set(data);
+    });
   }
 
   submit() {}

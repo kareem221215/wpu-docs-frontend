@@ -13,10 +13,11 @@
         <span>الكلية</span>
         <sup class="text-red-500">*</sup>
       </label>
-      <!-- <p-iconfield>
+      <p-iconfield>
         <p-inputicon class="pi pi-user" />
         <p-autocomplete
-          [suggestions]="students()"
+          [suggestions]="colleges()"
+          (completeMethod)="onSearchCollege($event)"
           completeOnFocus
           dropdown
           emptyMessage="لم يتم العثور على أي كلية"
@@ -25,10 +26,34 @@
           formControlName="collegeId"
           inputId="collegeId"
           optionLabel="name"
-          optionValue="userId"
-          placeholder="مثال: غيث الأنصاري"
+          optionValue="collegeId"
+          placeholder="مثال: كلية الهندسة"
         />
-      </p-iconfield> -->
+      </p-iconfield>
+    </div>
+
+    <div class="flex flex-col gap-1 grow">
+      <label for="staffId">
+        <span>المشرف</span>
+        <sup class="text-red-500">*</sup>
+      </label>
+      <p-iconfield>
+        <p-inputicon class="pi pi-user" />
+        <p-autocomplete
+          [suggestions]="staff()"
+          (completeMethod)="onSearchStaff($event)"
+          completeOnFocus
+          dropdown
+          emptyMessage="لم يتم العثور على أي مشرف"
+          fluid
+          forceSelection
+          formControlName="staffId"
+          inputId="staffId"
+          optionLabel="name"
+          optionValue="staffId"
+          placeholder="مثال: نتالي"
+        />
+      </p-iconfield>
     </div>
 
     <hr />

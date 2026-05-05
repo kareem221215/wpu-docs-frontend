@@ -22,11 +22,11 @@
     @if (staffCollegeList().length) {
       @for (staffCollege of staffCollegeList(); track $index) {
         <p-card [pt]="{ content: { class: 'flex gap-8 items-center' } }">
-          <div class="flex gap-1 font-medium">
+          <div class="flex gap-1 font-medium text-lg">
             <span>المشرف:</span>
             <span>{{ staffCollege.staffName }}</span>
           </div>
-          <div class="flex gap-1 font-medium grow">
+          <div class="flex gap-1 font-medium text-lg grow">
             <span>الكلية:</span>
             <span>{{ staffCollege.collegeName }}</span>
           </div>

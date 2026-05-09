@@ -7,10 +7,10 @@
   >
     <a routerLink="/" class="flex items-center gap-3 shrink-0 no-underline">
       <img src="/wpu-docs/watania-logo.svg" class="h-12 w-12 object-contain" />
-      <span class="font-bold text-2xl tracking-tight text-primary drop-shadow-sm">
+      <a routerLink="/" class="font-bold text-2xl tracking-tight text-primary drop-shadow-sm">
         نظام استكمال الأوراق
         <span class="hidden md:inline">- الجامعة الوطنية الخاصة</span>
-      </span>
+      </a>
     </a>
 
     <div class="flex items-center gap-3 shrink-0">
@@ -29,11 +29,11 @@
   </header>
 
   <!-- constrained wrapper for page content only -->
-  <div class="flex justify-center px-4 grow">
+  <main class="flex justify-center px-4 grow">
     <div class="max-w-300 flex flex-col w-full">
       <router-outlet class="hidden" />
     </div>
-  </div>
+  </main>
 
   <footer class="flex flex-col justify-center text-white p-12 gap-12">
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-12">

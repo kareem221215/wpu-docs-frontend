@@ -10,10 +10,10 @@ import { AssignStaffForm } from '../assign-staff-form/assign-staff-form';
 
 @Component({
   selector: 'app-staff',
-  templateUrl: './staff.html',
+  templateUrl: './staff-list.html',
   imports: [Button, Card],
 })
-export class Staff implements OnInit {
+export class StaffList implements OnInit {
   readonly #confirmationService = inject(ConfirmationService);
   readonly #dialogService = inject(DialogService);
   readonly #messageService = inject(MessageService);

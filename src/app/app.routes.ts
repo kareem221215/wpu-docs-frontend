@@ -8,7 +8,7 @@ export const routes: Routes = [
   },
   {
     path: 'staff',
-    loadComponent: () => import('./core/components/staff/staff').then((c) => c.Staff),
+    loadComponent: () => import('./core/components/staff-list/staff-list').then((c) => c.StaffList),
   },
   {
     path: 'students',

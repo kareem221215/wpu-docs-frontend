@@ -1,0 +1,35 @@
+<div class="flex flex-col gap-6 p-6 overflow-auto">
+  <app-dialog-header (close)="close()">
+    <h2 class="text-xl font-bold leading-snug capitalize">
+      طلب استكمال أوراق للطالب {{ request().studentName }}
+    </h2>
+  </app-dialog-header>
+
+  @if (request().notified) {
+    <p-message>
+      <div class="flex gap-2 items-center">
+        <span>تم تنبيه الطالب بتاريخ</span>
+        <span>{{ request().createdAt.toLocaleDateString() }}</span>
+        <span>عند الساعة</span>
+        <span>{{ request().createdAt.toLocaleTimeString() }}</span>
+      </div>
+    </p-message>
+  } @else {
+    <p-message severity="error"> لم يتم تنبيه الطالب بعد </p-message>
+  }
+
+  <div class="flex flex-col gap-4">
+    @for (doc of documents(); track $index) {
+      <div class="flex gap-4 items-center">
+        <span class="text-xl font-bold">-</span>
+        <span class="font-medium">{{ doc.name }}</span>
+        @if (doc.received) {
+          <p-badge [value]="doc.updatedAt.toLocaleDateString()" severity="success" />
+        } @else {
+          <p-button label="استلام" size="small" severity="secondary" outlined />
+        }
+      </div>
+      <hr />
+    }
+  </div>
+</div>

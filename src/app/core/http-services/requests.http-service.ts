@@ -1,9 +1,11 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
+import { map } from 'rxjs';
 import { IHttpFetchPayload } from '../../shared/interfaces/http-fetch-payload.interface';
 import { IHttpListResponse } from '../../shared/interfaces/http-list-response.interface';
 import { AuthService } from '../../shared/services/auth.service';
 import { HttpService } from '../../shared/services/http.service';
+import { IRequestDocument } from '../interfaces/request-document.interface';
 import { IRequest } from '../interfaces/request.interface';
 
 @Injectable({ providedIn: 'root' })
@@ -18,12 +20,40 @@ export class RequestsHttpService {
   fetch$(payload: IHttpFetchPayload) {
     const params = this.#httpService.fetchPayloadToParams(payload);
 
-    return this.#httpClient.get<IHttpListResponse<IRequest>>(this.#baseUrl, {
-      params,
-      headers: {
-        Authorization: `Bearer ${this.#authService.accessToken}`,
-      },
-    });
+    return this.#httpClient
+      .get<IHttpListResponse<IRequest>>(this.#baseUrl, {
+        params,
+        headers: {
+          Authorization: `Bearer ${this.#authService.accessToken}`,
+        },
+      })
+      .pipe(
+        map(({ data, total }) => ({
+          data: data.map(({ createdAt, ...request }) => ({
+            ...request,
+            createdAt: new Date(createdAt),
+          })),
+          total,
+        })),
+      );
+  }
+
+  fetchRequestDocuments$(requestId: number) {
+    return this.#httpClient
+      .get<IRequestDocument[]>(`${this.#baseUrl}/${requestId}/documents`, {
+        headers: {
+          Authorization: `Bearer ${this.#authService.accessToken}`,
+        },
+      })
+      .pipe(
+        map((documents) =>
+          documents.map(({ createdAt, updatedAt, ...document }) => ({
+            ...document,
+            createdAt: new Date(createdAt),
+            updatedAt: new Date(updatedAt),
+          })),
+        ),
+      );
   }
 
   create$(data: { studentId: number; documentIds: number[]; documentNames: string[] }) {

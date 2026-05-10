@@ -1,18 +1,20 @@
 import { Component, inject, OnInit, signal, ViewChild } from '@angular/core';
+import { Badge } from 'primeng/badge';
 import { Button } from 'primeng/button';
 import { Card } from 'primeng/card';
+import { DialogService } from 'primeng/dynamicdialog';
 import { Paginator, PaginatorState } from 'primeng/paginator';
 import { finalize } from 'rxjs';
 import { IHttpListResponse } from '../../../shared/interfaces/http-list-response.interface';
 import { RequestsHttpService } from '../../http-services/requests.http-service';
 import { IRequest } from '../../interfaces/request.interface';
-import { DialogService } from 'primeng/dynamicdialog';
 import { RequestForm } from '../request-form/request-form';
+import { RequestComponent } from '../request/request';
 
 @Component({
   selector: 'app-request-list',
   templateUrl: './request-list.html',
-  imports: [Button, Card, Paginator],
+  imports: [Button, Card, Paginator, Badge],
 })
 export class RequestList implements OnInit {
   readonly #dialogService = inject(DialogService);
@@ -67,5 +69,34 @@ export class RequestList implements OnInit {
         this.fetch();
       }
     });
+  }
+
+  openRequestViewDialog(request: IRequest) {
+    this.#dialogService.open(RequestComponent, {
+      closeOnEscape: true,
+      dismissableMask: true,
+      draggable: false,
+      resizable: false,
+      showHeader: false,
+      width: '48rem',
+      closable: true,
+      inputValues: { request },
+    });
+  }
+
+  getBadgeSeverity({ documentCount, notified, receivedDocumentCount }: IRequest) {
+    if (!notified) {
+      return 'danger';
+    }
+
+    if (!receivedDocumentCount) {
+      return 'warn';
+    }
+
+    if (documentCount !== receivedDocumentCount) {
+      return 'info';
+    }
+
+    return;
   }
 }

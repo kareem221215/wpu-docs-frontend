@@ -72,15 +72,21 @@ export class RequestList implements OnInit {
   }
 
   openRequestViewDialog(request: IRequest) {
-    this.#dialogService.open(RequestComponent, {
+    const ref = this.#dialogService.open(RequestComponent, {
       closeOnEscape: true,
       dismissableMask: true,
       draggable: false,
       resizable: false,
       showHeader: false,
       width: '48rem',
-      closable: true,
+      closable: false,
       inputValues: { request },
+    })!;
+
+    ref.onClose.subscribe((payload: boolean) => {
+      if (payload) {
+        this.fetch();
+      }
     });
   }
 

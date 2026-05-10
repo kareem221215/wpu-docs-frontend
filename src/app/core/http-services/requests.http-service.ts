@@ -56,6 +56,16 @@ export class RequestsHttpService {
       );
   }
 
+  receiveRequestDocument$(requestId: number, requestDocumentId: number) {
+    const url = [this.#baseUrl, requestId, 'documents', requestDocumentId, 'receive'].join('/');
+
+    return this.#httpClient.get<void>(url, {
+      headers: {
+        Authorization: `Bearer ${this.#authService.accessToken}`,
+      },
+    });
+  }
+
   create$(data: { studentId: number; documentIds: number[]; documentNames: string[] }) {
     return this.#httpClient.post<void>(this.#baseUrl, data, {
       headers: {

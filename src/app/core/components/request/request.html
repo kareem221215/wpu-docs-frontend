@@ -26,7 +26,13 @@
         @if (doc.received) {
           <p-badge [value]="doc.updatedAt.toLocaleDateString()" severity="success" />
         } @else {
-          <p-button label="استلام" size="small" severity="secondary" outlined />
+          <p-button
+            label="استلام"
+            size="small"
+            severity="secondary"
+            outlined
+            (onClick)="receive($event, doc)"
+          />
         }
       </div>
       <hr />

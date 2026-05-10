@@ -13,8 +13,8 @@ import { DynamicDialogRef } from 'primeng/dynamicdialog';
 import { IconField } from 'primeng/iconfield';
 import { InputIcon } from 'primeng/inputicon';
 import { InputText } from 'primeng/inputtext';
+import { Listbox } from 'primeng/listbox';
 import { MultiSelect } from 'primeng/multiselect';
-import { InputGroup } from 'primeng/inputgroup';
 import { DialogHeader } from '../../../shared/components/dialog-header/dialog-header';
 import { DocumentsHttpService } from '../../http-services/documents.http-service';
 import { RequestsHttpService } from '../../http-services/requests.http-service';
@@ -33,6 +33,7 @@ import { IStudent } from '../../interfaces/student.interface';
     MultiSelect,
     ReactiveFormsModule,
     InputText,
+    Listbox,
   ],
   styles: ':host { display: contents; }',
 })

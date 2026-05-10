@@ -18,28 +18,55 @@
     <hr />
   </div>
 
-  <div class="flex flex-col gap-4">
+  <p-table
+    (onLazyLoad)="onLazyLoad($event)"
+    [loading]="loading()"
+    [rows]="pageSize"
+    [value]="students().data"
+    dataKey="studentId"
+    lazy
+    paginator
+    rowHover
+    stripedRows
+  >
+    <ng-template #header>
+      <tr>
+        <th>الاسم</th>
+        <th>الرقم الجامعي</th>
+        <th>الكلية</th>
+        <th>رقم الهاتف</th>
+        <th></th>
+      </tr>
+    </ng-template>
+
+    <ng-template #body let-student>
+      <tr>
+        <td>{{ student.name }}</td>
+        <td>{{ student.username }}</td>
+        <td>{{ student.collegeName }}</td>
+        <td>{{ student.phone }}</td>
+        <td>
+          <p-button label="ارسال طلب" size="small" icon="pi pi-whatsapp" />
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+  <!-- <div class="flex flex-col gap-4">
     @for (student of students().data; track $index) {
       <p-card [pt]="{ content: { class: 'flex gap-8 items-center' } }">
         <div class="flex gap-2 font-medium text-lg grow items-center">
-          <!-- <span>المشرف:</span> -->
           <i class="pi pi-graduation-cap text-lg"></i>
           <span>{{ student.name }}</span>
           <span>-</span>
           <span>{{ student.username }}</span>
         </div>
-        <!-- <div class="flex gap-1 font-medium text-lg grow">
-            <span>الكلية:</span>
-            <span>{{ student.collegeName }}</span>
-          </div> -->
         <p-button icon="pi pi-eye" label="ازالة" size="small" />
-        <!-- (onClick)="delete($event, student)" -->
       </p-card>
     }
-  </div>
+  </div> -->
 
   <!-- Paginator -->
-  <div class="flex justify-center">
+  <!-- <div class="flex justify-center">
     <p-paginator
       (onPageChange)="onPageChange($event)"
       [alwaysShow]="false"
@@ -48,5 +75,5 @@
       #paginatorEl
       class="shadow-md w-fit border border-white/20"
     />
-  </div>
+  </div> -->
 </div>

@@ -1,0 +1,91 @@
+<div class="flex flex-col gap-6 p-6 overflow-auto">
+  <app-dialog-header (close)="close()">
+    <h2 class="text-xl font-bold leading-snug capitalize">انشاء طلب</h2>
+  </app-dialog-header>
+
+  <form class="flex flex-col gap-6" [formGroup]="form" (ngSubmit)="submit()">
+    <p class="text-sm">
+      جميع الحقول المعلمة بالنجمة الحمراء (<sup class="text-red-500">*</sup>) الزامية
+    </p>
+
+    <!-- Student -->
+    <div class="flex flex-col gap-1">
+      <label for="studentId">
+        <span>الطالب</span>
+        <sup class="text-red-500">*</sup>
+      </label>
+      <p-iconfield>
+        <p-inputicon class="pi pi-graduate-cap" />
+        <p-autocomplete
+          [suggestions]="students()"
+          (completeMethod)="onSearchStudent($event)"
+          completeOnFocus
+          dropdown
+          emptyMessage="لم يتم العثور على أي طالب"
+          fluid
+          forceSelection
+          formControlName="studentId"
+          inputId="studentId"
+          optionLabel="name"
+          optionValue="userId"
+          placeholder="مثال: كريم السيد سليمان"
+        />
+      </p-iconfield>
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <label for="documentIds">
+        <span>الأوراق</span>
+        <sup class="text-red-500">*</sup>
+      </label>
+      <p-multiselect
+        [options]="documents()"
+        inputId="documentIds"
+        optionLabel="name"
+        optionValue="documentId"
+        placeholder="اختر الأوراق"
+        emptyFilterMessage="لم يتم العثور على أي نوع من الأوراق"
+        formControlName="documentIds"
+        resetFilterOnHide
+        []
+      />
+      @for (control of form.controls.documentNames.controls; track $index) {
+        <div class="flex gap-1">
+          <input
+            [formControl]="control"
+            fluid
+            pInputText
+            placeholder="مثال: غير محكوم"
+            type="text"
+          />
+          <p-button
+            icon="pi pi-trash"
+            severity="danger"
+            outlined
+            (onClick)="onRemoveCustomRequest($index)"
+          />
+        </div>
+      }
+      <p-button
+        label="اضافة طلب خاص"
+        size="small"
+        outlined
+        icon="pi pi-plus-circle"
+        (onClick)="onAddCustomRequest()"
+      />
+    </div>
+
+    <hr />
+
+    <div class="flex justify-between">
+      <p-button
+        [disabled]="form.invalid || loading()"
+        [loading]="loading()"
+        icon="pi pi-save"
+        label="حفظ"
+        size="small"
+        type="submit"
+      />
+    </div>
+  </form>
+</div>

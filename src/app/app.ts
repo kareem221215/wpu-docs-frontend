@@ -1,16 +1,24 @@
 import { Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { RouterOutlet } from '@angular/router';
+import { RouterLinkWithHref, RouterOutlet } from '@angular/router';
+import { ConfirmationService, MessageService } from 'primeng/api';
 import { ButtonDirective, ButtonIcon, ButtonLabel } from 'primeng/button';
 import { ConfirmPopup } from 'primeng/confirmpopup';
+import { DialogService } from 'primeng/dynamicdialog';
 import { Toast } from 'primeng/toast';
 import { AuthService } from './shared/services/auth.service';
-import { ConfirmationService, MessageService } from 'primeng/api';
-import { DialogService } from 'primeng/dynamicdialog';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, ButtonDirective, ButtonLabel, ButtonIcon, Toast, ConfirmPopup],
+  imports: [
+    ButtonDirective,
+    ButtonIcon,
+    ButtonLabel,
+    ConfirmPopup,
+    RouterLinkWithHref,
+    RouterOutlet,
+    Toast,
+  ],
   templateUrl: './app.html',
   styleUrl: './app.css',
   providers: [MessageService, ConfirmationService, DialogService],

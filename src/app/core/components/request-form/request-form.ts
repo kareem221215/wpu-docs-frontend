@@ -1,0 +1,111 @@
+import { Component, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import {
+  FormControl,
+  NonNullableFormBuilder,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import { MessageService } from 'primeng/api';
+import { AutoComplete, AutoCompleteCompleteEvent } from 'primeng/autocomplete';
+import { Button } from 'primeng/button';
+import { DynamicDialogRef } from 'primeng/dynamicdialog';
+import { IconField } from 'primeng/iconfield';
+import { InputIcon } from 'primeng/inputicon';
+import { InputText } from 'primeng/inputtext';
+import { MultiSelect } from 'primeng/multiselect';
+import { InputGroup } from 'primeng/inputgroup';
+import { DialogHeader } from '../../../shared/components/dialog-header/dialog-header';
+import { DocumentsHttpService } from '../../http-services/documents.http-service';
+import { RequestsHttpService } from '../../http-services/requests.http-service';
+import { StudentsHttpService } from '../../http-services/students.http-service';
+import { IStudent } from '../../interfaces/student.interface';
+
+@Component({
+  selector: 'app-request-form',
+  templateUrl: './request-form.html',
+  imports: [
+    AutoComplete,
+    Button,
+    DialogHeader,
+    IconField,
+    InputIcon,
+    MultiSelect,
+    ReactiveFormsModule,
+    InputText,
+  ],
+  styles: ':host { display: contents; }',
+})
+export class RequestForm {
+  readonly #documentsHttpService = inject(DocumentsHttpService);
+  readonly #fb = inject(NonNullableFormBuilder);
+  readonly #messageService = inject(MessageService);
+  readonly #ref = inject(DynamicDialogRef);
+  readonly #requestsHttpService = inject(RequestsHttpService);
+  readonly #studentsHttpService = inject(StudentsHttpService);
+
+  readonly documents = toSignal(this.#documentsHttpService.fetch$(), {
+    initialValue: [],
+  });
+  readonly loading = signal(false);
+  readonly students = signal<IStudent[]>([]);
+
+  readonly form = this.#fb.group({
+    studentId: this.#fb.control(null as unknown as number, Validators.required),
+    documentIds: this.#fb.control<number[]>([], [Validators.required, Validators.minLength(1)]),
+    documentNames: this.#fb.array<FormControl<string>>([]),
+  });
+
+  close() {
+    this.#ref.close();
+  }
+
+  onSearchStudent({ query }: AutoCompleteCompleteEvent) {
+    this.#studentsHttpService.fetch$({ searchTxt: query, take: 5 }).subscribe(({ data }) => {
+      this.students.set(data);
+    });
+  }
+
+  onAddCustomRequest() {
+    this.form.controls.documentNames.push(this.#fb.control('', Validators.required));
+
+    this.form.controls.documentIds.clearValidators();
+    this.form.controls.documentIds.updateValueAndValidity();
+  }
+
+  onRemoveCustomRequest(index: number) {
+    this.form.controls.documentNames.removeAt(index);
+
+    if (!this.form.controls.documentNames.length) {
+      this.form.controls.documentIds.addValidators([Validators.required, Validators.minLength(1)]);
+      this.form.controls.documentIds.updateValueAndValidity();
+    }
+  }
+
+  submit() {
+    this.loading.set(true);
+
+    const formValue = this.form.getRawValue();
+
+    this.#requestsHttpService.create$(formValue).subscribe({
+      next: () => {
+        this.#messageService.add({
+          closable: true,
+          severity: 'success',
+          summary: 'تم انشاء الطلب بنجاح',
+        });
+
+        this.#ref.close(true);
+      },
+      error: () => {
+        this.loading.set(false);
+
+        this.#messageService.add({
+          closable: true,
+          severity: 'error',
+          summary: 'حدث خطأ أثناء تعيين المشرف',
+        });
+      },
+    });
+  }
+}

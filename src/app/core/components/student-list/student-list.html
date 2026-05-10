@@ -1,0 +1,52 @@
+<div class="flex flex-col gap-4">
+  <div class="flex flex-col gap-2">
+    <div class="flex justify-between">
+      <h2 class="section-header">
+        <span class="pi pi-book"> </span>
+        <span>الطلاب</span>
+      </h2>
+
+      <!-- <p-button
+        (click)="openAddStaffDialog()"
+        icon="pi pi-plus"
+        id="add-staff-btn"
+        label="تعيين مشرف"
+        pButton
+      /> -->
+    </div>
+
+    <hr />
+  </div>
+
+  <div class="flex flex-col gap-4">
+    @for (student of students().data; track $index) {
+      <p-card [pt]="{ content: { class: 'flex gap-8 items-center' } }">
+        <div class="flex gap-2 font-medium text-lg grow items-center">
+          <!-- <span>المشرف:</span> -->
+          <i class="pi pi-graduation-cap text-lg"></i>
+          <span>{{ student.name }}</span>
+          <span>-</span>
+          <span>{{ student.username }}</span>
+        </div>
+        <!-- <div class="flex gap-1 font-medium text-lg grow">
+            <span>الكلية:</span>
+            <span>{{ student.collegeName }}</span>
+          </div> -->
+        <p-button icon="pi pi-eye" label="ازالة" size="small" />
+        <!-- (onClick)="delete($event, student)" -->
+      </p-card>
+    }
+  </div>
+
+  <!-- Paginator -->
+  <div class="flex justify-center">
+    <p-paginator
+      (onPageChange)="onPageChange($event)"
+      [alwaysShow]="false"
+      [rows]="pageSize"
+      [totalRecords]="students().total"
+      #paginatorEl
+      class="shadow-md w-fit border border-white/20"
+    />
+  </div>
+</div>

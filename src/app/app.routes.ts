@@ -11,6 +11,16 @@ export const routes: Routes = [
     loadComponent: () => import('./core/components/staff/staff').then((c) => c.Staff),
   },
   {
+    path: 'students',
+    loadComponent: () =>
+      import('./core/components/student-list/student-list').then((c) => c.StudentList),
+  },
+  {
+    path: 'requests',
+    loadComponent: () =>
+      import('./core/components/request-list/request-list').then((c) => c.RequestList),
+  },
+  {
     path: '**',
     pathMatch: 'full',
     redirectTo: '/',

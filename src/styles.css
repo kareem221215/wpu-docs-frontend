@@ -51,6 +51,10 @@ body {
       @apply overflow-hidden flex flex-col;
     }
   }
+
+  .p-paginator {
+    @apply shadow-md w-fit border border-white/20 mx-auto mt-4;
+  }
 }
 
 footer {

@@ -1,8 +1,19 @@
 <div class="flex flex-col gap-4">
+  <div class="flex gap-2 p-4 shadow-md border border-white/20">
+    <a pButton routerLink="/requests">
+      <span pButtonIcon class="pi pi-list"></span>
+      <span pButtonLabel>الطلبات</span>
+    </a>
+    <a pButton routerLink="/staff" *requireRoles="adminRoles">
+      <span pButtonIcon class="pi pi-users"></span>
+      <span pButtonLabel>المشرفين</span>
+    </a>
+  </div>
+
   <div class="flex flex-col gap-2">
     <div class="flex justify-between">
       <h2 class="section-header">
-        <span class="pi pi-book"> </span>
+        <span class="pi pi-graduation-cap"> </span>
         <span>الطلاب</span>
       </h2>
 
@@ -22,13 +33,42 @@
     (onLazyLoad)="onLazyLoad($event)"
     [loading]="loading()"
     [rows]="pageSize"
+    [totalRecords]="students().total"
     [value]="students().data"
+    [pt]="{ header: { class: 'shadow-md border-white/20' } }"
     dataKey="studentId"
     lazy
     paginator
     rowHover
     stripedRows
   >
+    <ng-template #caption>
+      <div class="flex flex-col sm:flex-row gap-2">
+        <p-iconfield>
+          <p-inputicon>
+            <i class="pi pi-search"></i>
+          </p-inputicon>
+          <input
+            (input)="onSearch($event.target.value)"
+            fluid
+            pInputText
+            placeholder="بحث"
+            type="text"
+          />
+        </p-iconfield>
+
+        <p-select
+          (onChange)="onCollegeChange($event.value)"
+          [options]="colleges()"
+          *requireRoles="adminRoles"
+          optionLabel="name"
+          optionValue="collegeId"
+          placeholder="اختر كلية"
+          showClear
+        />
+      </div>
+    </ng-template>
+
     <ng-template #header>
       <tr>
         <th>الاسم</th>
@@ -46,7 +86,12 @@
         <td>{{ student.collegeName }}</td>
         <td>{{ student.phone }}</td>
         <td>
-          <p-button label="ارسال طلب" size="small" icon="pi pi-whatsapp" />
+          <p-button
+            label="ارسال طلب"
+            size="small"
+            icon="pi pi-whatsapp"
+            (onClick)="openRequestFormDialog()"
+          />
         </td>
       </tr>
     </ng-template>

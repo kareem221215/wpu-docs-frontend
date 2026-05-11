@@ -1,6 +1,9 @@
 <div class="flex flex-col gap-6 p-6 overflow-auto">
   <app-dialog-header (close)="close()">
-    <h2 class="text-xl font-bold leading-snug capitalize">انشاء طلب</h2>
+    <div class="flex items-center gap-2">
+      <i class="pi pi-send text-xl text-primary"></i>
+      <h2 class="text-xl font-bold leading-snug capitalize">انشاء طلب</h2>
+    </div>
   </app-dialog-header>
 
   <form class="flex flex-col gap-6" [formGroup]="form" (ngSubmit)="submit()">
@@ -34,50 +37,47 @@
     </div>
 
     <div class="flex flex-col gap-2">
-      <label for="documentIds">
-        <span>الأوراق</span>
+      <label>
+        <span>الوثائق</span>
         <sup class="text-red-500">*</sup>
       </label>
-      <!-- <p-multiselect
-
-        placeholder="اختر الأوراق"
-        emptyFilterMessage="لم يتم العثور على أي نوع من الأوراق"
-        resetFilterOnHide
-      /> -->
       <p-listbox
-        class="border-none shadow-none"
         [checkbox]="true"
         [multiple]="true"
         [options]="documents()"
+        [pt]="{ list: { class: 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3' } }"
+        class="border-none shadow-none"
         formControlName="documentIds"
         optionLabel="name"
         optionLabel="name"
         optionValue="documentId"
         scrollHeight="100%"
       />
-      @for (control of form.controls.documentNames.controls; track $index) {
-        <div class="flex gap-1">
-          <input
-            [formControl]="control"
-            fluid
-            pInputText
-            placeholder="مثال: غير محكوم"
-            type="text"
-          />
-          <p-button
-            icon="pi pi-trash"
-            severity="danger"
-            outlined
-            (onClick)="onRemoveCustomRequest($index)"
-          />
-        </div>
-      }
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        @for (control of form.controls.documentNames.controls; track $index) {
+          <div class="flex gap-1">
+            <input
+              [formControl]="control"
+              fluid
+              pInputText
+              placeholder="مثال: غير محكوم"
+              type="text"
+            />
+            <p-button
+              (onClick)="onRemoveCustomRequest($index)"
+              icon="pi pi-trash"
+              outlined
+              severity="danger"
+            />
+          </div>
+        }
+      </div>
       <p-button
-        label="اضافة طلب خاص"
-        size="small"
-        outlined
-        icon="pi pi-plus-circle"
         (onClick)="onAddCustomRequest()"
+        icon="pi pi-plus-circle"
+        label="اضافة طلب خاص"
+        outlined
+        size="small"
       />
     </div>
 
@@ -87,8 +87,8 @@
       <p-button
         [disabled]="form.invalid || loading()"
         [loading]="loading()"
-        icon="pi pi-save"
-        label="حفظ"
+        icon="pi pi-send"
+        label="أرسل"
         size="small"
         type="submit"
       />

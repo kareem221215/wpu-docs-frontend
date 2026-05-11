@@ -14,7 +14,6 @@ import { IconField } from 'primeng/iconfield';
 import { InputIcon } from 'primeng/inputicon';
 import { InputText } from 'primeng/inputtext';
 import { Listbox } from 'primeng/listbox';
-import { MultiSelect } from 'primeng/multiselect';
 import { DialogHeader } from '../../../shared/components/dialog-header/dialog-header';
 import { DocumentsHttpService } from '../../http-services/documents.http-service';
 import { RequestsHttpService } from '../../http-services/requests.http-service';
@@ -30,10 +29,9 @@ import { IStudent } from '../../interfaces/student.interface';
     DialogHeader,
     IconField,
     InputIcon,
-    MultiSelect,
-    ReactiveFormsModule,
     InputText,
     Listbox,
+    ReactiveFormsModule,
   ],
   styles: ':host { display: contents; }',
 })
@@ -97,6 +95,8 @@ export class RequestForm {
         });
 
         this.#ref.close(true);
+
+        return window.open('https://wa.me/963939365078?text=FUCK', '_blank');
       },
       error: () => {
         this.loading.set(false);

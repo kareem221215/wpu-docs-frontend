@@ -15,8 +15,12 @@ export class StudentsHttpService {
   readonly #baseUrl = 'http://172.25.3.20/wpu-docs/apis/students';
   // readonly #baseUrl = 'http://localhost:3000/wpu-users/apis/students';
 
-  fetch$(payload: IHttpFetchPayload) {
-    const params = this.#httpService.fetchPayloadToParams(payload);
+  fetch$(payload: IHttpFetchPayload & { collegeIds?: number[] }) {
+    let params = this.#httpService.fetchPayloadToParams(payload);
+
+    if (payload.collegeIds) {
+      params = params.append('collegeIds', payload.collegeIds.join(','));
+    }
 
     return this.#httpClient.get<IHttpListResponse<IStudent>>(this.#baseUrl, {
       params,

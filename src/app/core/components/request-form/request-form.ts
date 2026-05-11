@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, input, OnInit, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import {
   FormControl,
@@ -35,13 +35,15 @@ import { IStudent } from '../../interfaces/student.interface';
   ],
   styles: ':host { display: contents; }',
 })
-export class RequestForm {
+export class RequestForm implements OnInit {
   readonly #documentsHttpService = inject(DocumentsHttpService);
   readonly #fb = inject(NonNullableFormBuilder);
   readonly #messageService = inject(MessageService);
   readonly #ref = inject(DynamicDialogRef);
   readonly #requestsHttpService = inject(RequestsHttpService);
   readonly #studentsHttpService = inject(StudentsHttpService);
+
+  readonly student = input<IStudent | null>(null);
 
   readonly documents = toSignal(this.#documentsHttpService.fetch$(), {
     initialValue: [],
@@ -54,6 +56,14 @@ export class RequestForm {
     documentIds: this.#fb.control<number[]>([], [Validators.required, Validators.minLength(1)]),
     documentNames: this.#fb.array<FormControl<string>>([]),
   });
+
+  ngOnInit(): void {
+    const student = this.student();
+
+    if (student) {
+      this.form.controls.studentId.setValue(student.userId);
+    }
+  }
 
   close() {
     this.#ref.close();

@@ -74,8 +74,8 @@ export class StudentList {
       });
   }
 
-  openRequestFormDialog() {
-    const ref = this.#dialogService.open(RequestForm, {
+  openRequestFormDialog(student: IStudent) {
+    this.#dialogService.open(RequestForm, {
       closeOnEscape: true,
       dismissableMask: true,
       draggable: false,
@@ -83,13 +83,8 @@ export class StudentList {
       showHeader: false,
       width: '48rem',
       closable: false,
-    })!;
-
-    // ref.onClose.subscribe((payload: boolean) => {
-    //   if (payload) {
-    //     this.fetch();
-    //   }
-    // });
+      inputValues: { student },
+    });
   }
 
   onSearch(searchTxt: string) {

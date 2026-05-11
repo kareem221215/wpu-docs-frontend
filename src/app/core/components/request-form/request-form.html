@@ -2,7 +2,12 @@
   <app-dialog-header (close)="close()">
     <div class="flex items-center gap-2">
       <i class="pi pi-send text-xl text-primary"></i>
-      <h2 class="text-xl font-bold leading-snug capitalize">انشاء طلب</h2>
+      <h2 class="text-xl font-bold leading-snug capitalize">
+        <span>ارسال طلب</span>
+        @if (student()) {
+          <span>&nbsp;للطالب {{ student()!.name }}</span>
+        }
+      </h2>
     </div>
   </app-dialog-header>
 
@@ -12,29 +17,31 @@
     </p>
 
     <!-- Student -->
-    <div class="flex flex-col gap-1">
-      <label for="studentId">
-        <span>الطالب</span>
-        <sup class="text-red-500">*</sup>
-      </label>
-      <p-iconfield>
-        <p-inputicon class="pi pi-graduate-cap" />
-        <p-autocomplete
-          [suggestions]="students()"
-          (completeMethod)="onSearchStudent($event)"
-          completeOnFocus
-          dropdown
-          emptyMessage="لم يتم العثور على أي طالب"
-          fluid
-          forceSelection
-          formControlName="studentId"
-          inputId="studentId"
-          optionLabel="name"
-          optionValue="userId"
-          placeholder="مثال: كريم السيد سليمان"
-        />
-      </p-iconfield>
-    </div>
+    @if (!student()) {
+      <div class="flex flex-col gap-1">
+        <label for="studentId">
+          <span>الطالب</span>
+          <sup class="text-red-500">*</sup>
+        </label>
+        <p-iconfield>
+          <p-inputicon class="pi pi-graduate-cap" />
+          <p-autocomplete
+            [suggestions]="students()"
+            (completeMethod)="onSearchStudent($event)"
+            completeOnFocus
+            dropdown
+            emptyMessage="لم يتم العثور على أي طالب"
+            fluid
+            forceSelection
+            formControlName="studentId"
+            inputId="studentId"
+            optionLabel="name"
+            optionValue="userId"
+            placeholder="مثال: كريم السيد سليمان"
+          />
+        </p-iconfield>
+      </div>
+    }
 
     <div class="flex flex-col gap-2">
       <label>

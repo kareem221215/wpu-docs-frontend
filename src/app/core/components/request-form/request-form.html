@@ -26,8 +26,9 @@
         <p-iconfield>
           <p-inputicon class="pi pi-graduate-cap" />
           <p-autocomplete
-            [suggestions]="students()"
             (completeMethod)="onSearchStudent($event)"
+            (onSelect)="onSelectStudent($event.value)"
+            [suggestions]="students()"
             completeOnFocus
             dropdown
             emptyMessage="لم يتم العثور على أي طالب"

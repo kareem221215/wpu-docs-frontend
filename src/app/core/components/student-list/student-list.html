@@ -35,7 +35,10 @@
     [rows]="pageSize"
     [totalRecords]="students().total"
     [value]="students().data"
-    [pt]="{ header: { class: 'shadow-md border-white/20' } }"
+    [pt]="{
+      tableContainer: { class: 'shadow-md' },
+      header: { class: 'shadow-md border-white/20' },
+    }"
     dataKey="studentId"
     lazy
     paginator

@@ -17,8 +17,16 @@ export class RequestsHttpService {
   readonly #baseUrl = 'http://172.25.3.20/wpu-docs/apis/requests';
   // readonly #baseUrl = 'http://localhost:3000/wpu-docs/apis/requests';
 
-  fetch$(payload: IHttpFetchPayload) {
-    const params = this.#httpService.fetchPayloadToParams(payload);
+  fetch$(payload: IHttpFetchPayload & { collegeIds?: number[]; studentIds?: number[] }) {
+    let params = this.#httpService.fetchPayloadToParams(payload);
+
+    if (payload.collegeIds) {
+      params = params.append('collegeIds', payload.collegeIds.join(','));
+    }
+
+    if (payload.studentIds) {
+      params = params.append('studentIds', payload.studentIds.join(','));
+    }
 
     return this.#httpClient
       .get<IHttpListResponse<IRequest>>(this.#baseUrl, {
@@ -59,11 +67,15 @@ export class RequestsHttpService {
   receiveRequestDocument$(requestId: number, requestDocumentId: number) {
     const url = [this.#baseUrl, requestId, 'documents', requestDocumentId, 'receive'].join('/');
 
-    return this.#httpClient.get<void>(url, {
-      headers: {
-        Authorization: `Bearer ${this.#authService.accessToken}`,
+    return this.#httpClient.post<void>(
+      url,
+      {},
+      {
+        headers: {
+          Authorization: `Bearer ${this.#authService.accessToken}`,
+        },
       },
-    });
+    );
   }
 
   create$(data: { studentId: number; documentIds: number[]; documentNames: string[] }) {

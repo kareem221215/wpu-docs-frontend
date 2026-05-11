@@ -44,6 +44,7 @@ export class StudentList {
 
   readonly loading = signal(true);
   readonly students = signal<IHttpListResponse<IStudent>>({ data: [], total: 0 });
+
   readonly colleges = toSignal(this.#collegesHttpService.fetch$(), { initialValue: [] });
 
   readonly #search = {

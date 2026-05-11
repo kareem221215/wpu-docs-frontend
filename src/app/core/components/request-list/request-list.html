@@ -5,19 +5,98 @@
         <span class="pi pi-book"> </span>
         <span>الطلبات</span>
       </h2>
-
-      <p-button
-        (click)="openRequestFormDialog()"
-        icon="pi pi-plus"
-        id="create-request-btn"
-        label="انشاء طلب"
-        pButton
-      />
     </div>
 
     <hr />
   </div>
-  <p-card [pt]="{ content: 'flex justify-between flex-col lg:flex-row' }">
+  <p-table
+    (onLazyLoad)="onLazyLoad($event)"
+    [loading]="loading()"
+    [pt]="{
+      tableContainer: { class: 'shadow-md' },
+      header: { class: 'shadow-md border-white/20' },
+    }"
+    [rows]="pageSize"
+    [totalRecords]="requests().total"
+    [value]="requests().data"
+    dataKey="requestId"
+    lazy
+    paginator
+    rowHover
+    stripedRows
+  >
+    <ng-template #emptymessage>
+      <tr>
+        <td colspan="5" class="text-center">لم يتم العثور على أي طلب.</td>
+      </tr>
+    </ng-template>
+
+    <ng-template #caption>
+      <div class="flex flex-col sm:flex-row gap-2">
+        <p-select
+          (onChange)="onCollegeChange($event.value)"
+          [options]="colleges()"
+          *requireRoles="adminRoles"
+          optionLabel="name"
+          optionValue="collegeId"
+          placeholder="اختر كلية"
+          showClear
+        />
+
+        <p-iconfield>
+          <p-inputicon class="pi pi-graduate-cap" />
+          <p-autocomplete
+            (completeMethod)="onSearchStudent($event)"
+            (onClear)="onClearStudent()"
+            (onSelect)="onSelectStudent($event.value)"
+            [suggestions]="students()"
+            completeOnFocus
+            dropdown
+            emptyMessage="لم يتم العثور على أي طالب"
+            fluid
+            forceSelection
+            formControlName="studentId"
+            inputId="studentId"
+            optionLabel="name"
+            optionValue="userId"
+            placeholder="مثال: كريم السيد سليمان"
+            showClear
+          />
+        </p-iconfield>
+      </div>
+    </ng-template>
+
+    <ng-template #header>
+      <tr>
+        <th>الطالب</th>
+        <th>الكلية</th>
+        <th>عدد الأوراق المطلوبة</th>
+        <th>تاريخ الاضافة</th>
+        <th></th>
+      </tr>
+    </ng-template>
+
+    <ng-template #body let-request>
+      <tr>
+        <td>{{ request.studentName }}</td>
+        <td>{{ request.collegeName }}</td>
+        <td>{{ request.documentCount }}</td>
+        <td class="font-mono">
+          {{ request.createdAt.toLocaleDateString() }} -
+          {{ request.createdAt.toLocaleTimeString() }}
+        </td>
+        <td>
+          <p-button
+            label="عرض"
+            size="small"
+            icon="pi pi-eye"
+            (onClick)="openRequestViewDialog(request)"
+          />
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+  <!-- <p-card [pt]="{ content: 'flex justify-between flex-col lg:flex-row' }">
     <div class="flex gap-2 items-center">
       <p-badge severity="danger" />
       <span>لم يتم تنبيه الطالب بعد</span>
@@ -70,12 +149,18 @@
             severity="secondary"
             size="small"
           />
+          <p-button
+            (onClick)="openRequestViewDialog(request)"
+            icon="pi pi-eye"
+            label="استلام"
+            severity="secondary"
+            size="small"
+          />
         </div>
       </p-card>
     }
   </div>
 
-  <!-- Paginator -->
   <div class="flex justify-center">
     <p-paginator
       (onPageChange)="onPageChange($event)"
@@ -85,5 +170,5 @@
       #paginatorEl
       class="shadow-md w-fit border border-white/20"
     />
-  </div>
+  </div> -->
 </div>

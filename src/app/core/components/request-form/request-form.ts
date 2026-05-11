@@ -57,11 +57,15 @@ export class RequestForm implements OnInit {
     documentNames: this.#fb.array<FormControl<string>>([]),
   });
 
+  #phone: string | null = null;
+
   ngOnInit(): void {
     const student = this.student();
 
     if (student) {
       this.form.controls.studentId.setValue(student.userId);
+
+      this.#phone = student.phone;
     }
   }
 
@@ -91,6 +95,10 @@ export class RequestForm implements OnInit {
     }
   }
 
+  onSelectStudent(student: IStudent) {
+    this.#phone = student.phone;
+  }
+
   submit() {
     this.loading.set(true);
 
@@ -106,7 +114,9 @@ export class RequestForm implements OnInit {
 
         this.#ref.close(true);
 
-        return window.open('https://wa.me/963939365078?text=FUCK', '_blank');
+        if (this.#phone) {
+          window.open('https://wa.me/963939365078?text=FUCK', '_blank');
+        }
       },
       error: () => {
         this.loading.set(false);

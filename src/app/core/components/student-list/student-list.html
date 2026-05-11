@@ -74,10 +74,30 @@
 
     <ng-template #header>
       <tr>
-        <th>الاسم</th>
-        <th>الرقم الجامعي</th>
-        <th>الكلية</th>
-        <th>رقم الهاتف</th>
+        <th>
+          <div class="flex items-center gap-2">
+            <i class="pi pi-graduation-cap"></i>
+            <span>الاسم</span>
+          </div>
+        </th>
+        <th>
+          <div class="flex items-center gap-2">
+            <i class="pi pi-tags"></i>
+            <span>الرقم الجامعي </span>
+          </div>
+        </th>
+        <th>
+          <div class="flex items-center gap-2">
+            <i class="pi pi-building"></i>
+            <span>الكلية</span>
+          </div>
+        </th>
+        <th>
+          <div class="flex items-center gap-2">
+            <i class="pi pi-phone"></i>
+            <span>رقم الهاتف</span>
+          </div>
+        </th>
         <th></th>
       </tr>
     </ng-template>
@@ -85,9 +105,9 @@
     <ng-template #body let-student>
       <tr>
         <td>{{ student.name }}</td>
-        <td>{{ student.username }}</td>
+        <td class="font-mono">{{ student.username }}</td>
         <td>{{ student.collegeName }}</td>
-        <td>{{ student.phone }}</td>
+        <td class="font-mono">{{ student.phone }}</td>
         <td>
           <p-button
             label="ارسال طلب"

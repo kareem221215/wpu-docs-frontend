@@ -5,7 +5,16 @@
     </h2>
   </app-dialog-header>
 
-  @if (request().notified) {
+  @if (request().archived) {
+    <p-message>
+      <div class="flex gap-2 items-center">
+        <span>تم استكمال جميع الوثائق</span>
+      </div>
+    </p-message>
+  } @else {
+    <p-message severity="error"> بانتظار استكمال الوثائق </p-message>
+  }
+  <!-- @if (request().notified) {
     <p-message>
       <div class="flex gap-2 items-center">
         <span>تم تنبيه الطالب بتاريخ</span>
@@ -16,14 +25,15 @@
     </p-message>
   } @else {
     <p-message severity="error"> لم يتم تنبيه الطالب بعد </p-message>
-  }
+  } -->
 
-  <div class="flex flex-col gap-4">
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
     @for (doc of documents(); track $index) {
-      <div class="flex gap-4 items-center">
-        <span class="text-xl font-bold">-</span>
-        <span class="font-medium">{{ doc.name }}</span>
-        @if (doc.received) {
+      <div class="flex flex-col gap-2">
+        <div class="flex gap-4 items-center">
+          <span class="text-xl font-bold">-</span>
+          <span class="font-medium">{{ doc.name }}</span>
+          <!-- @if (doc.received) {
           <p-badge [value]="doc.updatedAt.toLocaleDateString()" severity="success" />
         } @else {
           <p-button
@@ -33,9 +43,10 @@
             outlined
             (onClick)="receive($event, doc)"
           />
-        }
+        } -->
+        </div>
+        <hr />
       </div>
-      <hr />
     }
   </div>
 </div>

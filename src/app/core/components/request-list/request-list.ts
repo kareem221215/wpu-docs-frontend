@@ -1,11 +1,13 @@
 import { Component, inject, signal, ViewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
+import { ConfirmationService, MessageService } from 'primeng/api';
 import { AutoComplete, AutoCompleteCompleteEvent } from 'primeng/autocomplete';
-import { Button } from 'primeng/button';
+import { Button, ButtonDirective, ButtonIcon, ButtonLabel } from 'primeng/button';
 import { DialogService } from 'primeng/dynamicdialog';
 import { IconField } from 'primeng/iconfield';
 import { InputIcon } from 'primeng/inputicon';
-import { Paginator, PaginatorState } from 'primeng/paginator';
+import { Paginator } from 'primeng/paginator';
 import { Select } from 'primeng/select';
 import { TableLazyLoadEvent, TableModule } from 'primeng/table';
 import { finalize } from 'rxjs';
@@ -17,17 +19,30 @@ import { RequestsHttpService } from '../../http-services/requests.http-service';
 import { StudentsHttpService } from '../../http-services/students.http-service';
 import { IRequest } from '../../interfaces/request.interface';
 import { IStudent } from '../../interfaces/student.interface';
-import { RequestForm } from '../request-form/request-form';
 import { RequestComponent } from '../request/request';
 
 @Component({
   selector: 'app-request-list',
   templateUrl: './request-list.html',
-  imports: [Button, TableModule, Select, RequireRolesDirective, IconField, InputIcon, AutoComplete],
+  imports: [
+    AutoComplete,
+    Button,
+    ButtonDirective,
+    ButtonIcon,
+    ButtonLabel,
+    IconField,
+    InputIcon,
+    RequireRolesDirective,
+    RouterLink,
+    Select,
+    TableModule,
+  ],
 })
 export class RequestList {
   readonly #collegesHttpService = inject(CollegesHttpService);
+  readonly #confirmationService = inject(ConfirmationService);
   readonly #dialogService = inject(DialogService);
+  readonly #messageService = inject(MessageService);
   readonly #requestsHttpService = inject(RequestsHttpService);
   readonly #studentsHttpService = inject(StudentsHttpService);
 
@@ -50,29 +65,29 @@ export class RequestList {
     take: this.pageSize,
   };
 
-  onPageChange({ page }: PaginatorState) {
-    this.currentPage.set(page ?? 0);
+  // onPageChange({ page }: PaginatorState) {
+  //   this.currentPage.set(page ?? 0);
 
-    this.fetch();
-  }
+  //   this.fetch();
+  // }
 
-  openRequestFormDialog() {
-    const ref = this.#dialogService.open(RequestForm, {
-      closeOnEscape: true,
-      dismissableMask: true,
-      draggable: false,
-      resizable: false,
-      showHeader: false,
-      width: '48rem',
-      closable: false,
-    })!;
+  // openRequestFormDialog() {
+  //   const ref = this.#dialogService.open(RequestForm, {
+  //     closeOnEscape: true,
+  //     dismissableMask: true,
+  //     draggable: false,
+  //     resizable: false,
+  //     showHeader: false,
+  //     width: '48rem',
+  //     closable: false,
+  //   })!;
 
-    ref.onClose.subscribe((payload: boolean) => {
-      if (payload) {
-        this.fetch();
-      }
-    });
-  }
+  //   ref.onClose.subscribe((payload: boolean) => {
+  //     if (payload) {
+  //       this.fetch();
+  //     }
+  //   });
+  // }
 
   openRequestViewDialog(request: IRequest) {
     const ref = this.#dialogService.open(RequestComponent, {
@@ -93,21 +108,21 @@ export class RequestList {
     });
   }
 
-  getBadgeSeverity({ documentCount, notified, receivedDocumentCount }: IRequest) {
-    if (!notified) {
-      return 'danger';
-    }
+  // getBadgeSeverity({ documentCount, notified, receivedDocumentCount }: IRequest) {
+  //   if (!notified) {
+  //     return 'danger';
+  //   }
 
-    if (!receivedDocumentCount) {
-      return 'warn';
-    }
+  //   if (!receivedDocumentCount) {
+  //     return 'warn';
+  //   }
 
-    if (documentCount !== receivedDocumentCount) {
-      return 'info';
-    }
+  //   if (documentCount !== receivedDocumentCount) {
+  //     return 'info';
+  //   }
 
-    return;
-  }
+  //   return;
+  // }
 
   onLazyLoad({ first }: TableLazyLoadEvent) {
     this.#search.skip = first || 0;
@@ -143,8 +158,8 @@ export class RequestList {
     });
   }
 
-  onSelectStudent(student: IStudent) {
-    this.#search.studentIds = student ? [student.userId] : undefined;
+  onSelectStudent({ userId }: IStudent) {
+    this.#search.studentIds = userId ? [userId] : undefined;
     this.#search.skip = 0;
 
     this.fetch();
@@ -155,5 +170,33 @@ export class RequestList {
     this.#search.skip = 0;
 
     this.fetch();
+  }
+
+  archive(evt: MouseEvent, request: IRequest) {
+    this.#confirmationService.confirm({
+      acceptLabel: 'نعم',
+      rejectLabel: 'لا',
+      message: `هل أنت متأكد من أرشفة الطلب؟`,
+      icon: 'pi pi-exclamation-circle',
+      target: evt.target as EventTarget,
+      rejectButtonProps: {
+        severity: 'secondary',
+      },
+      acceptButtonProps: {
+        severity: 'danger',
+      },
+      accept: () => {
+        this.#requestsHttpService.receiveRequestDocuments$(request.requestId).subscribe(() => {
+          this.fetch();
+
+          this.#messageService.add({
+            closable: true,
+            detail: `تمت أرشفة الطلب بنجاح`,
+            severity: 'success',
+            summary: 'نجاح',
+          });
+        });
+      },
+    });
   }
 }

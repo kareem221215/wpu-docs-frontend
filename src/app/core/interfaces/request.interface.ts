@@ -1,4 +1,5 @@
 export interface IRequest {
+  readonly archived: boolean;
   readonly collegeId: number;
   readonly collegeName: string;
   readonly createdAt: Date;

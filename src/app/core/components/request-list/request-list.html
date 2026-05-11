@@ -5,6 +5,11 @@
         <span class="pi pi-book"> </span>
         <span>الطلبات</span>
       </h2>
+
+      <a pButton severity="secondary" routerLink="/">
+        <span pButtonLabel>رجوع</span>
+        <span pButtonIcon class="pi pi-chevron-left"></span>
+      </a>
     </div>
 
     <hr />
@@ -27,7 +32,7 @@
   >
     <ng-template #emptymessage>
       <tr>
-        <td colspan="5" class="text-center">لم يتم العثور على أي طلب.</td>
+        <td colspan="6" class="text-center">لم يتم العثور على أي طلب.</td>
       </tr>
     </ng-template>
 
@@ -68,30 +73,82 @@
 
     <ng-template #header>
       <tr>
-        <th>الطالب</th>
-        <th>الكلية</th>
-        <th>عدد الأوراق المطلوبة</th>
-        <th>تاريخ الاضافة</th>
-        <th></th>
+        <th>
+          <div class="flex gap-2 items-center">
+            <i class="pi pi-graduation-cap"></i>
+            الطالب
+          </div>
+        </th>
+        <th>
+          <div class="flex gap-2 items-center">
+            <i class="pi pi-building"></i>
+            الكلية
+          </div>
+        </th>
+        <th>
+          <div class="flex gap-2 items-center">
+            <i class="pi pi-question"></i>
+            الحالة
+          </div>
+        </th>
+        <th class="text-nowrap">
+          <div class="flex gap-2 items-center">
+            <i class="pi pi-exclamation-triangle"></i>
+            عدد الوثائق المطلوبة
+          </div>
+        </th>
+
+        <th>
+          <div class="flex gap-2 items-center justify-center">
+            <i class="pi pi-calendar"></i>
+            تاريخ الاضافة
+          </div>
+        </th>
+        <th class="text-center"><i class="pi pi-bolt"></i></th>
       </tr>
     </ng-template>
 
     <ng-template #body let-request>
       <tr>
-        <td>{{ request.studentName }}</td>
-        <td>{{ request.collegeName }}</td>
-        <td>{{ request.documentCount }}</td>
-        <td class="font-mono">
+        <td class="text-nowrap">
+          {{ request.studentName }}
+        </td>
+        <td class="text-nowrap">
+          {{ request.collegeName }}
+        </td>
+        @if (request.archived) {
+          <td class="text-zinc-500 text-nowrap">
+            <div class="flex gap-2 items-center">
+              <i class="pi pi-folder"></i>
+              مؤرشف
+            </div>
+          </td>
+        } @else {
+          <td class="text-orange-700 text-nowrap">
+            <div class="flex gap-2 items-center">
+              <i class="pi pi-hourglass"></i>
+              قيد الانتظار
+            </div>
+          </td>
+        }
+        <td class="font-mono text-nowrap text-center">{{ request.documentCount }}</td>
+        <td class="font-mono text-nowrap">
           {{ request.createdAt.toLocaleDateString() }} -
           {{ request.createdAt.toLocaleTimeString() }}
         </td>
         <td>
-          <p-button
-            label="عرض"
-            size="small"
-            icon="pi pi-eye"
-            (onClick)="openRequestViewDialog(request)"
-          />
+          <div class="flex gap-2">
+            <button pButton size="small" (click)="openRequestViewDialog(request)">
+              <span pButtonIcon class="pi pi-eye"></span>
+              <span pButtonLabel>عرض</span>
+            </button>
+            @if (!request.archived) {
+              <button pButton size="small" severity="secondary" (click)="archive($event, request)">
+                <span pButtonIcon class="pi pi-folder"></span>
+                <span pButtonLabel>أرشفة</span>
+              </button>
+            }
+          </div>
         </td>
       </tr>
     </ng-template>

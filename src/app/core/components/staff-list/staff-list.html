@@ -6,13 +6,18 @@
         <span>المشرفين</span>
       </h2>
 
-      <p-button
-        (click)="openAddStaffDialog()"
-        icon="pi pi-plus"
-        id="add-staff-btn"
-        label="تعيين مشرف"
-        pButton
-      />
+      <div class="flex gap-2">
+        <p-button
+          (click)="openAddStaffDialog()"
+          icon="pi pi-plus"
+          id="add-staff-btn"
+          label="تعيين مشرف"
+        />
+        <a pButton severity="secondary" routerLink="/">
+          <span pButtonIcon class="pi pi-chevron-left"></span>
+          <span pButtonLabel>رجوع</span>
+        </a>
+      </div>
     </div>
 
     <hr />

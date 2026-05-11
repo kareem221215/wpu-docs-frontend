@@ -1,17 +1,18 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { ConfirmationService, MessageService } from 'primeng/api';
-import { Button } from 'primeng/button';
+import { Button, ButtonDirective, ButtonLabel, ButtonIcon } from 'primeng/button';
 import { Card } from 'primeng/card';
 import { finalize } from 'rxjs';
 import { StaffCollegeHttpService } from '../../http-services/staff-college.http-service';
 import { IStaffCollege } from '../../interfaces/staff-college.interface';
 import { DialogService } from 'primeng/dynamicdialog';
 import { AssignStaffForm } from '../assign-staff-form/assign-staff-form';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-staff',
   templateUrl: './staff-list.html',
-  imports: [Button, Card],
+  imports: [Button, Card, ButtonDirective, ButtonLabel, ButtonIcon, RouterLink],
 })
 export class StaffList implements OnInit {
   readonly #confirmationService = inject(ConfirmationService);

@@ -1,9 +1,8 @@
 import { Component, inject, signal, ViewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { AutoComplete, AutoCompleteCompleteEvent } from 'primeng/autocomplete';
-import { Button, ButtonDirective, ButtonIcon, ButtonLabel } from 'primeng/button';
+import { ButtonDirective, ButtonIcon, ButtonLabel } from 'primeng/button';
 import { DialogService } from 'primeng/dynamicdialog';
 import { IconField } from 'primeng/iconfield';
 import { InputIcon } from 'primeng/inputicon';
@@ -26,14 +25,12 @@ import { RequestComponent } from '../request/request';
   templateUrl: './request-list.html',
   imports: [
     AutoComplete,
-    Button,
     ButtonDirective,
     ButtonIcon,
     ButtonLabel,
     IconField,
     InputIcon,
     RequireRolesDirective,
-    RouterLink,
     Select,
     TableModule,
   ],

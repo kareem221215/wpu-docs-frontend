@@ -1,0 +1,18 @@
+<div class="flex flex-col gap-4">
+  <div class="flex flex-col sm:flex-row gap-2 p-4 shadow-md border border-white/20">
+    <a pButton routerLink="/students">
+      <span pButtonIcon class="pi pi-graduation-cap"></span>
+      <span pButtonLabel>الطلاب</span>
+    </a>
+    <a pButton routerLink="/requests">
+      <span pButtonIcon class="pi pi-list"></span>
+      <span pButtonLabel>الطلبات</span>
+    </a>
+    <a pButton routerLink="/staff" *requireRoles="adminRoles">
+      <span pButtonIcon class="pi pi-users"></span>
+      <span pButtonLabel>المشرفين</span>
+    </a>
+  </div>
+
+  <router-outlet />
+</div>

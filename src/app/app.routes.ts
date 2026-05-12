@@ -5,6 +5,7 @@ export const routes: Routes = [
   {
     path: '',
     canActivate: [authGuard(true)],
+    loadComponent: () => import('./core/components/shell/shell').then((c) => c.Shell),
     children: [
       {
         path: '',

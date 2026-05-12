@@ -1,7 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
-import { Button, ButtonDirective, ButtonIcon, ButtonLabel } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { DialogService } from 'primeng/dynamicdialog';
 import { IconField } from 'primeng/iconfield';
 import { InputIcon } from 'primeng/inputicon';
@@ -20,19 +19,8 @@ import { RequestForm } from '../request-form/request-form';
 @Component({
   selector: 'app-student-list',
   templateUrl: './student-list.html',
-  imports: [
-    Button,
-    ButtonDirective,
-    ButtonIcon,
-    ButtonLabel,
-    IconField,
-    InputIcon,
-    InputText,
-    RequireRolesDirective,
-    RouterLink,
-    Select,
-    TableModule,
-  ],
+  imports: [Button, IconField, InputIcon, InputText, RequireRolesDirective, Select, TableModule],
+  styles: ':host { display: contents; }',
 })
 export class StudentList {
   readonly #collegesHttpService = inject(CollegesHttpService);

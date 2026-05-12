@@ -1,7 +1,5 @@
 import { Component, computed, inject, input, OnInit, signal } from '@angular/core';
 import { ConfirmationService, MessageService } from 'primeng/api';
-import { Badge } from 'primeng/badge';
-import { Button } from 'primeng/button';
 import { DynamicDialogRef } from 'primeng/dynamicdialog';
 import { Message } from 'primeng/message';
 import { DialogHeader } from '../../../shared/components/dialog-header/dialog-header';
@@ -12,7 +10,7 @@ import { IRequest } from '../../interfaces/request.interface';
 @Component({
   selector: 'app-request',
   templateUrl: './request.html',
-  imports: [DialogHeader, Message, Button, Badge],
+  imports: [DialogHeader, Message],
   styles: ':host { display: contents; }',
 })
 export class RequestComponent implements OnInit {

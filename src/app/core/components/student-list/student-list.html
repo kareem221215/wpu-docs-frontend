@@ -31,7 +31,6 @@
   lazy
   paginator
   rowHover
-  stripedRows
 >
   <ng-template #caption>
     <div class="flex flex-col sm:flex-row gap-2">
@@ -69,7 +68,7 @@
         </div>
       </th>
       <th>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center justify-center gap-2">
           <i class="pi pi-tags"></i>
           <span>الرقم الجامعي </span>
         </div>
@@ -81,26 +80,29 @@
         </div>
       </th>
       <th>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center justify-center gap-2">
           <i class="pi pi-phone"></i>
           <span>رقم الهاتف</span>
         </div>
       </th>
-      <th></th>
+      <th class="text-center w-1">
+        <i class="pi pi-bolt"></i>
+      </th>
     </tr>
   </ng-template>
 
   <ng-template #body let-student>
     <tr>
       <td>{{ student.name }}</td>
-      <td class="font-mono">{{ student.username }}</td>
+      <td class="font-mono text-center">{{ student.username }}</td>
       <td>{{ student.collegeName }}</td>
-      <td class="font-mono">{{ student.phone }}</td>
-      <td>
+      <td class="font-mono text-center">{{ student.phone }}</td>
+      <td class="text-nowrap">
         <p-button
           label="ارسال طلب"
           size="small"
           icon="pi pi-whatsapp"
+          severity="secondary"
           (onClick)="openRequestFormDialog(student)"
         />
       </td>

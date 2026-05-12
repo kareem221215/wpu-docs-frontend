@@ -17,10 +17,10 @@ body {
 
 @layer components {
   .p-button {
-    @apply shadow-sm transition-all;
+    @apply shadow-sm ease-out transition-all;
 
     &:hover:not([disabled]) {
-      @apply scale-104 shadow-lg;
+      @apply scale-104 shadow-lg ease-in;
     }
   }
 
@@ -54,6 +54,30 @@ body {
 
   .p-paginator {
     @apply shadow-md w-fit border border-white/20 mx-auto mt-4;
+  }
+
+  .p-datatable {
+    .p-datatable-header {
+      @apply bg-white/10;
+    }
+
+    .p-datatable-thead {
+      & > tr {
+        & > th {
+          @apply bg-white/30 text-white text-shadow-md;
+
+          & .pi {
+            @apply text-primary-500;
+          }
+        }
+      }
+    }
+
+    .p-datatable-tbody {
+      & > tr {
+        @apply bg-white/10 text-white/90 text-shadow-md;
+      }
+    }
   }
 }
 

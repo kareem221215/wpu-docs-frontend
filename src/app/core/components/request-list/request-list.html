@@ -99,7 +99,7 @@
             تاريخ الاضافة
           </div>
         </th>
-        <th class="text-center"><i class="pi pi-bolt"></i></th>
+        <th class="text-center w-1"><i class="pi pi-bolt"></i></th>
       </tr>
     </ng-template>
 
@@ -112,14 +112,14 @@
           {{ request.collegeName }}
         </td>
         @if (request.archived) {
-          <td class="text-zinc-500 text-nowrap">
+          <td class="text-green-800 text-nowrap">
             <div class="flex gap-2 items-center">
               <i class="pi pi-folder"></i>
               مؤرشف
             </div>
           </td>
         } @else {
-          <td class="text-orange-700 text-nowrap">
+          <td class="text-red-600 text-nowrap">
             <div class="flex gap-2 items-center">
               <i class="pi pi-hourglass"></i>
               قيد الانتظار
@@ -127,13 +127,18 @@
           </td>
         }
         <td class="font-mono text-nowrap text-center">{{ request.documentCount }}</td>
-        <td class="font-mono text-nowrap">
+        <td class="font-mono text-nowrap text-center">
           {{ request.createdAt.toLocaleDateString() }} -
           {{ request.createdAt.toLocaleTimeString() }}
         </td>
         <td>
           <div class="flex gap-2">
-            <button pButton size="small" (click)="openRequestViewDialog(request)">
+            <button
+              (click)="openRequestViewDialog(request)"
+              pButton
+              severity="secondary"
+              size="small"
+            >
               <span pButtonIcon class="pi pi-eye"></span>
               <span pButtonLabel>عرض</span>
             </button>

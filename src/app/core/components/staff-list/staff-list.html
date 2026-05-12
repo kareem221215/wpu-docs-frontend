@@ -18,13 +18,13 @@
   <hr />
 </div>
 
-<p-table
-  [value]="staffCollegeList()"
-  [pt]="{
-    tableContainer: { class: 'shadow-md' },
-    header: { class: 'shadow-md border-white/20' },
-  }"
->
+<p-table [value]="staffCollegeList()">
+  <ng-template #emptymessage>
+    <tr>
+      <td colspan="6" class="text-center">لم يتم تعيين أي مشرف.</td>
+    </tr>
+  </ng-template>
+
   <ng-template #header>
     <tr>
       <th>

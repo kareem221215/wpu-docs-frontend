@@ -12,6 +12,7 @@ import { AssignStaffForm } from '../assign-staff-form/assign-staff-form';
   selector: 'app-staff',
   templateUrl: './staff-list.html',
   imports: [Button, TableModule],
+  styles: ':host { display: contents; }',
 })
 export class StaffList implements OnInit {
   readonly #confirmationService = inject(ConfirmationService);

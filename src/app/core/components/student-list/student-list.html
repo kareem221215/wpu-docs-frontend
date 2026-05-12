@@ -4,14 +4,6 @@
       <span class="pi pi-graduation-cap"> </span>
       <span>الطلاب</span>
     </h2>
-
-    <!-- <p-button
-        (click)="openAddStaffDialog()"
-        icon="pi pi-plus"
-        id="add-staff-btn"
-        label="تعيين مشرف"
-        pButton
-      /> -->
   </div>
 
   <hr />
@@ -23,14 +15,9 @@
   [rows]="pageSize"
   [totalRecords]="students().total"
   [value]="students().data"
-  [pt]="{
-    tableContainer: { class: 'shadow-md' },
-    header: { class: 'shadow-md border-white/20' },
-  }"
   dataKey="studentId"
   lazy
   paginator
-  rowHover
 >
   <ng-template #caption>
     <div class="flex flex-col sm:flex-row gap-2">

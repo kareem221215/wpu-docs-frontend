@@ -58,7 +58,11 @@ body {
 
   .p-datatable {
     .p-datatable-header {
-      @apply bg-white/10;
+      @apply bg-white/10 shadow-md shadow-zinc-500;
+    }
+
+    .p-datatable-table-container {
+      @apply shadow-md shadow-zinc-500;
     }
 
     .p-datatable-thead {
@@ -66,7 +70,7 @@ body {
         & > th {
           @apply bg-white/30 text-white text-shadow-md;
 
-          & .pi {
+          .pi {
             @apply text-primary-500;
           }
         }

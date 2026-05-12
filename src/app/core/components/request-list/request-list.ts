@@ -23,6 +23,7 @@ import { RequestComponent } from '../request/request';
 @Component({
   selector: 'app-request-list',
   templateUrl: './request-list.html',
+  styles: ':host { display: contents; }',
   imports: [
     AutoComplete,
     ButtonDirective,
@@ -62,30 +63,6 @@ export class RequestList {
     take: this.pageSize,
   };
 
-  // onPageChange({ page }: PaginatorState) {
-  //   this.currentPage.set(page ?? 0);
-
-  //   this.fetch();
-  // }
-
-  // openRequestFormDialog() {
-  //   const ref = this.#dialogService.open(RequestForm, {
-  //     closeOnEscape: true,
-  //     dismissableMask: true,
-  //     draggable: false,
-  //     resizable: false,
-  //     showHeader: false,
-  //     width: '48rem',
-  //     closable: false,
-  //   })!;
-
-  //   ref.onClose.subscribe((payload: boolean) => {
-  //     if (payload) {
-  //       this.fetch();
-  //     }
-  //   });
-  // }
-
   openRequestViewDialog(request: IRequest) {
     const ref = this.#dialogService.open(RequestComponent, {
       closeOnEscape: true,
@@ -104,22 +81,6 @@ export class RequestList {
       }
     });
   }
-
-  // getBadgeSeverity({ documentCount, notified, receivedDocumentCount }: IRequest) {
-  //   if (!notified) {
-  //     return 'danger';
-  //   }
-
-  //   if (!receivedDocumentCount) {
-  //     return 'warn';
-  //   }
-
-  //   if (documentCount !== receivedDocumentCount) {
-  //     return 'info';
-  //   }
-
-  //   return;
-  // }
 
   onLazyLoad({ first }: TableLazyLoadEvent) {
     this.#search.skip = first || 0;

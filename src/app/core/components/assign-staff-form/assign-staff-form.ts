@@ -6,6 +6,7 @@ import { Button } from 'primeng/button';
 import { DynamicDialogRef } from 'primeng/dynamicdialog';
 import { IconField } from 'primeng/iconfield';
 import { InputIcon } from 'primeng/inputicon';
+import { finalize } from 'rxjs';
 import { DialogHeader } from '../../../shared/components/dialog-header/dialog-header';
 import { CollegesHttpService } from '../../http-services/colleges.http-service';
 import { StaffCollegeHttpService } from '../../http-services/staff-college.http-service';
@@ -64,25 +65,30 @@ export class AssignStaffForm implements OnInit {
   submit() {
     this.loading.set(true);
 
-    this.#staffCollegeHttpService.create$(this.form.getRawValue()).subscribe({
-      next: () => {
-        this.loading.set(false);
+    this.#staffCollegeHttpService
+      .create$(this.form.getRawValue())
+      .pipe(
+        finalize(() => {
+          this.loading.set(false);
+        }),
+      )
+      .subscribe({
+        next: () => {
+          this.#messageService.add({
+            closable: true,
+            severity: 'success',
+            summary: 'تم تعيين المشرف بنجاح',
+          });
 
-        this.#messageService.add({
-          closable: true,
-          severity: 'success',
-          summary: 'تم تعيين المشرف بنجاح',
-        });
-
-        this.close();
-      },
-      error: () => {
-        this.#messageService.add({
-          closable: true,
-          severity: 'error',
-          summary: 'حدث خطأ أثناء تعيين المشرف',
-        });
-      },
-    });
+          this.close();
+        },
+        error: () => {
+          this.#messageService.add({
+            closable: true,
+            severity: 'error',
+            summary: 'حدث خطأ أثناء تعيين المشرف',
+          });
+        },
+      });
   }
 }

@@ -23,6 +23,10 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./core/components/request-list/request-list').then((c) => c.RequestList),
       },
+      {
+        path: 'stats',
+        loadComponent: () => import('./core/components/stats/stats').then((c) => c.Stats),
+      },
     ],
   },
   {

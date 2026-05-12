@@ -108,8 +108,9 @@ export class RequestForm implements OnInit {
       next: () => {
         this.#messageService.add({
           closable: true,
+          detail: 'تم ارسال الطلب بنجاح',
           severity: 'success',
-          summary: 'تم انشاء الطلب بنجاح',
+          summary: 'نجاح',
         });
 
         this.#ref.close(true);
@@ -123,8 +124,9 @@ export class RequestForm implements OnInit {
 
         this.#messageService.add({
           closable: true,
+          detail: 'حدث خطأ أثناء تعيين المشرف',
           severity: 'error',
-          summary: 'حدث خطأ أثناء تعيين المشرف',
+          summary: 'خطأ',
         });
       },
     });

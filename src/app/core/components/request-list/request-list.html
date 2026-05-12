@@ -1,159 +1,159 @@
-<div class="flex flex-col gap-4">
-  <div class="flex flex-col gap-2">
-    <div class="flex justify-between">
-      <h2 class="section-header">
-        <span class="pi pi-book"> </span>
-        <span>الطلبات</span>
-      </h2>
-    </div>
-
-    <hr />
+<div class="flex flex-col gap-2">
+  <div class="flex justify-between">
+    <h2 class="section-header">
+      <span class="pi pi-book"> </span>
+      <span>الطلبات</span>
+    </h2>
   </div>
-  <p-table
-    (onLazyLoad)="onLazyLoad($event)"
-    [loading]="loading()"
-    [pt]="{
-      tableContainer: { class: 'shadow-md' },
-      header: { class: 'shadow-md border-white/20' },
-    }"
-    [rows]="pageSize"
-    [totalRecords]="requests().total"
-    [value]="requests().data"
-    dataKey="requestId"
-    lazy
-    paginator
-    rowHover
-    stripedRows
-  >
-    <ng-template #emptymessage>
-      <tr>
-        <td colspan="6" class="text-center">لم يتم العثور على أي طلب.</td>
-      </tr>
-    </ng-template>
 
-    <ng-template #caption>
-      <div class="flex flex-col sm:flex-row gap-2">
-        <p-select
-          (onChange)="onCollegeChange($event.value)"
-          [options]="colleges()"
-          *requireRoles="adminRoles"
+  <hr />
+</div>
+
+<p-table
+  (onLazyLoad)="onLazyLoad($event)"
+  [loading]="loading()"
+  [pt]="{
+    tableContainer: { class: 'shadow-md' },
+    header: { class: 'shadow-md border-white/20' },
+  }"
+  [rows]="pageSize"
+  [totalRecords]="requests().total"
+  [value]="requests().data"
+  dataKey="requestId"
+  lazy
+  paginator
+  rowHover
+  stripedRows
+>
+  <ng-template #emptymessage>
+    <tr>
+      <td colspan="6" class="text-center">لم يتم العثور على أي طلب.</td>
+    </tr>
+  </ng-template>
+
+  <ng-template #caption>
+    <div class="flex flex-col sm:flex-row gap-2">
+      <p-select
+        (onChange)="onCollegeChange($event.value)"
+        [options]="colleges()"
+        *requireRoles="adminRoles"
+        optionLabel="name"
+        optionValue="collegeId"
+        placeholder="اختر كلية"
+        showClear
+      />
+
+      <p-iconfield>
+        <p-inputicon class="pi pi-graduate-cap" />
+        <p-autocomplete
+          (completeMethod)="onSearchStudent($event)"
+          (onClear)="onClearStudent()"
+          (onSelect)="onSelectStudent($event.value)"
+          [suggestions]="students()"
+          completeOnFocus
+          dropdown
+          emptyMessage="لم يتم العثور على أي طالب"
+          fluid
+          forceSelection
+          formControlName="studentId"
+          inputId="studentId"
           optionLabel="name"
-          optionValue="collegeId"
-          placeholder="اختر كلية"
+          optionValue="userId"
+          placeholder="مثال: كريم السيد سليمان"
           showClear
         />
+      </p-iconfield>
+    </div>
+  </ng-template>
 
-        <p-iconfield>
-          <p-inputicon class="pi pi-graduate-cap" />
-          <p-autocomplete
-            (completeMethod)="onSearchStudent($event)"
-            (onClear)="onClearStudent()"
-            (onSelect)="onSelectStudent($event.value)"
-            [suggestions]="students()"
-            completeOnFocus
-            dropdown
-            emptyMessage="لم يتم العثور على أي طالب"
-            fluid
-            forceSelection
-            formControlName="studentId"
-            inputId="studentId"
-            optionLabel="name"
-            optionValue="userId"
-            placeholder="مثال: كريم السيد سليمان"
-            showClear
-          />
-        </p-iconfield>
-      </div>
-    </ng-template>
+  <ng-template #header>
+    <tr>
+      <th>
+        <div class="flex gap-2 items-center">
+          <i class="pi pi-graduation-cap"></i>
+          الطالب
+        </div>
+      </th>
+      <th>
+        <div class="flex gap-2 items-center">
+          <i class="pi pi-building"></i>
+          الكلية
+        </div>
+      </th>
+      <th>
+        <div class="flex gap-2 items-center">
+          <i class="pi pi-question"></i>
+          الحالة
+        </div>
+      </th>
+      <th class="text-nowrap">
+        <div class="flex gap-2 items-center">
+          <i class="pi pi-exclamation-triangle"></i>
+          عدد الوثائق المطلوبة
+        </div>
+      </th>
 
-    <ng-template #header>
-      <tr>
-        <th>
-          <div class="flex gap-2 items-center">
-            <i class="pi pi-graduation-cap"></i>
-            الطالب
-          </div>
-        </th>
-        <th>
-          <div class="flex gap-2 items-center">
-            <i class="pi pi-building"></i>
-            الكلية
-          </div>
-        </th>
-        <th>
-          <div class="flex gap-2 items-center">
-            <i class="pi pi-question"></i>
-            الحالة
-          </div>
-        </th>
-        <th class="text-nowrap">
-          <div class="flex gap-2 items-center">
-            <i class="pi pi-exclamation-triangle"></i>
-            عدد الوثائق المطلوبة
-          </div>
-        </th>
+      <th>
+        <div class="flex gap-2 items-center justify-center">
+          <i class="pi pi-calendar"></i>
+          تاريخ الاضافة
+        </div>
+      </th>
+      <th class="text-center w-1"><i class="pi pi-bolt"></i></th>
+    </tr>
+  </ng-template>
 
-        <th>
-          <div class="flex gap-2 items-center justify-center">
-            <i class="pi pi-calendar"></i>
-            تاريخ الاضافة
+  <ng-template #body let-request>
+    <tr>
+      <td class="text-nowrap">
+        {{ request.studentName }}
+      </td>
+      <td class="text-nowrap">
+        {{ request.collegeName }}
+      </td>
+      @if (request.archived) {
+        <td class="text-green-800 text-nowrap">
+          <div class="flex gap-2 items-center">
+            <i class="pi pi-folder"></i>
+            مؤرشف
           </div>
-        </th>
-        <th class="text-center w-1"><i class="pi pi-bolt"></i></th>
-      </tr>
-    </ng-template>
-
-    <ng-template #body let-request>
-      <tr>
-        <td class="text-nowrap">
-          {{ request.studentName }}
         </td>
-        <td class="text-nowrap">
-          {{ request.collegeName }}
+      } @else {
+        <td class="text-red-600 text-nowrap">
+          <div class="flex gap-2 items-center">
+            <i class="pi pi-hourglass"></i>
+            قيد الانتظار
+          </div>
         </td>
-        @if (request.archived) {
-          <td class="text-green-800 text-nowrap">
-            <div class="flex gap-2 items-center">
-              <i class="pi pi-folder"></i>
-              مؤرشف
-            </div>
-          </td>
-        } @else {
-          <td class="text-red-600 text-nowrap">
-            <div class="flex gap-2 items-center">
-              <i class="pi pi-hourglass"></i>
-              قيد الانتظار
-            </div>
-          </td>
-        }
-        <td class="font-mono text-nowrap text-center">{{ request.documentCount }}</td>
-        <td class="font-mono text-nowrap text-center">
-          {{ request.createdAt.toLocaleDateString() }} -
-          {{ request.createdAt.toLocaleTimeString() }}
-        </td>
-        <td>
-          <div class="flex gap-2">
-            <button
-              (click)="openRequestViewDialog(request)"
-              pButton
-              severity="secondary"
-              size="small"
-            >
-              <span pButtonIcon class="pi pi-eye"></span>
-              <span pButtonLabel>عرض</span>
+      }
+      <td class="font-mono text-nowrap text-center">{{ request.documentCount }}</td>
+      <td class="font-mono text-nowrap text-center">
+        {{ request.createdAt.toLocaleDateString() }} -
+        {{ request.createdAt.toLocaleTimeString() }}
+      </td>
+      <td>
+        <div class="flex gap-2">
+          <button
+            (click)="openRequestViewDialog(request)"
+            pButton
+            severity="secondary"
+            size="small"
+          >
+            <span pButtonIcon class="pi pi-eye"></span>
+            <span pButtonLabel>عرض</span>
+          </button>
+          @if (!request.archived) {
+            <button pButton size="small" severity="secondary" (click)="archive($event, request)">
+              <span pButtonIcon class="pi pi-folder"></span>
+              <span pButtonLabel>أرشفة</span>
             </button>
-            @if (!request.archived) {
-              <button pButton size="small" severity="secondary" (click)="archive($event, request)">
-                <span pButtonIcon class="pi pi-folder"></span>
-                <span pButtonLabel>أرشفة</span>
-              </button>
-            }
-          </div>
-        </td>
-      </tr>
-    </ng-template>
-  </p-table>
-  <!-- <p-card [pt]="{ content: 'flex justify-between flex-col lg:flex-row' }">
+          }
+        </div>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>
+<!-- <p-card [pt]="{ content: 'flex justify-between flex-col lg:flex-row' }">
     <div class="flex gap-2 items-center">
       <p-badge severity="danger" />
       <span>لم يتم تنبيه الطالب بعد</span>
@@ -228,4 +228,3 @@
       class="shadow-md w-fit border border-white/20"
     />
   </div> -->
-</div>

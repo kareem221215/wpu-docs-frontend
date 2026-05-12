@@ -1,8 +1,8 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { Button } from 'primeng/button';
-import { Card } from 'primeng/card';
 import { DialogService } from 'primeng/dynamicdialog';
+import { TableModule } from 'primeng/table';
 import { finalize } from 'rxjs';
 import { StaffCollegeHttpService } from '../../http-services/staff-college.http-service';
 import { IStaffCollege } from '../../interfaces/staff-college.interface';
@@ -11,7 +11,7 @@ import { AssignStaffForm } from '../assign-staff-form/assign-staff-form';
 @Component({
   selector: 'app-staff',
   templateUrl: './staff-list.html',
-  imports: [Button, Card],
+  imports: [Button, TableModule],
 })
 export class StaffList implements OnInit {
   readonly #confirmationService = inject(ConfirmationService);
@@ -45,7 +45,7 @@ export class StaffList implements OnInit {
     this.#confirmationService.confirm({
       acceptLabel: 'نعم',
       rejectLabel: 'لا',
-      message: `هل تود ازالة المشرف ${staffCollege.staffName}؟`,
+      message: `هل تود عزل المشرف ${staffCollege.staffName}؟`,
       icon: 'pi pi-exclamation-circle',
       target: evt.target as EventTarget,
       rejectButtonProps: {
@@ -62,9 +62,9 @@ export class StaffList implements OnInit {
 
             this.#messageService.add({
               closable: true,
-              detail: `تمت ازالة المشرف ${staffCollege.staffName} من الاشراف على كلية ${staffCollege.collegeName}`,
+              detail: `تم عزل المشرف ${staffCollege.staffName} من الاشراف على كلية ${staffCollege.collegeName}`,
               severity: 'success',
-              summary: 'تمت ازالة المشرف بنجاح',
+              summary: 'نجاح',
             });
           });
       },

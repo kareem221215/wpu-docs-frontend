@@ -76,8 +76,9 @@ export class AssignStaffForm implements OnInit {
         next: () => {
           this.#messageService.add({
             closable: true,
+            detail: 'تم تعيين المشرف بنجاح',
             severity: 'success',
-            summary: 'تم تعيين المشرف بنجاح',
+            summary: 'نجاح',
           });
 
           this.close();
@@ -85,8 +86,9 @@ export class AssignStaffForm implements OnInit {
         error: () => {
           this.#messageService.add({
             closable: true,
+            detail: 'حدث خطأ أثناء تعيين المشرف',
             severity: 'error',
-            summary: 'حدث خطأ أثناء تعيين المشرف',
+            summary: 'خطأ',
           });
         },
       });

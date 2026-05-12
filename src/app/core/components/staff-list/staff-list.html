@@ -1,49 +1,63 @@
-<div class="flex flex-col gap-4">
-  <div class="flex flex-col gap-2">
-    <div class="flex justify-between">
-      <h2 class="section-header">
-        <span class="pi pi-book"> </span>
-        <span>المشرفين</span>
-      </h2>
+<div class="flex flex-col gap-2">
+  <div class="flex justify-between">
+    <h2 class="section-header">
+      <span class="pi pi-book"> </span>
+      <span>المشرفين</span>
+    </h2>
 
-      <div class="flex gap-2">
-        <p-button
-          (click)="openAddStaffDialog()"
-          icon="pi pi-plus"
-          id="add-staff-btn"
-          label="تعيين مشرف"
-        />
-      </div>
+    <div class="flex gap-2">
+      <p-button
+        (click)="openAddStaffDialog()"
+        icon="pi pi-plus"
+        id="add-staff-btn"
+        label="تعيين مشرف"
+      />
     </div>
-
-    <hr />
   </div>
 
-  <div class="flex flex-col gap-4">
-    @if (staffCollegeList().length) {
-      @for (staffCollege of staffCollegeList(); track $index) {
-        <p-card [pt]="{ content: { class: 'flex gap-8 items-center' } }">
-          <div class="flex gap-1 font-medium text-lg">
-            <span>المشرف:</span>
-            <span>{{ staffCollege.staffName }}</span>
-          </div>
-          <div class="flex gap-1 font-medium text-lg grow">
-            <span>الكلية:</span>
-            <span>{{ staffCollege.collegeName }}</span>
-          </div>
-          <p-button
-            icon="pi pi-trash"
-            label="ازالة"
-            size="small"
-            severity="danger"
-            (onClick)="delete($event, staffCollege)"
-          />
-        </p-card>
-      }
-    } @else {
-      <span class="text-2xl text-center text-white font-medium drop-shadow-md"
-        >لم يتم تعيين أي مشرف حتى الآن</span
-      >
-    }
-  </div>
+  <hr />
 </div>
+
+<p-table
+  [value]="staffCollegeList()"
+  [pt]="{
+    tableContainer: { class: 'shadow-md' },
+    header: { class: 'shadow-md border-white/20' },
+  }"
+>
+  <ng-template #header>
+    <tr>
+      <th>
+        <div class="flex items-center gap-2">
+          <i class="pi pi-user"></i>
+          <span>المشرف</span>
+        </div>
+      </th>
+      <th>
+        <div class="flex items-center gap-2">
+          <i class="pi pi-building"></i>
+          <span>الكلية</span>
+        </div>
+      </th>
+      <th class="text-center w-1">
+        <i class="pi pi-bolt"></i>
+      </th>
+    </tr>
+  </ng-template>
+
+  <ng-template #body let-staffCollege>
+    <tr>
+      <td>{{ staffCollege.staffName }}</td>
+      <td>{{ staffCollege.collegeName }}</td>
+      <td class="text-nowrap">
+        <p-button
+          label="عزل"
+          size="small"
+          icon="pi pi-trash"
+          severity="danger"
+          (onClick)="delete($event, staffCollege)"
+        />
+      </td>
+    </tr>
+  </ng-template>
+</p-table>

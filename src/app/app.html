@@ -1,7 +1,7 @@
 <p-toast position="top-left" class="top-20!" />
 <p-confirmpopup />
 
-<div class="flex flex-col min-h-full gap-8 sm:gap-16">
+<div class="flex flex-col min-h-screen gap-8 sm:gap-16 w-full">
   <header
     class="sticky z-2 top-0 bg-white/95 border-b-2 border-surface shadow-sm p-4 flex gap-4 items-center justify-between"
   >
@@ -29,10 +29,8 @@
   </header>
 
   <!-- constrained wrapper for page content only -->
-  <main class="flex justify-center px-4 grow">
-    <div class="max-w-300 flex flex-col w-full">
-      <router-outlet class="hidden" />
-    </div>
+  <main class="flex flex-col justify-start max-w-300 w-full px-4 grow mx-auto">
+    <router-outlet class="hidden" />
   </main>
 
   <footer class="flex flex-col justify-center text-white p-12 gap-12">

@@ -20,7 +20,7 @@ import { AuthService } from './shared/services/auth.service';
     Toast,
   ],
   templateUrl: './app.html',
-  styleUrl: './app.css',
+  styles: ':host { display: contents; }',
   providers: [MessageService, ConfirmationService, DialogService],
 })
 export class App {

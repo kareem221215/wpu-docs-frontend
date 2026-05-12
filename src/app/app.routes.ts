@@ -1,20 +1,33 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './shared/guards/auth.guard';
 
 export const routes: Routes = [
   {
     path: '',
-    pathMatch: 'full',
-    loadComponent: () =>
-      import('./core/components/student-list/student-list').then((c) => c.StudentList),
+    canActivate: [authGuard(true)],
+    children: [
+      {
+        path: '',
+        pathMatch: 'full',
+        loadComponent: () =>
+          import('./core/components/student-list/student-list').then((c) => c.StudentList),
+      },
+      {
+        path: 'staff',
+        loadComponent: () =>
+          import('./core/components/staff-list/staff-list').then((c) => c.StaffList),
+      },
+      {
+        path: 'requests',
+        loadComponent: () =>
+          import('./core/components/request-list/request-list').then((c) => c.RequestList),
+      },
+    ],
   },
   {
-    path: 'staff',
-    loadComponent: () => import('./core/components/staff-list/staff-list').then((c) => c.StaffList),
-  },
-  {
-    path: 'requests',
-    loadComponent: () =>
-      import('./core/components/request-list/request-list').then((c) => c.RequestList),
+    path: 'login',
+    canActivate: [authGuard(false)],
+    loadComponent: () => import('./core/components/login/login').then((c) => c.Login),
   },
   {
     path: '**',

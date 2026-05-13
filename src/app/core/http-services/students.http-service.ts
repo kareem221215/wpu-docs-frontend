@@ -13,7 +13,7 @@ export class StudentsHttpService {
   readonly #httpService = inject(HttpService);
 
   readonly #baseUrl = 'http://172.25.3.20/wpu-docs/apis/students';
-  // readonly #baseUrl = 'http://localhost:3000/wpu-users/apis/students';
+  // readonly #baseUrl = 'http://localhost:3000/wpu-docs/apis/students';
 
   fetch$(payload: IHttpFetchPayload & { collegeIds?: number[] }) {
     let params = this.#httpService.fetchPayloadToParams(payload);

@@ -8,10 +8,12 @@
       <span pButtonIcon class="pi pi-list"></span>
       <span pButtonLabel>الطلبات</span>
     </a>
-    <a pButton routerLink="/staff" *requireRoles="adminRoles">
-      <span pButtonIcon class="pi pi-users"></span>
-      <span pButtonLabel>المشرفين</span>
-    </a>
+    @if (isAdmin()) {
+      <a pButton routerLink="/staff">
+        <span pButtonIcon class="pi pi-users"></span>
+        <span pButtonLabel>المشرفين</span>
+      </a>
+    }
     <a pButton routerLink="/stats">
       <span pButtonIcon class="pi pi-users"></span>
       <span pButtonLabel>احصائيات</span>

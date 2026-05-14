@@ -8,9 +8,8 @@ import { InputText } from 'primeng/inputtext';
 import { Select } from 'primeng/select';
 import { TableLazyLoadEvent, TableModule } from 'primeng/table';
 import { finalize } from 'rxjs';
-import { RequireRolesDirective } from '../../../shared/directives/require-roles/require-roles.directive';
-import { UserRoleEnum } from '../../../shared/enums/user-role.enum';
 import { IHttpListResponse } from '../../../shared/interfaces/http-list-response.interface';
+import { AuthService } from '../../../shared/services/auth.service';
 import { CollegesHttpService } from '../../http-services/colleges.http-service';
 import { StudentsHttpService } from '../../http-services/students.http-service';
 import { IStudent } from '../../interfaces/student.interface';
@@ -19,16 +18,17 @@ import { RequestForm } from '../request-form/request-form';
 @Component({
   selector: 'app-student-list',
   templateUrl: './student-list.html',
-  imports: [Button, IconField, InputIcon, InputText, RequireRolesDirective, Select, TableModule],
+  imports: [Button, IconField, InputIcon, InputText, Select, TableModule],
   styles: ':host { display: contents; }',
 })
 export class StudentList {
+  readonly #authService = inject(AuthService);
   readonly #collegesHttpService = inject(CollegesHttpService);
   readonly #dialogService = inject(DialogService);
   readonly #studentsHttpService = inject(StudentsHttpService);
 
   readonly pageSize = 8;
-  readonly adminRoles = [UserRoleEnum.ADMIN, UserRoleEnum.DOCS_ADMIN];
+  readonly isAdmin = toSignal(this.#authService.isAdmin$);
 
   readonly loading = signal(true);
   readonly students = signal<IHttpListResponse<IStudent>>({ data: [], total: 0 });

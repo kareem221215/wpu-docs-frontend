@@ -7,8 +7,9 @@ import {
   inject,
   input,
 } from '@angular/core';
-import { AuthService } from '../../services/auth.service';
 import { Subscription } from 'rxjs';
+import { UserRoleEnum } from '../../enums/user-role.enum';
+import { AuthService } from '../../services/auth.service';
 
 @Directive({
   selector: '[requireRoles]',
@@ -18,7 +19,7 @@ export class RequireRolesDirective implements OnInit, OnDestroy {
   readonly #templateRef = inject(TemplateRef);
   readonly #viewContainerRef = inject(ViewContainerRef);
 
-  readonly requireRoles = input.required<string[]>();
+  readonly requireRoles = input.required<readonly UserRoleEnum[]>();
 
   #subscription!: Subscription;
 

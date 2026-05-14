@@ -10,9 +10,8 @@ import { Paginator } from 'primeng/paginator';
 import { Select } from 'primeng/select';
 import { TableLazyLoadEvent, TableModule } from 'primeng/table';
 import { finalize } from 'rxjs';
-import { RequireRolesDirective } from '../../../shared/directives/require-roles/require-roles.directive';
-import { UserRoleEnum } from '../../../shared/enums/user-role.enum';
 import { IHttpListResponse } from '../../../shared/interfaces/http-list-response.interface';
+import { AuthService } from '../../../shared/services/auth.service';
 import { CollegesHttpService } from '../../http-services/colleges.http-service';
 import { RequestsHttpService } from '../../http-services/requests.http-service';
 import { StudentsHttpService } from '../../http-services/students.http-service';
@@ -31,12 +30,12 @@ import { RequestComponent } from '../request/request';
     ButtonLabel,
     IconField,
     InputIcon,
-    RequireRolesDirective,
     Select,
     TableModule,
   ],
 })
 export class RequestList {
+  readonly #authService = inject(AuthService);
   readonly #collegesHttpService = inject(CollegesHttpService);
   readonly #confirmationService = inject(ConfirmationService);
   readonly #dialogService = inject(DialogService);
@@ -44,7 +43,7 @@ export class RequestList {
   readonly #requestsHttpService = inject(RequestsHttpService);
   readonly #studentsHttpService = inject(StudentsHttpService);
 
-  readonly adminRoles = [UserRoleEnum.ADMIN, UserRoleEnum.DOCS_ADMIN];
+  readonly isAdmin = toSignal(this.#authService.isAdmin$);
   readonly pageSize = 8;
 
   readonly currentPage = signal(0);

@@ -34,15 +34,16 @@
         />
       </p-iconfield>
 
-      <p-select
-        (onChange)="onCollegeChange($event.value)"
-        [options]="colleges()"
-        *requireRoles="adminRoles"
-        optionLabel="name"
-        optionValue="collegeId"
-        placeholder="اختر كلية"
-        showClear
-      />
+      @if (isAdmin()) {
+        <p-select
+          (onChange)="onCollegeChange($event.value)"
+          [options]="colleges()"
+          optionLabel="name"
+          optionValue="collegeId"
+          placeholder="اختر كلية"
+          showClear
+        />
+      }
     </div>
   </ng-template>
 

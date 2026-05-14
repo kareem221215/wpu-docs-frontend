@@ -27,15 +27,16 @@
 
   <ng-template #caption>
     <div class="flex flex-col sm:flex-row gap-2">
-      <p-select
-        (onChange)="onCollegeChange($event.value)"
-        [options]="colleges()"
-        *requireRoles="adminRoles"
-        optionLabel="name"
-        optionValue="collegeId"
-        placeholder="اختر كلية"
-        showClear
-      />
+      @if (isAdmin()) {
+        <p-select
+          (onChange)="onCollegeChange($event.value)"
+          [options]="colleges()"
+          optionLabel="name"
+          optionValue="collegeId"
+          placeholder="اختر كلية"
+          showClear
+        />
+      }
 
       <p-iconfield>
         <p-inputicon class="pi pi-graduate-cap" />

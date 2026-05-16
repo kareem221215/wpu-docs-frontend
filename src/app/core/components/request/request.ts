@@ -29,11 +29,13 @@ export class RequestComponent implements OnInit {
   readonly student = signal<IStudent | null>(null);
 
   ngOnInit(): void {
-    this.#requestsHttpService.fetchRequestDocuments$(this.request().requestId).subscribe((docs) => {
+    const request = this.request();
+
+    this.#requestsHttpService.fetchRequestDocuments$(request.requestId).subscribe((docs) => {
       this.documents.set(docs);
     });
 
-    this.#studentsHttpService.fetchById$(this.request().studentId).subscribe((student) => {
+    this.#studentsHttpService.fetchById$(request.studentId).subscribe((student) => {
       this.student.set(student);
     });
   }

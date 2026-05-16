@@ -1,11 +1,13 @@
-import { Component, computed, inject, input, OnInit, signal } from '@angular/core';
+import { Component, inject, input, OnInit, signal } from '@angular/core';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { DynamicDialogRef } from 'primeng/dynamicdialog';
 import { Message } from 'primeng/message';
 import { DialogHeader } from '../../../shared/components/dialog-header/dialog-header';
 import { RequestsHttpService } from '../../http-services/requests.http-service';
+import { StudentsHttpService } from '../../http-services/students.http-service';
 import { IRequestDocument } from '../../interfaces/request-document.interface';
 import { IRequest } from '../../interfaces/request.interface';
+import { IStudent } from '../../interfaces/student.interface';
 
 @Component({
   selector: 'app-request',
@@ -18,16 +20,21 @@ export class RequestComponent implements OnInit {
   readonly #messageService = inject(MessageService);
   readonly #ref = inject(DynamicDialogRef);
   readonly #requestsHttpService = inject(RequestsHttpService);
+  readonly #studentsHttpService = inject(StudentsHttpService);
 
   readonly request = input.required<IRequest>();
 
   readonly documents = signal<IRequestDocument[]>([]);
 
-  readonly events = computed(() => this.documents().map((doc) => ({ status: doc.name })));
+  readonly student = signal<IStudent | null>(null);
 
   ngOnInit(): void {
     this.#requestsHttpService.fetchRequestDocuments$(this.request().requestId).subscribe((docs) => {
       this.documents.set(docs);
+    });
+
+    this.#studentsHttpService.fetchById$(this.request().studentId).subscribe((student) => {
+      this.student.set(student);
     });
   }
 

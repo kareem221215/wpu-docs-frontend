@@ -29,4 +29,12 @@ export class StudentsHttpService {
       },
     });
   }
+
+  fetchById$(id: number) {
+    return this.#httpClient.get<IStudent>(`${this.#baseUrl}/${id}`, {
+      headers: {
+        Authorization: `Bearer ${this.#authService.accessToken}`,
+      },
+    });
+  }
 }

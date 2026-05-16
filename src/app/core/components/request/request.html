@@ -17,26 +17,44 @@
     <p-message severity="error"> لم يتم ارسال الطلب </p-message>
   }
 
-  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-    @for (doc of documents(); track $index) {
-      <div class="flex flex-col gap-2">
-        <div class="flex gap-4 items-center">
-          <span class="text-xl font-bold">-</span>
-          <span class="font-medium">{{ doc.name }}</span>
-          <!-- @if (doc.received) {
-          <p-badge [value]="doc.updatedAt.toLocaleDateString()" severity="success" />
-        } @else {
-          <p-button
-            label="استلام"
-            size="small"
-            severity="secondary"
-            outlined
-            (onClick)="receive($event, doc)"
-          />
-        } -->
+  <div class="flex flex-col gap-1">
+    <span class="font-medium">تفاصيل الطالب:</span>
+    @if (student()) {
+      <div
+        class="bg-transparent shadow-md border border-zinc-200 p-2 px-4 rounded-lg flex flex-col md:flex-row gap-2 justify-between"
+      >
+        <div class="flex items-center gap-1">
+          <i class="pi pi-graduation-cap"></i>
+          <span>الاسم:</span>
+          <span>{{ student()!.name }}</span>
         </div>
-        <hr />
+        <div class="flex items-center gap-1">
+          <i class="pi pi-tags"></i>
+          <span>الرقم الجامعي:</span>
+          <span>{{ student()!.username }}</span>
+        </div>
+        <div class="flex items-center gap-1">
+          <i class="pi pi-phone"></i>
+          <span>رقم الهاتف:</span>
+          <span>{{ student()!.username }}</span>
+        </div>
       </div>
     }
+  </div>
+
+  <div class="flex flex-col gap-1">
+    <span class="font-medium">الوثائق المطلوبة:</span>
+    <!-- <div class="grid grid-cols-1 sm:grid-cols-2 gap-4"> -->
+    @for (doc of documents(); track $index) {
+      <div
+        class="bg-transparent shadow-md border border-zinc-200 p-2 px-4 rounded-lg flex gap-2 items-center"
+      >
+        <!-- <div class="flex gap-4 items-center"> -->
+        <span>{{ $index + 1 }}</span>
+        <span class="font-medium">{{ doc.name }}</span>
+        <!-- </div> -->
+      </div>
+    }
+    <!-- </div> -->
   </div>
 </div>

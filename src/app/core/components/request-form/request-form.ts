@@ -19,6 +19,7 @@ import { DocumentsHttpService } from '../../http-services/documents.http-service
 import { RequestsHttpService } from '../../http-services/requests.http-service';
 import { StudentsHttpService } from '../../http-services/students.http-service';
 import { IStudent } from '../../interfaces/student.interface';
+import { AuthService } from '../../../shared/services/auth.service';
 
 @Component({
   selector: 'app-request-form',
@@ -36,6 +37,7 @@ import { IStudent } from '../../interfaces/student.interface';
   styles: ':host { display: contents; }',
 })
 export class RequestForm implements OnInit {
+  readonly #authService = inject(AuthService);
   readonly #documentsHttpService = inject(DocumentsHttpService);
   readonly #fb = inject(NonNullableFormBuilder);
   readonly #messageService = inject(MessageService);
@@ -115,8 +117,16 @@ export class RequestForm implements OnInit {
 
         this.#ref.close(true);
 
+        // const text = `asdf`;
+        const text = `الطلاب الاعزاء, نذكركم بوجوب استكمال الاوراق التالية في مدة لاتتجاوز الاسبوع.
+الطالب(ة) ${this.student()!.name}.
+الاوراق الناقصة المطلوبة:
+${this.#getDocumentNames()}
+التاريخ: ${new Date().toLocaleDateString()}
+صادر عن (${this.#authService.accessTokenPayload!.name}) - مديرية شؤون الطلاب المركزية - الجامعة الوطنية الخاصة - شكرا لتعاونكم`;
+
         if (this.#phone) {
-          window.open('https://wa.me/963939365078?text=رسالة', '_blank');
+          window.open(`https://wa.me/963939365078?text=${encodeURIComponent(text)}`, '_blank');
         }
       },
       error: () => {
@@ -130,5 +140,13 @@ export class RequestForm implements OnInit {
         });
       },
     });
+  }
+
+  #getDocumentNames() {
+    return this.form.controls.documentIds.value
+      .map((docId) => this.documents().find((doc) => doc.documentId === docId)!.name)
+      .concat(this.form.controls.documentNames.value)
+      .map((name, index) => `${index + 1}. ${name}`)
+      .join('\n');
   }
 }

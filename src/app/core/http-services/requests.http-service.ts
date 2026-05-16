@@ -92,8 +92,8 @@ export class RequestsHttpService {
     );
   }
 
-  receiveRequestDocuments$(requestId: number) {
-    const url = [this.#baseUrl, requestId, 'documents', 'receive'].join('/');
+  archive$(requestId: number) {
+    const url = [this.#baseUrl, requestId, 'archive'].join('/');
 
     return this.#httpClient.post<void>(
       url,

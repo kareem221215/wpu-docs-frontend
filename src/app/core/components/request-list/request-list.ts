@@ -152,7 +152,7 @@ export class RequestList {
         severity: 'danger',
       },
       accept: () => {
-        this.#requestsHttpService.receiveRequestDocuments$(request.requestId).subscribe(() => {
+        this.#requestsHttpService.archive$(request.requestId).subscribe(() => {
           this.fetch();
 
           this.#messageService.add({

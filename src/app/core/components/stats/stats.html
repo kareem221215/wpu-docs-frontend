@@ -1,0 +1,37 @@
+<div class="flex flex-col lg:flex-row gap-2 text-white font-medium text-shadow-md justify-stretch">
+  <div class="flex gap-2 justify-stretch w-full">
+    @if (stats().staffCount !== null) {
+      <button class="flex flex-col items-center gap-2 p-4 shadow-md border border-white/20 w-full">
+        <i class="pi pi-users text-3xl"></i>
+        <span>المشرفين</span>
+        <span>{{ stats().staffCount }}</span>
+      </button>
+    }
+    <button class="flex flex-col items-center gap-2 p-4 shadow-md border border-white/20 w-full">
+      <i class="pi pi-graduation-cap text-3xl"></i>
+      <span>الطلاب</span>
+      <span>{{ stats().studentCount }}</span>
+    </button>
+    <button class="flex flex-col items-center gap-2 p-4 shadow-md border border-white/20 w-full">
+      <i class="pi pi-file text-3xl"></i>
+      <span>اجمالي الطلبات</span>
+      <span>{{ stats().requestCount }}</span>
+    </button>
+  </div>
+  <div class="flex gap-2 justify-stretch w-full">
+    <button
+      class="flex flex-col items-center gap-2 p-4 shadow-md border border-white/20 bg-red-600/20 w-full"
+    >
+      <i class="pi pi-hourglass text-3xl"></i>
+      <span>الطلبات قيد الانتظار</span>
+      <span>{{ stats().requestCount - stats().archivedRequestCount }}</span>
+    </button>
+    <button
+      class="flex flex-col items-center gap-2 p-4 shadow-md border border-white/20 bg-green-800/20 w-full"
+    >
+      <i class="pi pi-folder text-3xl"></i>
+      <span>الطلبات المؤرشفة</span>
+      <span>{{ stats().archivedRequestCount }}</span>
+    </button>
+  </div>
+</div>

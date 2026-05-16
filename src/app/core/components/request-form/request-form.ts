@@ -116,7 +116,7 @@ export class RequestForm implements OnInit {
         this.#ref.close(true);
 
         if (this.#phone) {
-          window.open('https://wa.me/963939365078?text=FUCK', '_blank');
+          window.open('https://wa.me/963939365078?text=رسالة', '_blank');
         }
       },
       error: () => {

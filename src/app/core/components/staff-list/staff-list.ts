@@ -46,7 +46,7 @@ export class StaffList implements OnInit {
     this.#confirmationService.confirm({
       acceptLabel: 'نعم',
       rejectLabel: 'لا',
-      message: `هل تود عزل المشرف ${staffCollege.staffName}؟`,
+      message: `هل تود ازالة المشرف ${staffCollege.staffName}؟`,
       icon: 'pi pi-exclamation-circle',
       target: evt.target as EventTarget,
       rejectButtonProps: {
@@ -63,7 +63,7 @@ export class StaffList implements OnInit {
 
             this.#messageService.add({
               closable: true,
-              detail: `تم عزل المشرف ${staffCollege.staffName} من الاشراف على كلية ${staffCollege.collegeName}`,
+              detail: `تمت ازالة المشرف ${staffCollege.staffName} من الاشراف على كلية ${staffCollege.collegeName}`,
               severity: 'success',
               summary: 'نجاح',
             });

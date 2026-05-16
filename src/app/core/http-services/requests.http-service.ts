@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { map } from 'rxjs';
 import { IHttpFetchPayload } from '../../shared/interfaces/http-fetch-payload.interface';
@@ -44,6 +44,20 @@ export class RequestsHttpService {
           total,
         })),
       );
+  }
+
+  export$(collegeIds?: number[]) {
+    let params = new HttpParams();
+
+    if (collegeIds) {
+      params = params.append('collegeIds', collegeIds.join(','));
+    }
+
+    return this.#httpClient.get(`${this.#baseUrl}/export`, {
+      headers: { Authorization: `Bearer ${this.#authService.accessToken}` },
+      params,
+      responseType: 'arraybuffer',
+    });
   }
 
   fetchRequestDocuments$(requestId: number) {

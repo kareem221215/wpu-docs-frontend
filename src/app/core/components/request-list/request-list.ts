@@ -2,7 +2,7 @@ import { Component, inject, signal, ViewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { AutoComplete, AutoCompleteCompleteEvent } from 'primeng/autocomplete';
-import { ButtonDirective, ButtonIcon, ButtonLabel } from 'primeng/button';
+import { Button, ButtonDirective, ButtonIcon, ButtonLabel } from 'primeng/button';
 import { DialogService } from 'primeng/dynamicdialog';
 import { IconField } from 'primeng/iconfield';
 import { InputIcon } from 'primeng/inputicon';
@@ -25,6 +25,7 @@ import { RequestComponent } from '../request/request';
   styles: ':host { display: contents; }',
   imports: [
     AutoComplete,
+    Button,
     ButtonDirective,
     ButtonIcon,
     ButtonLabel,
@@ -100,6 +101,24 @@ export class RequestList {
       .subscribe((requests) => {
         this.requests.set(requests);
       });
+  }
+
+  export() {
+    this.#requestsHttpService.export$(this.#search.collegeIds).subscribe((file) => {
+      const url = window.URL.createObjectURL(new Blob([file]));
+      const link = document.createElement('a');
+
+      link.href = url;
+      link.setAttribute('download', 'الطلبات.xlsx');
+
+      document.body.appendChild(link);
+
+      link.click();
+
+      document.body.removeChild(link);
+
+      window.URL.revokeObjectURL(url);
+    });
   }
 
   onCollegeChange(collegeId: number | null) {

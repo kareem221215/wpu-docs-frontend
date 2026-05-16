@@ -27,37 +27,41 @@
 
   <ng-template #caption>
     <div class="flex flex-col sm:flex-row gap-2">
-      @if (isAdmin()) {
-        <p-select
-          (onChange)="onCollegeChange($event.value)"
-          [options]="colleges()"
-          optionLabel="name"
-          optionValue="collegeId"
-          placeholder="اختر كلية"
-          showClear
-        />
-      }
+      <div class="flex flex-col sm:flex-row gap-2 grow">
+        @if (isAdmin()) {
+          <p-select
+            (onChange)="onCollegeChange($event.value)"
+            [options]="colleges()"
+            optionLabel="name"
+            optionValue="collegeId"
+            placeholder="اختر كلية"
+            showClear
+          />
+        }
 
-      <p-iconfield>
-        <p-inputicon class="pi pi-graduate-cap" />
-        <p-autocomplete
-          (completeMethod)="onSearchStudent($event)"
-          (onClear)="onClearStudent()"
-          (onSelect)="onSelectStudent($event.value)"
-          [suggestions]="students()"
-          completeOnFocus
-          dropdown
-          emptyMessage="لم يتم العثور على أي طالب"
-          fluid
-          forceSelection
-          formControlName="studentId"
-          inputId="studentId"
-          optionLabel="name"
-          optionValue="userId"
-          placeholder="مثال: كريم السيد سليمان"
-          showClear
-        />
-      </p-iconfield>
+        <p-iconfield>
+          <p-inputicon class="pi pi-graduation-cap" />
+          <p-autocomplete
+            (completeMethod)="onSearchStudent($event)"
+            (onClear)="onClearStudent()"
+            (onSelect)="onSelectStudent($event.value)"
+            [suggestions]="students()"
+            completeOnFocus
+            dropdown
+            emptyMessage="لم يتم العثور على أي طالب"
+            fluid
+            forceSelection
+            formControlName="studentId"
+            inputId="studentId"
+            optionLabel="name"
+            optionValue="userId"
+            placeholder="مثال: كريم السيد سليمان"
+            showClear
+          />
+        </p-iconfield>
+      </div>
+
+      <p-button label="تصدير" icon="pi pi-file-export" fluid (onClick)="export()" />
     </div>
   </ng-template>
 

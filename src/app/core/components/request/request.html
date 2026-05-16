@@ -57,4 +57,47 @@
     }
     <!-- </div> -->
   </div>
+
+  <div
+    class="bg-transparent shadow-md border border-zinc-200 p-2 px-4 rounded-lg flex gap-2 items-center"
+  >
+    <i class="pi pi-calendar"></i>
+    <span>تاريخ الإضافة:</span>
+    <span>
+      {{ request().createdAt.toLocaleDateString() }} -
+      {{ request().createdAt.toLocaleTimeString() }}
+    </span>
+  </div>
+
+  <div
+    class="bg-transparent shadow-md border border-zinc-200 p-2 px-4 rounded-lg flex gap-2 items-center"
+  >
+    <i class="pi pi-calendar"></i>
+    <span>تاريخ الارسال:</span>
+
+    @if (request().notified) {
+      <span>
+        {{ request().notifiedAt!.toLocaleDateString() }} -
+        {{ request().notifiedAt!.toLocaleTimeString() }}
+      </span>
+    } @else {
+      لم يرسل بعد.
+    }
+  </div>
+
+  <div
+    class="bg-transparent shadow-md border border-zinc-200 p-2 px-4 rounded-lg flex gap-2 items-center"
+  >
+    <i class="pi pi-calendar"></i>
+    <span>تاريخ الأرشفة:</span>
+
+    @if (request().archived) {
+      <span>
+        {{ request().archivedAt!.toLocaleDateString() }} -
+        {{ request().archivedAt!.toLocaleTimeString() }}
+      </span>
+    } @else {
+      لم يؤرشف بعد.
+    }
+  </div>
 </div>

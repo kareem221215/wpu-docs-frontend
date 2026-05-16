@@ -37,9 +37,11 @@ export class RequestsHttpService {
       })
       .pipe(
         map(({ data, total }) => ({
-          data: data.map(({ createdAt, ...request }) => ({
+          data: data.map(({ createdAt, notifiedAt, archivedAt, ...request }) => ({
             ...request,
             createdAt: new Date(createdAt),
+            archivedAt: archivedAt ? new Date(archivedAt) : null,
+            notifiedAt: notifiedAt ? new Date(notifiedAt) : null,
           })),
           total,
         })),

@@ -118,9 +118,9 @@ export class RequestForm implements OnInit {
         this.#ref.close(true);
 
         // const text = `asdf`;
-        const text = `الطلاب الاعزاء, نذكركم بوجوب استكمال الاوراق التالية في مدة لاتتجاوز الاسبوع.
+        const text = `الطلاب الاعزاء، نذكركم بوجوب استكمال الوثائق التالية في مدة لاتتجاوز الاسبوع.
 الطالب(ة) ${this.student()!.name}.
-الاوراق الناقصة المطلوبة:
+الوثائق المطلوبة:
 ${this.#getDocumentNames()}
 التاريخ: ${new Date().toLocaleDateString()}
 صادر عن (${this.#authService.accessTokenPayload!.name}) - مديرية شؤون الطلاب المركزية - الجامعة الوطنية الخاصة - شكرا لتعاونكم`;

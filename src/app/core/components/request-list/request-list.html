@@ -110,7 +110,14 @@
       <td class="text-nowrap">
         {{ request.collegeName }}
       </td>
-      @if (request.archived) {
+      @if (!request.notified) {
+        <td class="text-red-600 text-nowrap">
+          <div class="flex gap-2 items-center">
+            <i class="pi pi-ban"></i>
+            لم يرسل
+          </div>
+        </td>
+      } @else if (request.archived) {
         <td class="text-green-800 text-nowrap">
           <div class="flex gap-2 items-center">
             <i class="pi pi-folder"></i>
@@ -118,7 +125,7 @@
           </div>
         </td>
       } @else {
-        <td class="text-red-600 text-nowrap">
+        <td class="text-primary-600 text-nowrap">
           <div class="flex gap-2 items-center">
             <i class="pi pi-hourglass"></i>
             قيد الانتظار
@@ -132,20 +139,31 @@
       </td>
       <td>
         <div class="flex gap-2">
-          <button
+          <p-button
             (click)="openRequestViewDialog(request)"
-            pButton
+            icon="pi pi-eye"
+            label="عرض"
             severity="secondary"
             size="small"
-          >
-            <span pButtonIcon class="pi pi-eye"></span>
-            <span pButtonLabel>عرض</span>
-          </button>
-          @if (!request.archived) {
-            <button pButton size="small" severity="secondary" (click)="archive($event, request)">
-              <span pButtonIcon class="pi pi-folder"></span>
-              <span pButtonLabel>أرشفة</span>
-            </button>
+          />
+          @if (request.notified) {
+            @if (!request.archived) {
+              <p-button
+                (click)="archive($event, request)"
+                icon="pi pi-folder"
+                label="أرشفة"
+                severity="secondary"
+                size="small"
+              />
+            }
+          } @else {
+            <!-- <p-button
+              (click)="archive($event, request)"
+              icon="pi pi-whatsapp"
+              label="أرسل"
+              severity="secondary"
+              size="small"
+            /> -->
           }
         </div>
       </td>

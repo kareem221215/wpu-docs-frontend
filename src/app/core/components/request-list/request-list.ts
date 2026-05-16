@@ -2,7 +2,7 @@ import { Component, inject, signal, ViewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { AutoComplete, AutoCompleteCompleteEvent } from 'primeng/autocomplete';
-import { Button, ButtonDirective, ButtonIcon, ButtonLabel } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { DialogService } from 'primeng/dynamicdialog';
 import { IconField } from 'primeng/iconfield';
 import { InputIcon } from 'primeng/inputicon';
@@ -23,17 +23,7 @@ import { RequestComponent } from '../request/request';
   selector: 'app-request-list',
   templateUrl: './request-list.html',
   styles: ':host { display: contents; }',
-  imports: [
-    AutoComplete,
-    Button,
-    ButtonDirective,
-    ButtonIcon,
-    ButtonLabel,
-    IconField,
-    InputIcon,
-    Select,
-    TableModule,
-  ],
+  imports: [AutoComplete, Button, IconField, InputIcon, Select, TableModule],
 })
 export class RequestList {
   readonly #authService = inject(AuthService);

@@ -11,6 +11,7 @@ export class DocumentsHttpService {
 
   readonly #baseUrl = 'http://172.25.3.20/wpu-docs/apis/documents';
   // readonly #baseUrl = 'http://localhost:3000/wpu-docs/apis/documents';
+
   #documents!: IDocument[];
 
   fetch$() {

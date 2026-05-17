@@ -19,6 +19,12 @@
   lazy
   paginator
 >
+  <ng-template #emptymessage>
+    <tr>
+      <td colspan="7" class="text-center">لم يتم العثور على أي طالب.</td>
+    </tr>
+  </ng-template>
+
   <ng-template #caption>
     <div class="flex flex-col sm:flex-row gap-2">
       <p-iconfield>

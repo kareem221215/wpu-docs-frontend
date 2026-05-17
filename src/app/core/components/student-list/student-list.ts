@@ -56,9 +56,10 @@ export class StudentList {
   }
 
   onLazyLoad({ first = 0 }: TableLazyLoadEvent) {
-    this.skip.set(first);
-
-    this.#router.navigate([], { queryParams: { skip: first }, queryParamsHandling: 'merge' });
+    this.#router.navigate([], {
+      queryParams: { skip: first || undefined },
+      queryParamsHandling: 'merge',
+    });
   }
 
   fetch() {
@@ -87,7 +88,7 @@ export class StudentList {
 
   onSearch(prop: 'searchTxt' | 'collegeId', val: string | number) {
     this.#router.navigate([], {
-      queryParams: { [prop]: val || undefined, skip: 0 },
+      queryParams: { [prop]: val || undefined, skip: undefined },
       queryParamsHandling: 'merge',
     });
   }

@@ -6,7 +6,6 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { MessageService } from 'primeng/api';
 import { AutoComplete, AutoCompleteCompleteEvent } from 'primeng/autocomplete';
 import { Button } from 'primeng/button';
 import { DynamicDialogRef } from 'primeng/dynamicdialog';
@@ -19,7 +18,8 @@ import { DocumentsHttpService } from '../../http-services/documents.http-service
 import { RequestsHttpService } from '../../http-services/requests.http-service';
 import { StudentsHttpService } from '../../http-services/students.http-service';
 import { IStudent } from '../../interfaces/student.interface';
-import { AuthService } from '../../../shared/services/auth.service';
+import { RequestsService } from '../../services/requests.service';
+import { ToastService } from '../../services/toast.service';
 
 @Component({
   selector: 'app-request-form',
@@ -37,13 +37,13 @@ import { AuthService } from '../../../shared/services/auth.service';
   styles: ':host { display: contents; }',
 })
 export class RequestForm implements OnInit {
-  readonly #authService = inject(AuthService);
   readonly #documentsHttpService = inject(DocumentsHttpService);
   readonly #fb = inject(NonNullableFormBuilder);
-  readonly #messageService = inject(MessageService);
   readonly #ref = inject(DynamicDialogRef);
   readonly #requestsHttpService = inject(RequestsHttpService);
+  readonly #requestsService = inject(RequestsService);
   readonly #studentsHttpService = inject(StudentsHttpService);
+  readonly #toastService = inject(ToastService);
 
   readonly student = input<IStudent | null>(null);
 
@@ -59,7 +59,7 @@ export class RequestForm implements OnInit {
     documentNames: this.#fb.array<FormControl<string>>([]),
   });
 
-  #phone: string | null = null;
+  #student: IStudent | null = null;
 
   ngOnInit(): void {
     const student = this.student();
@@ -67,7 +67,7 @@ export class RequestForm implements OnInit {
     if (student) {
       this.form.controls.studentId.setValue(student.userId);
 
-      this.#phone = student.phone;
+      this.#student = student;
     }
   }
 
@@ -98,7 +98,7 @@ export class RequestForm implements OnInit {
   }
 
   onSelectStudent(student: IStudent) {
-    this.#phone = student.phone;
+    this.#student = student;
   }
 
   submit() {
@@ -108,45 +108,17 @@ export class RequestForm implements OnInit {
 
     this.#requestsHttpService.create$(formValue).subscribe({
       next: () => {
-        this.#messageService.add({
-          closable: true,
-          detail: 'تم ارسال الطلب بنجاح',
-          severity: 'success',
-          summary: 'نجاح',
-        });
+        this.#toastService.success('تم حفظ الطلب بنجاح');
+
+        this.#requestsService.send(this.#student!, formValue.documentIds, formValue.documentNames);
 
         this.#ref.close(true);
-
-        // const text = `asdf`;
-        const text = `الطلاب الاعزاء، نذكركم بوجوب استكمال الوثائق التالية في مدة لاتتجاوز الاسبوع.
-الطالب(ة) ${this.student()!.name}.
-الوثائق المطلوبة:
-${this.#getDocumentNames()}
-التاريخ: ${new Date().toLocaleDateString()}
-صادر عن (${this.#authService.accessTokenPayload!.name}) - مديرية شؤون الطلاب المركزية - الجامعة الوطنية الخاصة - شكرا لتعاونكم`;
-
-        if (this.#phone) {
-          window.open(`https://wa.me/963939365078?text=${encodeURIComponent(text)}`, '_blank');
-        }
       },
       error: () => {
-        this.loading.set(false);
+        this.#toastService.error('حدث خطأ أثناء حفظ الطلب');
 
-        this.#messageService.add({
-          closable: true,
-          detail: 'حدث خطأ أثناء تعيين المشرف',
-          severity: 'error',
-          summary: 'خطأ',
-        });
+        this.loading.set(false);
       },
     });
-  }
-
-  #getDocumentNames() {
-    return this.form.controls.documentIds.value
-      .map((docId) => this.documents().find((doc) => doc.documentId === docId)!.name)
-      .concat(this.form.controls.documentNames.value)
-      .map((name, index) => `${index + 1}. ${name}`)
-      .join('\n');
   }
 }

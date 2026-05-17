@@ -1,7 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Button } from 'primeng/button';
-import { DialogService } from 'primeng/dynamicdialog';
 import { IconField } from 'primeng/iconfield';
 import { InputIcon } from 'primeng/inputicon';
 import { InputText } from 'primeng/inputtext';
@@ -13,7 +12,7 @@ import { AuthService } from '../../../shared/services/auth.service';
 import { CollegesHttpService } from '../../http-services/colleges.http-service';
 import { StudentsHttpService } from '../../http-services/students.http-service';
 import { IStudent } from '../../interfaces/student.interface';
-import { RequestForm } from '../request-form/request-form';
+import { RequestsService } from '../../services/requests.service';
 
 @Component({
   selector: 'app-student-list',
@@ -24,7 +23,7 @@ import { RequestForm } from '../request-form/request-form';
 export class StudentList {
   readonly #authService = inject(AuthService);
   readonly #collegesHttpService = inject(CollegesHttpService);
-  readonly #dialogService = inject(DialogService);
+  readonly #requestsService = inject(RequestsService);
   readonly #studentsHttpService = inject(StudentsHttpService);
 
   readonly pageSize = 8;
@@ -64,16 +63,7 @@ export class StudentList {
   }
 
   openRequestFormDialog(student: IStudent) {
-    this.#dialogService.open(RequestForm, {
-      closeOnEscape: true,
-      dismissableMask: true,
-      draggable: false,
-      resizable: false,
-      showHeader: false,
-      width: '48rem',
-      closable: false,
-      inputValues: { student },
-    });
+    this.#requestsService.openFormDialog(student);
   }
 
   onSearch(searchTxt: string) {

@@ -3,7 +3,9 @@ import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/
 import { provideRouter } from '@angular/router';
 import { definePreset, palette } from '@primeuix/themes';
 import Aura from '@primeuix/themes/aura';
+import { ConfirmationService, MessageService } from 'primeng/api';
 import { providePrimeNG } from 'primeng/config';
+import { DialogService } from 'primeng/dynamicdialog';
 import { routes } from './app.routes';
 import { accessTokenInitilizer } from './shared/initilizers/access-token.initilizer';
 
@@ -122,5 +124,8 @@ export const appConfig: ApplicationConfig = {
     }),
     provideHttpClient(),
     accessTokenInitilizer,
+    MessageService,
+    ConfirmationService,
+    DialogService,
   ],
 };

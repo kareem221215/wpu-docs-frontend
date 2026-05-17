@@ -1,11 +1,12 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { ConfirmationService, MessageService } from 'primeng/api';
+import { ConfirmationService } from 'primeng/api';
 import { Button } from 'primeng/button';
 import { DialogService } from 'primeng/dynamicdialog';
 import { TableModule } from 'primeng/table';
 import { finalize } from 'rxjs';
 import { StaffCollegeHttpService } from '../../http-services/staff-college.http-service';
 import { IStaffCollege } from '../../interfaces/staff-college.interface';
+import { ToastService } from '../../services/toast.service';
 import { AssignStaffForm } from '../assign-staff-form/assign-staff-form';
 
 @Component({
@@ -17,8 +18,8 @@ import { AssignStaffForm } from '../assign-staff-form/assign-staff-form';
 export class StaffList implements OnInit {
   readonly #confirmationService = inject(ConfirmationService);
   readonly #dialogService = inject(DialogService);
-  readonly #messageService = inject(MessageService);
   readonly #staffCollegeHttpService = inject(StaffCollegeHttpService);
+  readonly #toastService = inject(ToastService);
 
   readonly loading = signal(true);
   readonly staffCollegeList = signal<IStaffCollege[]>([]);
@@ -61,12 +62,9 @@ export class StaffList implements OnInit {
           .subscribe(() => {
             this.fetch();
 
-            this.#messageService.add({
-              closable: true,
-              detail: `تمت ازالة المشرف ${staffCollege.staffName} من الاشراف على كلية ${staffCollege.collegeName}`,
-              severity: 'success',
-              summary: 'نجاح',
-            });
+            this.#toastService.success(
+              `تمت ازالة المشرف ${staffCollege.staffName} من الاشراف على كلية ${staffCollege.collegeName}`,
+            );
           });
       },
     });

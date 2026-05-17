@@ -1,5 +1,6 @@
 import { Component, inject, input, OnInit, signal } from '@angular/core';
-import { ConfirmationService, MessageService } from 'primeng/api';
+import { ConfirmationService } from 'primeng/api';
+import { Button } from 'primeng/button';
 import { DynamicDialogRef } from 'primeng/dynamicdialog';
 import { Message } from 'primeng/message';
 import { DialogHeader } from '../../../shared/components/dialog-header/dialog-header';
@@ -8,24 +9,24 @@ import { StudentsHttpService } from '../../http-services/students.http-service';
 import { IRequestDocument } from '../../interfaces/request-document.interface';
 import { IRequest } from '../../interfaces/request.interface';
 import { IStudent } from '../../interfaces/student.interface';
+import { ToastService } from '../../services/toast.service';
 
 @Component({
   selector: 'app-request',
   templateUrl: './request.html',
-  imports: [DialogHeader, Message],
+  imports: [DialogHeader, Message, Button],
   styles: ':host { display: contents; }',
 })
 export class RequestComponent implements OnInit {
   readonly #confirmationService = inject(ConfirmationService);
-  readonly #messageService = inject(MessageService);
   readonly #ref = inject(DynamicDialogRef);
   readonly #requestsHttpService = inject(RequestsHttpService);
   readonly #studentsHttpService = inject(StudentsHttpService);
+  readonly #toastService = inject(ToastService);
 
   readonly request = input.required<IRequest>();
 
   readonly documents = signal<IRequestDocument[]>([]);
-
   readonly student = signal<IStudent | null>(null);
 
   ngOnInit(): void {
@@ -63,12 +64,7 @@ export class RequestComponent implements OnInit {
           .subscribe(() => {
             this.#ref.close(true);
 
-            this.#messageService.add({
-              closable: true,
-              detail: `تم استلام الوثيقة (${doc.name})`,
-              severity: 'success',
-              summary: 'نجاح',
-            });
+            this.#toastService.success(`تم استلام الوثيقة (${doc.name})`);
           });
       },
     });

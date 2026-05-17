@@ -1,10 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLinkWithHref, RouterOutlet } from '@angular/router';
-import { ConfirmationService, MessageService } from 'primeng/api';
 import { ButtonDirective, ButtonIcon, ButtonLabel } from 'primeng/button';
 import { ConfirmPopup } from 'primeng/confirmpopup';
-import { DialogService } from 'primeng/dynamicdialog';
 import { Toast } from 'primeng/toast';
 import { AuthService } from './shared/services/auth.service';
 
@@ -21,7 +19,6 @@ import { AuthService } from './shared/services/auth.service';
   ],
   templateUrl: './app.html',
   styles: ':host { display: contents; }',
-  providers: [MessageService, ConfirmationService, DialogService],
 })
 export class App {
   readonly #authService = inject(AuthService);

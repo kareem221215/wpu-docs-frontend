@@ -1,18 +1,17 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { MessageService } from 'primeng/api';
 import { AutoComplete, AutoCompleteCompleteEvent } from 'primeng/autocomplete';
 import { Button } from 'primeng/button';
 import { DynamicDialogRef } from 'primeng/dynamicdialog';
 import { IconField } from 'primeng/iconfield';
 import { InputIcon } from 'primeng/inputicon';
-import { finalize } from 'rxjs';
 import { DialogHeader } from '../../../shared/components/dialog-header/dialog-header';
 import { CollegesHttpService } from '../../http-services/colleges.http-service';
 import { StaffCollegeHttpService } from '../../http-services/staff-college.http-service';
 import { StaffHttpService } from '../../http-services/staff.http-service';
 import { ICollege } from '../../interfaces/college.interface';
 import { IStaff } from '../../interfaces/staff.interface';
+import { ToastService } from '../../services/toast.service';
 
 @Component({
   selector: 'app-assign-staff-form',
@@ -22,10 +21,10 @@ import { IStaff } from '../../interfaces/staff.interface';
 export class AssignStaffForm implements OnInit {
   readonly #collegesHttpService = inject(CollegesHttpService);
   readonly #fb = inject(NonNullableFormBuilder);
-  readonly #messageService = inject(MessageService);
   readonly #ref = inject(DynamicDialogRef);
   readonly #staffCollegeHttpService = inject(StaffCollegeHttpService);
   readonly #staffHttpService = inject(StaffHttpService);
+  readonly #toastService = inject(ToastService);
 
   #colleges: ICollege[] = [];
 
@@ -65,32 +64,17 @@ export class AssignStaffForm implements OnInit {
   submit() {
     this.loading.set(true);
 
-    this.#staffCollegeHttpService
-      .create$(this.form.getRawValue())
-      .pipe(
-        finalize(() => {
-          this.loading.set(false);
-        }),
-      )
-      .subscribe({
-        next: () => {
-          this.#messageService.add({
-            closable: true,
-            detail: 'تم تعيين المشرف بنجاح',
-            severity: 'success',
-            summary: 'نجاح',
-          });
+    this.#staffCollegeHttpService.create$(this.form.getRawValue()).subscribe({
+      next: () => {
+        this.#toastService.success('تم تعيين المشرف بنجاح');
 
-          this.close();
-        },
-        error: () => {
-          this.#messageService.add({
-            closable: true,
-            detail: 'حدث خطأ أثناء تعيين المشرف',
-            severity: 'error',
-            summary: 'خطأ',
-          });
-        },
-      });
+        this.close();
+      },
+      error: () => {
+        this.#toastService.error('حدث خطأ أثناء تعيين المشرف');
+
+        this.loading.set(false);
+      },
+    });
   }
 }

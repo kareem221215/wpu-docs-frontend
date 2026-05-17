@@ -1,6 +1,5 @@
 import { Component, inject, signal, ViewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ConfirmationService, MessageService } from 'primeng/api';
 import { AutoComplete, AutoCompleteCompleteEvent } from 'primeng/autocomplete';
 import { Button } from 'primeng/button';
 import { DialogService } from 'primeng/dynamicdialog';
@@ -17,6 +16,7 @@ import { RequestsHttpService } from '../../http-services/requests.http-service';
 import { StudentsHttpService } from '../../http-services/students.http-service';
 import { IRequest } from '../../interfaces/request.interface';
 import { IStudent } from '../../interfaces/student.interface';
+import { RequestsService } from '../../services/requests.service';
 import { RequestComponent } from '../request/request';
 
 @Component({
@@ -28,9 +28,8 @@ import { RequestComponent } from '../request/request';
 export class RequestList {
   readonly #authService = inject(AuthService);
   readonly #collegesHttpService = inject(CollegesHttpService);
-  readonly #confirmationService = inject(ConfirmationService);
   readonly #dialogService = inject(DialogService);
-  readonly #messageService = inject(MessageService);
+  readonly #requestsService = inject(RequestsService);
   readonly #requestsHttpService = inject(RequestsHttpService);
   readonly #studentsHttpService = inject(StudentsHttpService);
 
@@ -139,30 +138,8 @@ export class RequestList {
   }
 
   archive(evt: MouseEvent, request: IRequest) {
-    this.#confirmationService.confirm({
-      acceptLabel: 'نعم',
-      rejectLabel: 'لا',
-      message: `هل أنت متأكد من أرشفة الطلب؟`,
-      icon: 'pi pi-exclamation-circle',
-      target: evt.target as EventTarget,
-      rejectButtonProps: {
-        severity: 'secondary',
-      },
-      acceptButtonProps: {
-        severity: 'danger',
-      },
-      accept: () => {
-        this.#requestsHttpService.archive$(request.requestId).subscribe(() => {
-          this.fetch();
-
-          this.#messageService.add({
-            closable: true,
-            detail: `تمت أرشفة الطلب بنجاح`,
-            severity: 'success',
-            summary: 'نجاح',
-          });
-        });
-      },
+    this.#requestsService.archive(evt, request).then(() => {
+      this.fetch();
     });
   }
 }

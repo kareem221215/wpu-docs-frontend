@@ -103,11 +103,10 @@
   <hr />
   <div class="flex gap-2">
     @if (!request().notified) {
-      <p-button label="ارسال" icon="pi pi-whatsapp" />
-    }
-
-    @if (!request().archived) {
-      <p-button label="أرشفة" icon="pi pi-folder" />
+      <p-button label="ارسال" icon="pi pi-whatsapp" (onClick)="send()" />
+      <p-button label="تم الارسال" icon="pi pi-check-circle" (onClick)="setNotified($event)" />
+    } @else if (!request().archived) {
+      <p-button label="أرشفة" icon="pi pi-folder" (onClick)="archive($event)" />
     }
   </div>
 </div>

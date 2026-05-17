@@ -1,5 +1,4 @@
 import { Component, inject, input, OnInit, signal } from '@angular/core';
-import { ConfirmationService } from 'primeng/api';
 import { Button } from 'primeng/button';
 import { DynamicDialogRef } from 'primeng/dynamicdialog';
 import { Message } from 'primeng/message';
@@ -9,6 +8,8 @@ import { StudentsHttpService } from '../../http-services/students.http-service';
 import { IRequestDocument } from '../../interfaces/request-document.interface';
 import { IRequest } from '../../interfaces/request.interface';
 import { IStudent } from '../../interfaces/student.interface';
+import { ConfirmService } from '../../services/confirm.service';
+import { RequestsService } from '../../services/requests.service';
 import { ToastService } from '../../services/toast.service';
 
 @Component({
@@ -18,9 +19,10 @@ import { ToastService } from '../../services/toast.service';
   styles: ':host { display: contents; }',
 })
 export class RequestComponent implements OnInit {
-  readonly #confirmationService = inject(ConfirmationService);
+  readonly #confirmService = inject(ConfirmService);
   readonly #ref = inject(DynamicDialogRef);
   readonly #requestsHttpService = inject(RequestsHttpService);
+  readonly #requestsService = inject(RequestsService);
   readonly #studentsHttpService = inject(StudentsHttpService);
   readonly #toastService = inject(ToastService);
 
@@ -45,28 +47,35 @@ export class RequestComponent implements OnInit {
     this.#ref.close();
   }
 
-  receive(evt: MouseEvent, doc: IRequestDocument) {
-    this.#confirmationService.confirm({
-      acceptLabel: 'نعم',
-      rejectLabel: 'لا',
-      message: `هل تم اسلام الوثيقة (${doc.name}) بالفعل؟`,
-      icon: 'pi pi-exclamation-circle',
-      target: evt.target as EventTarget,
-      rejectButtonProps: {
-        severity: 'secondary',
-      },
-      acceptButtonProps: {
-        severity: 'danger',
-      },
-      accept: () => {
-        this.#requestsHttpService
-          .receiveRequestDocument$(doc.requestId, doc.requestDocumentId)
-          .subscribe(() => {
-            this.#ref.close(true);
+  send() {
+    this.#requestsService.send(
+      this.student()!,
+      [],
+      this.documents().map(({ name }) => name),
+    );
+  }
 
-            this.#toastService.success(`تم استلام الوثيقة (${doc.name})`);
-          });
-      },
+  setNotified(evt: MouseEvent) {
+    this.#requestsService.setNotified(evt, this.request()).then(() => {
+      this.#ref.close(true);
+    });
+  }
+
+  receive(evt: MouseEvent, doc: IRequestDocument) {
+    this.#confirmService.confirm(evt, `هل تم اسلام الوثيقة (${doc.name}) بالفعل؟`).then(() => {
+      this.#requestsHttpService
+        .receiveRequestDocument$(doc.requestId, doc.requestDocumentId)
+        .subscribe(() => {
+          this.#toastService.success(`تم استلام الوثيقة (${doc.name})`);
+
+          this.#ref.close(true);
+        });
+    });
+  }
+
+  archive(evt: MouseEvent) {
+    this.#requestsService.archive(evt, this.request()).then(() => {
+      this.#ref.close(true);
     });
   }
 }

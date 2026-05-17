@@ -1,5 +1,4 @@
 import { inject, Injectable } from '@angular/core';
-import { ConfirmationService } from 'primeng/api';
 import { DialogService } from 'primeng/dynamicdialog';
 import { AuthService } from '../../shared/services/auth.service';
 import { RequestForm } from '../components/request-form/request-form';
@@ -8,42 +7,28 @@ import { RequestsHttpService } from '../http-services/requests.http-service';
 import { IDocument } from '../interfaces/document.interface';
 import { IRequest } from '../interfaces/request.interface';
 import { IStudent } from '../interfaces/student.interface';
+import { ConfirmService } from './confirm.service';
 import { ToastService } from './toast.service';
 
 @Injectable({ providedIn: 'root' })
 export class RequestsService {
   readonly #authService = inject(AuthService);
-  readonly #confirmationService = inject(ConfirmationService);
+  readonly #confirmService = inject(ConfirmService);
   readonly #dialogService = inject(DialogService);
   readonly #documentsHttpService = inject(DocumentsHttpService);
   readonly #requestsHttpService = inject(RequestsHttpService);
   readonly #toastService = inject(ToastService);
 
-  archive(evt: MouseEvent, request: IRequest) {
-    return new Promise<void>((resolve, reject) =>
-      this.#confirmationService.confirm({
-        acceptLabel: 'نعم',
-        rejectLabel: 'لا',
-        message: `هل أنت متأكد من أرشفة الطلب؟`,
-        icon: 'pi pi-exclamation-circle',
-        target: evt.target as EventTarget,
-        rejectButtonProps: {
-          severity: 'secondary',
-        },
-        acceptButtonProps: {
-          severity: 'danger',
-        },
-        accept: () => {
+  async archive(evt: MouseEvent, request: IRequest) {
+    return this.#confirmService.confirm(evt, `هل أنت متأكد من أرشفة الطلب؟`).then(
+      () =>
+        new Promise<void>((resolve) => {
           this.#requestsHttpService.archive$(request.requestId).subscribe(() => {
             this.#toastService.success(`تمت أرشفة الطلب بنجاح`);
 
             resolve();
           });
-        },
-        reject: () => {
-          reject();
-        },
-      }),
+        }),
     );
   }
 
@@ -57,6 +42,18 @@ export class RequestsService {
       width: '48rem',
       closable: false,
       inputValues: { student },
+    });
+  }
+
+  setNotified(evt: MouseEvent, request: IRequest) {
+    return new Promise<void>((resolve) => {
+      this.#confirmService.confirm(evt, `هل تم بالعفل ارسال الطلب عبر تطبيق Whatsapp؟`).then(() => {
+        this.#requestsHttpService.notify$(request.requestId).subscribe(() => {
+          this.#toastService.success('تم حفظ الطلب كمرسل!');
+
+          resolve();
+        });
+      });
     });
   }
 

@@ -8,7 +8,7 @@ import { InputIcon } from 'primeng/inputicon';
 import { Paginator } from 'primeng/paginator';
 import { Select } from 'primeng/select';
 import { TableLazyLoadEvent, TableModule } from 'primeng/table';
-import { finalize } from 'rxjs';
+import { finalize, map, switchMap } from 'rxjs';
 import { IHttpListResponse } from '../../../shared/interfaces/http-list-response.interface';
 import { AuthService } from '../../../shared/services/auth.service';
 import { CollegesHttpService } from '../../http-services/colleges.http-service';
@@ -29,8 +29,8 @@ export class RequestList {
   readonly #authService = inject(AuthService);
   readonly #collegesHttpService = inject(CollegesHttpService);
   readonly #dialogService = inject(DialogService);
-  readonly #requestsService = inject(RequestsService);
   readonly #requestsHttpService = inject(RequestsHttpService);
+  readonly #requestsService = inject(RequestsService);
   readonly #studentsHttpService = inject(StudentsHttpService);
 
   readonly isAdmin = toSignal(this.#authService.isAdmin$);
@@ -139,6 +139,31 @@ export class RequestList {
 
   archive(evt: MouseEvent, request: IRequest) {
     this.#requestsService.archive(evt, request).then(() => {
+      this.fetch();
+    });
+  }
+
+  send(request: IRequest) {
+    this.#studentsHttpService
+      .fetchById$(request.studentId)
+      .pipe(
+        switchMap((student) =>
+          this.#requestsHttpService
+            .fetchRequestDocuments$(request.requestId)
+            .pipe(map((documents) => ({ student, documents }))),
+        ),
+      )
+      .subscribe(({ documents, student }) => {
+        this.#requestsService.send(
+          student,
+          [],
+          documents.map(({ name }) => name),
+        );
+      });
+  }
+
+  setNotified(evt: MouseEvent, request: IRequest) {
+    this.#requestsService.setNotified(evt, request).then(() => {
       this.fetch();
     });
   }

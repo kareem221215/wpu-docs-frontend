@@ -98,7 +98,9 @@
           تاريخ الاضافة
         </div>
       </th>
-      <th class="text-center w-1"><i class="pi pi-bolt"></i></th>
+      <th class="text-center">
+        <i class="pi pi-bolt"></i>
+      </th>
     </tr>
   </ng-template>
 
@@ -139,13 +141,6 @@
       </td>
       <td>
         <div class="flex gap-2">
-          <p-button
-            (click)="openRequestViewDialog(request)"
-            icon="pi pi-eye"
-            label="عرض"
-            severity="secondary"
-            size="small"
-          />
           @if (request.notified) {
             @if (!request.archived) {
               <p-button
@@ -157,14 +152,29 @@
               />
             }
           } @else {
-            <!-- <p-button
-              (click)="archive($event, request)"
+            <p-button
+              (click)="send(request)"
               icon="pi pi-whatsapp"
               label="أرسل"
               severity="secondary"
               size="small"
-            /> -->
+            />
+            <p-button
+              (click)="setNotified($event, request)"
+              icon="pi pi-check-circle"
+              label="تم الارسال"
+              severity="secondary"
+              size="small"
+              class="shrink-0"
+            />
           }
+          <p-button
+            (click)="openRequestViewDialog(request)"
+            icon="pi pi-eye"
+            label="عرض"
+            severity="secondary"
+            size="small"
+          />
         </div>
       </td>
     </tr>

@@ -108,6 +108,20 @@ export class RequestsHttpService {
     );
   }
 
+  notify$(requestId: number) {
+    const url = [this.#baseUrl, requestId, 'notify'].join('/');
+
+    return this.#httpClient.post<void>(
+      url,
+      {},
+      {
+        headers: {
+          Authorization: `Bearer ${this.#authService.accessToken}`,
+        },
+      },
+    );
+  }
+
   create$(data: { studentId: number; documentIds: number[]; documentNames: string[] }) {
     return this.#httpClient.post<void>(this.#baseUrl, data, {
       headers: {

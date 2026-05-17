@@ -1,5 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { FormsModule } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Button } from 'primeng/button';
 import { IconField } from 'primeng/iconfield';
 import { InputIcon } from 'primeng/inputicon';
@@ -15,43 +17,60 @@ import { IStudent } from '../../interfaces/student.interface';
 import { RequestsService } from '../../services/requests.service';
 
 @Component({
+  imports: [Button, FormsModule, IconField, InputIcon, InputText, Select, TableModule],
   selector: 'app-student-list',
-  templateUrl: './student-list.html',
-  imports: [Button, IconField, InputIcon, InputText, Select, TableModule],
   styles: ':host { display: contents; }',
+  templateUrl: './student-list.html',
 })
 export class StudentList {
+  readonly #activatedRoute = inject(ActivatedRoute);
   readonly #authService = inject(AuthService);
   readonly #collegesHttpService = inject(CollegesHttpService);
   readonly #requestsService = inject(RequestsService);
+  readonly #router = inject(Router);
   readonly #studentsHttpService = inject(StudentsHttpService);
 
   readonly pageSize = 8;
-  readonly isAdmin = toSignal(this.#authService.isAdmin$);
 
   readonly loading = signal(true);
+  readonly searchTxt = signal('');
+  readonly skip = signal(0);
   readonly students = signal<IHttpListResponse<IStudent>>({ data: [], total: 0 });
 
   readonly colleges = toSignal(this.#collegesHttpService.fetch$(), { initialValue: [] });
+  readonly isAdmin = toSignal(this.#authService.isAdmin$);
 
-  readonly #search = {
-    collegeIds: undefined as number[] | undefined,
-    searchTxt: undefined as string | undefined,
-    skip: 0,
-    take: this.pageSize,
-  };
+  collegeId: number | null = null;
 
-  onLazyLoad({ first }: TableLazyLoadEvent) {
-    this.#search.skip = first || 0;
+  constructor() {
+    this.#activatedRoute.queryParams
+      .pipe(takeUntilDestroyed())
+      .subscribe(({ collegeId, searchTxt, skip }) => {
+        this.collegeId = collegeId ? +collegeId : null;
 
-    this.fetch();
+        this.searchTxt.set(searchTxt || '');
+        this.skip.set(skip ? +skip : 0);
+
+        this.fetch();
+      });
+  }
+
+  onLazyLoad({ first = 0 }: TableLazyLoadEvent) {
+    this.skip.set(first);
+
+    this.#router.navigate([], { queryParams: { skip: first }, queryParamsHandling: 'merge' });
   }
 
   fetch() {
     this.loading.set(true);
 
     this.#studentsHttpService
-      .fetch$(this.#search)
+      .fetch$({
+        collegeIds: this.collegeId ? [this.collegeId] : undefined,
+        searchTxt: this.searchTxt() || undefined,
+        skip: this.skip(),
+        take: this.pageSize,
+      })
       .pipe(
         finalize(() => {
           this.loading.set(false);
@@ -66,17 +85,10 @@ export class StudentList {
     this.#requestsService.openFormDialog(student);
   }
 
-  onSearch(searchTxt: string) {
-    this.#search.searchTxt = searchTxt || undefined;
-    this.#search.skip = 0;
-
-    this.fetch();
-  }
-
-  onCollegeChange(collegeId: number | null) {
-    this.#search.collegeIds = collegeId ? [collegeId] : undefined;
-    this.#search.skip = 0;
-
-    this.fetch();
+  onSearch(prop: 'searchTxt' | 'collegeId', val: string | number) {
+    this.#router.navigate([], {
+      queryParams: { [prop]: val || undefined, skip: 0 },
+      queryParamsHandling: 'merge',
+    });
   }
 }

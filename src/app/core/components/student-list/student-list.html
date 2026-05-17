@@ -11,6 +11,7 @@
 
 <p-table
   (onLazyLoad)="onLazyLoad($event)"
+  [first]="skip()"
   [loading]="loading()"
   [rows]="pageSize"
   [totalRecords]="students().total"
@@ -32,22 +33,25 @@
           <i class="pi pi-search"></i>
         </p-inputicon>
         <input
-          (input)="onSearch($event.target.value)"
+          (input)="onSearch('searchTxt', $event.target.value)"
           fluid
           pInputText
           placeholder="بحث"
           type="text"
+          [value]="searchTxt()"
+          name="student-search"
         />
       </p-iconfield>
 
       @if (isAdmin()) {
         <p-select
-          (onChange)="onCollegeChange($event.value)"
+          (onChange)="onSearch('collegeId', $event.value)"
           [options]="colleges()"
           optionLabel="name"
           optionValue="collegeId"
           placeholder="اختر كلية"
           showClear
+          [(ngModel)]="collegeId"
         />
       }
     </div>

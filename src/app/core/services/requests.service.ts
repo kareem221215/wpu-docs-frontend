@@ -70,7 +70,7 @@ ${documentNamesStr}
 صادر عن (${senderName}) - مديرية شؤون الطلاب المركزية - الجامعة الوطنية الخاصة - شكرا لتعاونكم`;
 
       if (student.phone) {
-        window.open(`https://wa.me/963939365078?text=${encodeURIComponent(text)}`, '_blank');
+        window.open(`https://wa.me/${student.phone}?text=${encodeURIComponent(text)}`, '_blank');
       }
     });
   }

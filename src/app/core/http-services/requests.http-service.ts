@@ -14,10 +14,17 @@ export class RequestsHttpService {
   readonly #httpClient = inject(HttpClient);
   readonly #httpService = inject(HttpService);
 
-  readonly #baseUrl = 'http://172.25.3.20/wpu-docs/apis/requests';
-  // readonly #baseUrl = 'http://localhost:3000/wpu-docs/apis/requests';
+  // readonly #baseUrl = 'http://172.25.3.20/wpu-docs/apis/requests';
+  readonly #baseUrl = 'http://localhost:3000/wpu-docs/apis/requests';
 
-  fetch$(payload: IHttpFetchPayload & { collegeIds?: number[]; studentIds?: number[] }) {
+  fetch$(
+    payload: IHttpFetchPayload & {
+      archived?: boolean;
+      collegeIds?: number[];
+      notified?: boolean;
+      studentIds?: number[];
+    },
+  ) {
     let params = this.#httpService.fetchPayloadToParams(payload);
 
     if (payload.collegeIds) {
@@ -26,6 +33,14 @@ export class RequestsHttpService {
 
     if (payload.studentIds) {
       params = params.append('studentIds', payload.studentIds.join(','));
+    }
+
+    if (payload.archived !== undefined) {
+      params = params.append('archived', payload.archived);
+    }
+
+    if (payload.notified !== undefined) {
+      params = params.append('notified', payload.notified);
     }
 
     return this.#httpClient

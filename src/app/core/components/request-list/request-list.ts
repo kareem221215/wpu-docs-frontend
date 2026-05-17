@@ -1,5 +1,6 @@
-import { Component, inject, signal, ViewChild } from '@angular/core';
+import { Component, inject, OnInit, signal, ViewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute } from '@angular/router';
 import { AutoComplete, AutoCompleteCompleteEvent } from 'primeng/autocomplete';
 import { Button } from 'primeng/button';
 import { DialogService } from 'primeng/dynamicdialog';
@@ -25,7 +26,8 @@ import { RequestComponent } from '../request/request';
   styles: ':host { display: contents; }',
   imports: [AutoComplete, Button, IconField, InputIcon, Select, TableModule],
 })
-export class RequestList {
+export class RequestList implements OnInit {
+  readonly #activatedRoute = inject(ActivatedRoute);
   readonly #authService = inject(AuthService);
   readonly #collegesHttpService = inject(CollegesHttpService);
   readonly #dialogService = inject(DialogService);
@@ -47,10 +49,26 @@ export class RequestList {
 
   readonly #search = {
     collegeIds: undefined as number[] | undefined,
-    studentIds: undefined as number[] | undefined,
+    archived: undefined as boolean | undefined,
+    notified: undefined as boolean | undefined,
     skip: 0,
+    studentIds: undefined as number[] | undefined,
     take: this.pageSize,
   };
+
+  ngOnInit(): void {
+    const queryParamMap = this.#activatedRoute.snapshot.queryParamMap;
+    const archived = queryParamMap.get('archived');
+    const notified = queryParamMap.get('notified');
+
+    if (archived) {
+      this.#search.archived = archived === 'true';
+    }
+
+    if (notified) {
+      this.#search.notified = notified === 'true';
+    }
+  }
 
   openRequestViewDialog(request: IRequest) {
     const ref = this.#dialogService.open(RequestComponent, {

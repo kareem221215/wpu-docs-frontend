@@ -6,8 +6,8 @@ import { StatsHttpService } from '../../http-services/stats.http-service';
 @Component({
   selector: 'app-stats',
   templateUrl: './stats.html',
-  styles: 'button { cursor: pointer; }',
   imports: [RouterLink],
+  styleUrl: './stats.css',
 })
 export class Stats {
   readonly #statsHttpService = inject(StatsHttpService);
@@ -15,6 +15,7 @@ export class Stats {
   readonly stats = toSignal(this.#statsHttpService.fetch$(), {
     initialValue: {
       archivedRequestCount: 0,
+      notNotifiedRequestCount: 0,
       requestCount: 0,
       staffCount: null,
       studentCount: 0,

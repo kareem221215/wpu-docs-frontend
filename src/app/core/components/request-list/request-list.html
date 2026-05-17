@@ -21,7 +21,7 @@
 >
   <ng-template #emptymessage>
     <tr>
-      <td colspan="6" class="text-center">لم يتم العثور على أي طلب.</td>
+      <td colspan="7" class="text-center">لم يتم العثور على أي طلب.</td>
     </tr>
   </ng-template>
 
@@ -67,24 +67,34 @@
 
   <ng-template #header>
     <tr>
+      <th class="text-nowrap">
+        <div class="flex gap-2 items-center">
+          <i class="pi pi-hashtag"></i>
+          رقم الطلب
+        </div>
+      </th>
+
       <th>
         <div class="flex gap-2 items-center">
           <i class="pi pi-graduation-cap"></i>
           الطالب
         </div>
       </th>
+
       <th>
         <div class="flex gap-2 items-center">
           <i class="pi pi-building"></i>
           الكلية
         </div>
       </th>
+
       <th>
         <div class="flex gap-2 items-center">
           <i class="pi pi-question"></i>
           الحالة
         </div>
       </th>
+
       <th class="text-nowrap">
         <div class="flex gap-2 items-center">
           <i class="pi pi-exclamation-triangle"></i>
@@ -92,12 +102,13 @@
         </div>
       </th>
 
-      <th>
+      <th class="text-nowrap">
         <div class="flex gap-2 items-center justify-center">
           <i class="pi pi-calendar"></i>
           تاريخ الاضافة
         </div>
       </th>
+
       <th class="text-center">
         <i class="pi pi-bolt"></i>
       </th>
@@ -106,12 +117,18 @@
 
   <ng-template #body let-request>
     <tr>
+      <td class="text-nowrap text-center">
+        {{ request.requestId }}
+      </td>
+
       <td class="text-nowrap">
         {{ request.studentName }}
       </td>
+
       <td class="text-nowrap">
         {{ request.collegeName }}
       </td>
+
       @if (!request.notified) {
         <td class="text-red-600 text-nowrap">
           <div class="flex gap-2 items-center">
@@ -134,48 +151,52 @@
           </div>
         </td>
       }
-      <td class="font-mono text-nowrap text-center">{{ request.documentCount }}</td>
+
+      <td class="font-mono text-nowrap text-center">
+        {{ request.documentCount }}
+      </td>
+
       <td class="font-mono text-nowrap text-center">
         {{ request.createdAt.toLocaleDateString() }} -
         {{ request.createdAt.toLocaleTimeString() }}
       </td>
-      <td>
-        <div class="flex gap-2">
-          @if (request.notified) {
-            @if (!request.archived) {
-              <p-button
-                (click)="archive($event, request)"
-                icon="pi pi-folder"
-                label="أرشفة"
-                severity="secondary"
-                size="small"
-              />
-            }
-          } @else {
+
+      <td class="text-nowrap space-x-2">
+        <p-button
+          (click)="openRequestViewDialog(request)"
+          icon="pi pi-eye"
+          label="عرض"
+          severity="secondary"
+          size="small"
+        />
+
+        @if (request.notified) {
+          @if (!request.archived) {
             <p-button
-              (click)="send(request)"
-              icon="pi pi-whatsapp"
-              label="أرسل"
+              (click)="archive($event, request)"
+              icon="pi pi-folder"
+              label="أرشفة"
               severity="secondary"
               size="small"
-            />
-            <p-button
-              (click)="setNotified($event, request)"
-              icon="pi pi-check-circle"
-              label="تم الارسال"
-              severity="secondary"
-              size="small"
-              class="shrink-0"
             />
           }
+        } @else {
           <p-button
-            (click)="openRequestViewDialog(request)"
-            icon="pi pi-eye"
-            label="عرض"
+            (click)="send(request)"
+            icon="pi pi-whatsapp"
+            label="أرسل"
             severity="secondary"
             size="small"
           />
-        </div>
+          <p-button
+            (click)="setNotified($event, request)"
+            icon="pi pi-check-circle"
+            label="تم الارسال"
+            severity="secondary"
+            size="small"
+            class="shrink-0"
+          />
+        }
       </td>
     </tr>
   </ng-template>

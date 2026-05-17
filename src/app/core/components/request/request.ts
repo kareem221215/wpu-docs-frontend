@@ -8,9 +8,7 @@ import { StudentsHttpService } from '../../http-services/students.http-service';
 import { IRequestDocument } from '../../interfaces/request-document.interface';
 import { IRequest } from '../../interfaces/request.interface';
 import { IStudent } from '../../interfaces/student.interface';
-import { ConfirmService } from '../../services/confirm.service';
 import { RequestsService } from '../../services/requests.service';
-import { ToastService } from '../../services/toast.service';
 
 @Component({
   selector: 'app-request',
@@ -19,12 +17,10 @@ import { ToastService } from '../../services/toast.service';
   styles: ':host { display: contents; }',
 })
 export class RequestComponent implements OnInit {
-  readonly #confirmService = inject(ConfirmService);
   readonly #ref = inject(DynamicDialogRef);
   readonly #requestsHttpService = inject(RequestsHttpService);
   readonly #requestsService = inject(RequestsService);
   readonly #studentsHttpService = inject(StudentsHttpService);
-  readonly #toastService = inject(ToastService);
 
   readonly request = input.required<IRequest>();
 
@@ -58,18 +54,6 @@ export class RequestComponent implements OnInit {
   setNotified(evt: MouseEvent) {
     this.#requestsService.setNotified(evt, this.request()).then(() => {
       this.#ref.close(true);
-    });
-  }
-
-  receive(evt: MouseEvent, doc: IRequestDocument) {
-    this.#confirmService.confirm(evt, `هل تم اسلام الوثيقة (${doc.name}) بالفعل؟`).then(() => {
-      this.#requestsHttpService
-        .receiveRequestDocument$(doc.requestId, doc.requestDocumentId)
-        .subscribe(() => {
-          this.#toastService.success(`تم استلام الوثيقة (${doc.name})`);
-
-          this.#ref.close(true);
-        });
     });
   }
 

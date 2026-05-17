@@ -48,8 +48,8 @@ export class RequestList implements OnInit {
   @ViewChild('paginatorEl') paginatorEl!: Paginator;
 
   readonly #search = {
-    collegeIds: undefined as number[] | undefined,
     archived: undefined as boolean | undefined,
+    collegeIds: undefined as number[] | undefined,
     notified: undefined as boolean | undefined,
     skip: 0,
     studentIds: undefined as number[] | undefined,

@@ -20,16 +20,18 @@ export class RequestsService {
   readonly #toastService = inject(ToastService);
 
   async archive(evt: MouseEvent, request: IRequest) {
-    return this.#confirmService.confirm(evt, `هل أنت متأكد من أرشفة الطلب؟`).then(
-      () =>
-        new Promise<void>((resolve) => {
-          this.#requestsHttpService.archive$(request.requestId).subscribe(() => {
-            this.#toastService.success(`تمت أرشفة الطلب بنجاح`);
+    return this.#confirmService
+      .confirm(evt, `هل أنت متأكد من أرشفة الطلب #${request.requestId}؟`)
+      .then(
+        () =>
+          new Promise<void>((resolve) => {
+            this.#requestsHttpService.archive$(request.requestId).subscribe(() => {
+              this.#toastService.success(`تمت أرشفة الطلب بنجاح`);
 
-            resolve();
-          });
-        }),
-    );
+              resolve();
+            });
+          }),
+      );
   }
 
   openFormDialog(student: IStudent) {
@@ -47,13 +49,15 @@ export class RequestsService {
 
   setNotified(evt: MouseEvent, request: IRequest) {
     return new Promise<void>((resolve) => {
-      this.#confirmService.confirm(evt, `هل تم بالعفل ارسال الطلب عبر تطبيق Whatsapp؟`).then(() => {
-        this.#requestsHttpService.notify$(request.requestId).subscribe(() => {
-          this.#toastService.success('تم حفظ الطلب كمرسل!');
+      this.#confirmService
+        .confirm(evt, `هل تم بالعفل ارسال الطلب #${request.requestId} عبر تطبيق Whatsapp؟`)
+        .then(() => {
+          this.#requestsHttpService.notify$(request.requestId).subscribe(() => {
+            this.#toastService.success('تم حفظ الطلب كمرسل!');
 
-          resolve();
+            resolve();
+          });
         });
-      });
     });
   }
 

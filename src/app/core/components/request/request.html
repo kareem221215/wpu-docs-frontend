@@ -1,6 +1,6 @@
 <div class="flex flex-col gap-6 p-6 overflow-auto">
   <app-dialog-header (close)="close()">
-    <h2 class="text-xl font-bold leading-snug capitalize">طلب استكمال وثائق طالب</h2>
+    <h2 class="text-xl font-bold leading-snug capitalize">الطلب #{{ request().requestId }}</h2>
   </app-dialog-header>
 
   @if (request().notified) {

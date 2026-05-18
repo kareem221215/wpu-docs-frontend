@@ -20,17 +20,11 @@ export class DocumentsHttpService {
       return of([...this.#documents]);
     }
 
-    return this.#httpClient
-      .get<IDocument[]>(this.#baseUrl, {
-        headers: {
-          Authorization: `Bearer ${this.#authService.accessToken}`,
-        },
-      })
-      .pipe(
-        tap((documents) => {
-          this.#documents = documents;
-        }),
-        map((documents) => [...documents]),
-      );
+    return this.#httpClient.get<IDocument[]>(this.#baseUrl).pipe(
+      tap((documents) => {
+        this.#documents = documents;
+      }),
+      map((documents) => [...documents]),
+    );
   }
 }

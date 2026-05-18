@@ -1,4 +1,4 @@
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { definePreset, palette } from '@primeuix/themes';
@@ -8,6 +8,7 @@ import { providePrimeNG } from 'primeng/config';
 import { DialogService } from 'primeng/dynamicdialog';
 import { routes } from './app.routes';
 import { accessTokenInitilizer } from './shared/initilizers/access-token.initilizer';
+import { jwtInterceptor } from './shared/interceptors/jwt.interceptor';
 import { DOCS_SERVICE_URL_TOKEN } from './shared/tokens/docs-service-url.token';
 import { USERS_SERVICE_URL_TOKEN } from './shared/tokens/users-service-url.token';
 
@@ -124,7 +125,7 @@ export const appConfig: ApplicationConfig = {
         },
       },
     }),
-    provideHttpClient(),
+    provideHttpClient(withInterceptors([jwtInterceptor])),
     accessTokenInitilizer,
     MessageService,
     ConfirmationService,

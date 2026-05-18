@@ -24,17 +24,11 @@ export class CollegesHttpService {
       return of([...this.#colleges]);
     }
 
-    return this.#httpClient
-      .get<ICollege[]>(this.#baseUrl, {
-        headers: {
-          Authorization: `Bearer ${this.#authService.accessToken}`,
-        },
-      })
-      .pipe(
-        tap((colleges) => {
-          this.#colleges = colleges;
-        }),
-        map((colleges) => [...colleges]),
-      );
+    return this.#httpClient.get<ICollege[]>(this.#baseUrl).pipe(
+      tap((colleges) => {
+        this.#colleges = colleges;
+      }),
+      map((colleges) => [...colleges]),
+    );
   }
 }

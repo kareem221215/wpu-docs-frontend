@@ -47,9 +47,6 @@ export class RequestsHttpService {
     return this.#httpClient
       .get<IHttpListResponse<IRequest>>(this.#baseUrl, {
         params,
-        headers: {
-          Authorization: `Bearer ${this.#authService.accessToken}`,
-        },
       })
       .pipe(
         map(({ data, total }) => ({
@@ -72,77 +69,42 @@ export class RequestsHttpService {
     }
 
     return this.#httpClient.get(`${this.#baseUrl}/export`, {
-      headers: { Authorization: `Bearer ${this.#authService.accessToken}` },
       params,
       responseType: 'arraybuffer',
     });
   }
 
   fetchRequestDocuments$(requestId: number) {
-    return this.#httpClient
-      .get<IRequestDocument[]>(`${this.#baseUrl}/${requestId}/documents`, {
-        headers: {
-          Authorization: `Bearer ${this.#authService.accessToken}`,
-        },
-      })
-      .pipe(
-        map((documents) =>
-          documents.map(({ createdAt, updatedAt, ...document }) => ({
-            ...document,
-            createdAt: new Date(createdAt),
-            updatedAt: new Date(updatedAt),
-          })),
-        ),
-      );
+    return this.#httpClient.get<IRequestDocument[]>(`${this.#baseUrl}/${requestId}/documents`).pipe(
+      map((documents) =>
+        documents.map(({ createdAt, updatedAt, ...document }) => ({
+          ...document,
+          createdAt: new Date(createdAt),
+          updatedAt: new Date(updatedAt),
+        })),
+      ),
+    );
   }
 
   receiveRequestDocument$(requestId: number, requestDocumentId: number) {
     const url = [this.#baseUrl, requestId, 'documents', requestDocumentId, 'receive'].join('/');
 
-    return this.#httpClient.post<void>(
-      url,
-      {},
-      {
-        headers: {
-          Authorization: `Bearer ${this.#authService.accessToken}`,
-        },
-      },
-    );
+    return this.#httpClient.post<void>(url, {});
   }
 
   archive$(requestId: number) {
     const url = [this.#baseUrl, requestId, 'archive'].join('/');
 
-    return this.#httpClient.post<void>(
-      url,
-      {},
-      {
-        headers: {
-          Authorization: `Bearer ${this.#authService.accessToken}`,
-        },
-      },
-    );
+    return this.#httpClient.post<void>(url, {});
   }
 
   notify$(requestId: number) {
     const url = [this.#baseUrl, requestId, 'notify'].join('/');
 
-    return this.#httpClient.post<void>(
-      url,
-      {},
-      {
-        headers: {
-          Authorization: `Bearer ${this.#authService.accessToken}`,
-        },
-      },
-    );
+    return this.#httpClient.post<void>(url, {});
   }
 
   create$(data: { studentId: number; documentIds: number[]; documentNames: string[] }) {
-    return this.#httpClient.post<void>(this.#baseUrl, data, {
-      headers: {
-        Authorization: `Bearer ${this.#authService.accessToken}`,
-      },
-    });
+    return this.#httpClient.post<void>(this.#baseUrl, data);
   }
 }

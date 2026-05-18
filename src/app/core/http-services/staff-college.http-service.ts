@@ -13,26 +13,14 @@ export class StaffCollegeHttpService {
   readonly #baseUrl = `${this.#docsServiceUrl}/staff-college`;
 
   create$(data: { collegeId: number; staffId: number }) {
-    return this.#httpClient.post<void>(this.#baseUrl, data, {
-      headers: {
-        Authorization: `Bearer ${this.#authService.accessToken}`,
-      },
-    });
+    return this.#httpClient.post<void>(this.#baseUrl, data);
   }
 
   delete$(collegeId: number, staffId: number) {
-    return this.#httpClient.delete<void>(`${this.#baseUrl}/${collegeId}/${staffId}`, {
-      headers: {
-        Authorization: `Bearer ${this.#authService.accessToken}`,
-      },
-    });
+    return this.#httpClient.delete<void>(`${this.#baseUrl}/${collegeId}/${staffId}`);
   }
 
   fetch$() {
-    return this.#httpClient.get<IStaffCollege[]>(this.#baseUrl, {
-      headers: {
-        Authorization: `Bearer ${this.#authService.accessToken}`,
-      },
-    });
+    return this.#httpClient.get<IStaffCollege[]>(this.#baseUrl);
   }
 }

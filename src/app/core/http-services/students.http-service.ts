@@ -4,16 +4,17 @@ import { IHttpFetchPayload } from '../../shared/interfaces/http-fetch-payload.in
 import { IHttpListResponse } from '../../shared/interfaces/http-list-response.interface';
 import { AuthService } from '../../shared/services/auth.service';
 import { HttpService } from '../../shared/services/http.service';
+import { DOCS_SERVICE_URL_TOKEN } from '../../shared/tokens/docs-service-url.token';
 import { IStudent } from '../interfaces/student.interface';
 
 @Injectable({ providedIn: 'root' })
 export class StudentsHttpService {
   readonly #authService = inject(AuthService);
+  readonly #docsServiceUrl = inject<string>(DOCS_SERVICE_URL_TOKEN);
   readonly #httpClient = inject(HttpClient);
   readonly #httpService = inject(HttpService);
 
-  readonly #baseUrl = 'http://172.25.3.20/wpu-docs/apis/students';
-  // readonly #baseUrl = 'http://localhost:3000/wpu-docs/apis/students';
+  readonly #baseUrl = `${this.#docsServiceUrl}/students`;
 
   fetch$(payload: IHttpFetchPayload & { collegeIds?: number[] }) {
     let params = this.#httpService.fetchPayloadToParams(payload);

@@ -2,15 +2,16 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { map, of, tap } from 'rxjs';
 import { AuthService } from '../../shared/services/auth.service';
+import { DOCS_SERVICE_URL_TOKEN } from '../../shared/tokens/docs-service-url.token';
 import { IDocument } from '../interfaces/document.interface';
 
 @Injectable({ providedIn: 'root' })
 export class DocumentsHttpService {
   readonly #authService = inject(AuthService);
+  readonly #docsServiceUrl = inject<string>(DOCS_SERVICE_URL_TOKEN);
   readonly #httpClient = inject(HttpClient);
 
-  readonly #baseUrl = 'http://172.25.3.20/wpu-docs/apis/documents';
-  // readonly #baseUrl = 'http://localhost:3000/wpu-docs/apis/documents';
+  readonly #baseUrl = `${this.#docsServiceUrl}/documents`;
 
   #documents!: IDocument[];
 

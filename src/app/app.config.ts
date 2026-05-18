@@ -8,6 +8,8 @@ import { providePrimeNG } from 'primeng/config';
 import { DialogService } from 'primeng/dynamicdialog';
 import { routes } from './app.routes';
 import { accessTokenInitilizer } from './shared/initilizers/access-token.initilizer';
+import { DOCS_SERVICE_URL_TOKEN } from './shared/tokens/docs-service-url.token';
+import { USERS_SERVICE_URL_TOKEN } from './shared/tokens/users-service-url.token';
 
 const MyPreset = definePreset(Aura, {
   semantic: {
@@ -127,5 +129,13 @@ export const appConfig: ApplicationConfig = {
     MessageService,
     ConfirmationService,
     DialogService,
+    {
+      provide: USERS_SERVICE_URL_TOKEN,
+      useValue: 'http://172.25.3.20/wpu-users/apis',
+    },
+    {
+      provide: DOCS_SERVICE_URL_TOKEN,
+      useValue: 'http://172.25.3.20/wpu-docs/apis',
+    },
   ],
 };

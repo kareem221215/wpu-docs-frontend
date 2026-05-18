@@ -94,15 +94,28 @@
       <td>{{ student.name }}</td>
       <td class="font-mono text-center">{{ student.username }}</td>
       <td>{{ student.collegeName }}</td>
-      <td class="font-mono text-center">{{ student.phone }}</td>
+      @if (student.phone) {
+        <td class="font-mono text-center">
+          {{ student.phone }}
+        </td>
+      } @else {
+        <td>
+          <div class="flex gap-2 items-center justify-center text-red-600">
+            <i class="pi pi-exclamation-triangle"></i>
+            <span>غير متوفر</span>
+          </div>
+        </td>
+      }
       <td class="text-nowrap">
-        <p-button
-          label="ارسال طلب"
-          size="small"
-          icon="pi pi-whatsapp"
-          severity="secondary"
-          (onClick)="openRequestFormDialog(student)"
-        />
+        @if (student.phone) {
+          <p-button
+            label="ارسال طلب"
+            size="small"
+            icon="pi pi-whatsapp"
+            severity="secondary"
+            (onClick)="openRequestFormDialog(student)"
+          />
+        }
       </td>
     </tr>
   </ng-template>

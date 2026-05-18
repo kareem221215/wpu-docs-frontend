@@ -141,8 +141,8 @@ export class RequestList implements OnInit {
     });
   }
 
-  onSelectStudent({ userId }: IStudent) {
-    this.#search.studentIds = userId ? [userId] : undefined;
+  onSelectStudent({ studentId }: IStudent) {
+    this.#search.studentIds = studentId ? [studentId] : undefined;
     this.#search.skip = 0;
 
     this.fetch();

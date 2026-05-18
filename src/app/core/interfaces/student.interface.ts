@@ -5,6 +5,6 @@ export interface IStudent {
   readonly name: string;
   readonly phone: string | null;
   readonly status: string;
-  readonly userId: number;
-  readonly username: string;
+  readonly studentId: number;
+  readonly uid: string;
 }

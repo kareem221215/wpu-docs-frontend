@@ -65,7 +65,7 @@ export class RequestForm implements OnInit {
     const student = this.student();
 
     if (student) {
-      this.form.controls.studentId.setValue(student.userId);
+      this.form.controls.studentId.setValue(student.studentId);
 
       this.#student = student;
     }

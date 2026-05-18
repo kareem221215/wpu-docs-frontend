@@ -70,7 +70,6 @@
       <th class="text-nowrap">
         <div class="flex gap-2 items-center">
           <i class="pi pi-hashtag"></i>
-          رقم الطلب
         </div>
       </th>
 
@@ -98,7 +97,7 @@
       <th class="text-nowrap">
         <div class="flex gap-2 items-center">
           <i class="pi pi-exclamation-triangle"></i>
-          عدد الوثائق المطلوبة
+          عدد الوثائق
         </div>
       </th>
 
@@ -109,7 +108,7 @@
         </div>
       </th>
 
-      <th class="text-center">
+      <th class="text-center w-1">
         <i class="pi pi-bolt"></i>
       </th>
     </tr>
@@ -157,8 +156,12 @@
       </td>
 
       <td class="font-mono text-nowrap text-center">
-        {{ request.createdAt.toLocaleDateString() }} -
-        {{ request.createdAt.toLocaleTimeString() }}
+        <p>
+          {{ request.createdAt.toLocaleDateString() }}
+        </p>
+        <p>
+          {{ request.createdAt.toLocaleTimeString() }}
+        </p>
       </td>
 
       <td class="text-nowrap space-x-2">

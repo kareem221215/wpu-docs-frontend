@@ -8,6 +8,7 @@ import { providePrimeNG } from 'primeng/config';
 import { DialogService } from 'primeng/dynamicdialog';
 import { routes } from './app.routes';
 import { accessTokenInitilizer } from './shared/initilizers/access-token.initilizer';
+import { cacheInterceptor } from './shared/interceptors/cache.interceptor';
 import { jwtInterceptor } from './shared/interceptors/jwt.interceptor';
 import { DOCS_SERVICE_URL_TOKEN } from './shared/tokens/docs-service-url.token';
 import { USERS_SERVICE_URL_TOKEN } from './shared/tokens/users-service-url.token';
@@ -125,7 +126,7 @@ export const appConfig: ApplicationConfig = {
         },
       },
     }),
-    provideHttpClient(withInterceptors([jwtInterceptor])),
+    provideHttpClient(withInterceptors([jwtInterceptor, cacheInterceptor])),
     accessTokenInitilizer,
     MessageService,
     ConfirmationService,

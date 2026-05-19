@@ -3,7 +3,6 @@ import { inject, Injectable } from '@angular/core';
 import { map } from 'rxjs';
 import { IHttpFetchPayload } from '../../shared/interfaces/http-fetch-payload.interface';
 import { IHttpListResponse } from '../../shared/interfaces/http-list-response.interface';
-import { AuthService } from '../../shared/services/auth.service';
 import { HttpService } from '../../shared/services/http.service';
 import { DOCS_SERVICE_URL_TOKEN } from '../../shared/tokens/docs-service-url.token';
 import { IRequestDocument } from '../interfaces/request-document.interface';
@@ -11,7 +10,6 @@ import { IRequest } from '../interfaces/request.interface';
 
 @Injectable({ providedIn: 'root' })
 export class RequestsHttpService {
-  readonly #authService = inject(AuthService);
   readonly #docsServiceUrl = inject<string>(DOCS_SERVICE_URL_TOKEN);
   readonly #httpClient = inject(HttpClient);
   readonly #httpService = inject(HttpService);

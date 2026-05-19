@@ -1,5 +1,6 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpContext } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
+import { CACHE_HTTP_CONTEXT_TOKEN } from '../../shared/http-context-tokens/cache.http-context-token';
 import { IHttpFetchPayload } from '../../shared/interfaces/http-fetch-payload.interface';
 import { IHttpListResponse } from '../../shared/interfaces/http-list-response.interface';
 import { HttpService } from '../../shared/services/http.service';
@@ -19,6 +20,7 @@ export class StaffHttpService {
 
     return this.#httpClient.get<IHttpListResponse<IStaff>>(this.#baseUrl, {
       params,
+      context: new HttpContext().set(CACHE_HTTP_CONTEXT_TOKEN, true),
     });
   }
 }

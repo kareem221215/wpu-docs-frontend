@@ -1,9 +1,10 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpContext } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { map, of, tap } from 'rxjs';
+import { of } from 'rxjs';
+import { CACHE_HTTP_CONTEXT_TOKEN } from '../../shared/http-context-tokens/cache.http-context-token';
 import { AuthService } from '../../shared/services/auth.service';
-import { ICollege } from '../interfaces/college.interface';
 import { USERS_SERVICE_URL_TOKEN } from '../../shared/tokens/users-service-url.token';
+import { ICollege } from '../interfaces/college.interface';
 
 @Injectable({ providedIn: 'root' })
 export class CollegesHttpService {
@@ -13,22 +14,13 @@ export class CollegesHttpService {
 
   readonly #baseUrl = `${this.#usersServiceUrl}/colleges`;
 
-  #colleges!: ICollege[];
-
   fetch$() {
     if (!this.#authService.isAdmin) {
       return of([]);
     }
 
-    if (this.#colleges) {
-      return of([...this.#colleges]);
-    }
-
-    return this.#httpClient.get<ICollege[]>(this.#baseUrl).pipe(
-      tap((colleges) => {
-        this.#colleges = colleges;
-      }),
-      map((colleges) => [...colleges]),
-    );
+    return this.#httpClient.get<ICollege[]>(this.#baseUrl, {
+      context: new HttpContext().set(CACHE_HTTP_CONTEXT_TOKEN, true),
+    });
   }
 }

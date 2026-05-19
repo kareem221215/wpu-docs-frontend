@@ -29,6 +29,8 @@ export class StudentsHttpService {
   }
 
   fetchById$(id: number) {
-    return this.#httpClient.get<IStudent>(`${this.#baseUrl}/${id}`);
+    return this.#httpClient.get<IStudent>(`${this.#baseUrl}/${id}`, {
+      context: new HttpContext().set(CACHE_HTTP_CONTEXT_TOKEN, true),
+    });
   }
 }

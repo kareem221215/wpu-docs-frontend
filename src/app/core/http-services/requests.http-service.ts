@@ -1,6 +1,7 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpContext, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { map } from 'rxjs';
+import { CACHE_HTTP_CONTEXT_TOKEN } from '../../shared/http-context-tokens/cache.http-context-token';
 import { IHttpFetchPayload } from '../../shared/interfaces/http-fetch-payload.interface';
 import { IHttpListResponse } from '../../shared/interfaces/http-list-response.interface';
 import { HttpService } from '../../shared/services/http.service';
@@ -56,15 +57,19 @@ export class RequestsHttpService {
   }
 
   fetchRequestDocuments$(requestId: number) {
-    return this.#httpClient.get<IRequestDocument[]>(`${this.#baseUrl}/${requestId}/documents`).pipe(
-      map((documents) =>
-        documents.map(({ createdAt, updatedAt, ...document }) => ({
-          ...document,
-          createdAt: new Date(createdAt),
-          updatedAt: new Date(updatedAt),
-        })),
-      ),
-    );
+    return this.#httpClient
+      .get<IRequestDocument[]>(`${this.#baseUrl}/${requestId}/documents`, {
+        context: new HttpContext().set(CACHE_HTTP_CONTEXT_TOKEN, true),
+      })
+      .pipe(
+        map((documents) =>
+          documents.map(({ createdAt, updatedAt, ...document }) => ({
+            ...document,
+            createdAt: new Date(createdAt),
+            updatedAt: new Date(updatedAt),
+          })),
+        ),
+      );
   }
 
   receiveRequestDocument$(requestId: number, requestDocumentId: number) {

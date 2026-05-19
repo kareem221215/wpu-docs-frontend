@@ -8,6 +8,13 @@ import { DOCS_SERVICE_URL_TOKEN } from '../../shared/tokens/docs-service-url.tok
 import { IRequestDocument } from '../interfaces/request-document.interface';
 import { IRequest } from '../interfaces/request.interface';
 
+interface IRequestsHttpFetchPayload {
+  readonly archived?: boolean;
+  readonly collegeIds?: number[];
+  readonly notified?: boolean;
+  readonly studentIds?: number[];
+}
+
 @Injectable({ providedIn: 'root' })
 export class RequestsHttpService {
   readonly #docsServiceUrl = inject<string>(DOCS_SERVICE_URL_TOKEN);
@@ -16,31 +23,11 @@ export class RequestsHttpService {
 
   readonly #baseUrl = `${this.#docsServiceUrl}/requests`;
 
-  fetch$(
-    payload: IHttpFetchPayload & {
-      archived?: boolean;
-      collegeIds?: number[];
-      notified?: boolean;
-      studentIds?: number[];
-    },
-  ) {
-    let params = this.#httpService.fetchPayloadToParams(payload);
-
-    if (payload.collegeIds) {
-      params = params.append('collegeIds', payload.collegeIds.join(','));
-    }
-
-    if (payload.studentIds) {
-      params = params.append('studentIds', payload.studentIds.join(','));
-    }
-
-    if (payload.archived !== undefined) {
-      params = params.append('archived', payload.archived);
-    }
-
-    if (payload.notified !== undefined) {
-      params = params.append('notified', payload.notified);
-    }
+  fetch$(payload: IHttpFetchPayload & IRequestsHttpFetchPayload) {
+    const params = this.#handleRequestsHttpFetchPayload(
+      this.#httpService.fetchPayloadToParams(payload),
+      payload,
+    );
 
     return this.#httpClient
       .get<IHttpListResponse<IRequest>>(this.#baseUrl, {
@@ -59,12 +46,8 @@ export class RequestsHttpService {
       );
   }
 
-  export$(collegeIds?: number[]) {
-    let params = new HttpParams();
-
-    if (collegeIds) {
-      params = params.append('collegeIds', collegeIds.join(','));
-    }
+  export$(payload: IRequestsHttpFetchPayload) {
+    const params = this.#handleRequestsHttpFetchPayload(new HttpParams(), payload);
 
     return this.#httpClient.get(`${this.#baseUrl}/export`, {
       params,
@@ -104,5 +87,25 @@ export class RequestsHttpService {
 
   create$(data: { studentId: number; documentIds: number[]; documentNames: string[] }) {
     return this.#httpClient.post<void>(this.#baseUrl, data);
+  }
+
+  #handleRequestsHttpFetchPayload(params: HttpParams, payload: IRequestsHttpFetchPayload) {
+    if (payload.collegeIds) {
+      params = params.append('collegeIds', payload.collegeIds.join(','));
+    }
+
+    if (payload.studentIds) {
+      params = params.append('studentIds', payload.studentIds.join(','));
+    }
+
+    if (payload.archived !== undefined) {
+      params = params.append('archived', payload.archived);
+    }
+
+    if (payload.notified !== undefined) {
+      params = params.append('notified', payload.notified);
+    }
+
+    return params;
   }
 }

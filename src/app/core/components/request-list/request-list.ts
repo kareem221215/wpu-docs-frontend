@@ -111,7 +111,7 @@ export class RequestList implements OnInit {
   }
 
   export() {
-    this.#requestsHttpService.export$(this.#search.collegeIds).subscribe((file) => {
+    this.#requestsHttpService.export$(this.#search).subscribe((file) => {
       const url = window.URL.createObjectURL(new Blob([file]));
       const link = document.createElement('a');
 

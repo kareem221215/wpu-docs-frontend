@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal, ViewChild } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { AutoComplete, AutoCompleteCompleteEvent } from 'primeng/autocomplete';
@@ -6,7 +6,6 @@ import { Button } from 'primeng/button';
 import { DialogService } from 'primeng/dynamicdialog';
 import { IconField } from 'primeng/iconfield';
 import { InputIcon } from 'primeng/inputicon';
-import { Paginator } from 'primeng/paginator';
 import { Select } from 'primeng/select';
 import { TableLazyLoadEvent, TableModule } from 'primeng/table';
 import { finalize, map, switchMap } from 'rxjs';
@@ -44,8 +43,6 @@ export class RequestList implements OnInit {
 
   readonly colleges = toSignal(this.#collegesHttpService.fetch$(), { initialValue: [] });
   readonly isAdmin = toSignal(this.#authService.isAdmin$);
-
-  @ViewChild('paginatorEl') paginatorEl!: Paginator;
 
   readonly #search = {
     archived: undefined as boolean | undefined,

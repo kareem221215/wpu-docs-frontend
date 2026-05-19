@@ -5,7 +5,7 @@
       <h2 class="text-xl font-bold leading-snug capitalize">
         <span>ارسال طلب</span>
         @if (student()) {
-          <span>&nbsp;للطالب {{ student()!.name }}</span>
+          <span>&nbsp;للطالب(ة) {{ student()!.name }}</span>
         }
       </h2>
     </div>
@@ -20,7 +20,7 @@
     @if (!student()) {
       <div class="flex flex-col gap-1">
         <label for="studentId">
-          <span>الطالب</span>
+          <span>الطالب(ة)</span>
           <sup class="text-red-500">*</sup>
         </label>
         <p-iconfield>
@@ -31,7 +31,7 @@
             [suggestions]="students()"
             completeOnFocus
             dropdown
-            emptyMessage="لم يتم العثور على أي طالب"
+            emptyMessage="لم يتم العثور على أي طالب(ة)"
             fluid
             forceSelection
             formControlName="studentId"

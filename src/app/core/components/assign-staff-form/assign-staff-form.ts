@@ -57,7 +57,7 @@ export class AssignStaffForm implements OnInit {
 
   onSearchStaff({ query }: AutoCompleteCompleteEvent) {
     this.#staffHttpService.fetch$({ searchTxt: query, take: 5 }).subscribe(({ data }) => {
-      this.staff.set(data);
+      this.staff.set([...data]);
     });
   }
 

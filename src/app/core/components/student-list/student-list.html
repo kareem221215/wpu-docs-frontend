@@ -34,24 +34,24 @@
         </p-inputicon>
         <input
           (input)="onSearch('searchTxt', $event.target.value)"
+          [value]="searchTxt()"
           fluid
+          name="student-search"
           pInputText
           placeholder="بحث"
           type="text"
-          [value]="searchTxt()"
-          name="student-search"
         />
       </p-iconfield>
 
       @if (isAdmin()) {
         <p-select
           (onChange)="onSearch('collegeId', $event.value)"
+          [(ngModel)]="collegeId"
           [options]="colleges()"
           optionLabel="name"
           optionValue="collegeId"
           placeholder="اختر كلية"
           showClear
-          [(ngModel)]="collegeId"
         />
       }
     </div>

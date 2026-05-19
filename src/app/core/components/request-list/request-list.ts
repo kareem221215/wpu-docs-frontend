@@ -1,5 +1,6 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AutoComplete, AutoCompleteCompleteEvent } from 'primeng/autocomplete';
 import { Button } from 'primeng/button';
@@ -23,9 +24,9 @@ import { RequestComponent } from '../request/request';
   selector: 'app-request-list',
   templateUrl: './request-list.html',
   styles: ':host { display: contents; }',
-  imports: [AutoComplete, Button, IconField, InputIcon, Select, TableModule],
+  imports: [AutoComplete, Button, FormsModule, IconField, InputIcon, Select, TableModule],
 })
-export class RequestList implements OnInit {
+export class RequestList {
   readonly #activatedRoute = inject(ActivatedRoute);
   readonly #authService = inject(AuthService);
   readonly #collegesHttpService = inject(CollegesHttpService);
@@ -48,32 +49,36 @@ export class RequestList implements OnInit {
 
   readonly #search = {
     archived: undefined as boolean | undefined,
-    collegeIds: undefined as number[] | undefined,
     notified: undefined as boolean | undefined,
-    studentIds: undefined as number[] | undefined,
-    take: this.pageSize,
   };
 
+  collegeId: number | null = null;
+  student: IStudent | null = null;
+
   constructor() {
-    this.#activatedRoute.queryParams.pipe(takeUntilDestroyed()).subscribe(({ skip }) => {
-      this.skip.set(skip ? +skip : 0);
+    let first = true;
 
-      this.fetch();
-    });
-  }
+    this.#activatedRoute.queryParams
+      .pipe(takeUntilDestroyed())
+      .subscribe(({ archived, collegeId, notified, skip, studentId }) => {
+        this.collegeId = collegeId ? +collegeId : null;
+        this.#search.archived = archived ? archived === 'true' : undefined;
+        this.#search.notified = notified ? notified === 'true' : undefined;
 
-  ngOnInit(): void {
-    const queryParamMap = this.#activatedRoute.snapshot.queryParamMap;
-    const archived = queryParamMap.get('archived');
-    const notified = queryParamMap.get('notified');
+        this.skip.set(skip ? +skip : 0);
 
-    if (archived) {
-      this.#search.archived = archived === 'true';
-    }
+        if (first && studentId) {
+          this.#studentsHttpService.fetchById$(+studentId).subscribe((student) => {
+            this.student = student;
 
-    if (notified) {
-      this.#search.notified = notified === 'true';
-    }
+            this.fetch();
+          });
+        } else {
+          this.fetch();
+        }
+
+        first = false;
+      });
   }
 
   openRequestViewDialog(request: IRequest) {
@@ -95,7 +100,7 @@ export class RequestList implements OnInit {
     });
   }
 
-  onLazyLoad({ first }: TableLazyLoadEvent) {
+  onLazyLoad({ first = 0 }: TableLazyLoadEvent) {
     this.#router.navigate([], {
       queryParams: { skip: first || undefined },
       queryParamsHandling: 'merge',
@@ -106,7 +111,13 @@ export class RequestList implements OnInit {
     this.loading.set(true);
 
     this.#requestsHttpService
-      .fetch$({ ...this.#search, skip: this.skip() })
+      .fetch$({
+        ...this.#search,
+        collegeIds: this.collegeId ? [this.collegeId] : undefined,
+        skip: this.skip(),
+        studentIds: this.student ? [this.student.studentId] : undefined,
+        take: this.pageSize,
+      })
       .pipe(
         finalize(() => {
           this.loading.set(false);
@@ -135,31 +146,17 @@ export class RequestList implements OnInit {
     });
   }
 
-  onCollegeChange(collegeId: number | null) {
-    this.#search.collegeIds = collegeId ? [collegeId] : undefined;
-    // this.#search.skip = 0;
-
-    this.fetch();
-  }
-
   onSearchStudent({ query }: AutoCompleteCompleteEvent) {
     this.#studentsHttpService.fetch$({ searchTxt: query, take: 5 }).subscribe(({ data }) => {
-      this.students.set(data);
+      this.students.set([...data]);
     });
   }
 
-  onSelectStudent({ studentId }: IStudent) {
-    this.#search.studentIds = studentId ? [studentId] : undefined;
-    // this.#search.skip = 0;
-
-    this.fetch();
-  }
-
-  onClearStudent() {
-    this.#search.studentIds = undefined;
-    // this.#search.skip = 0;
-
-    this.fetch();
+  onSearch(prop: 'collegeId' | 'studentId', val?: number) {
+    this.#router.navigate([], {
+      queryParams: { [prop]: val || undefined, skip: undefined },
+      queryParamsHandling: 'merge',
+    });
   }
 
   archive(evt: MouseEvent, request: IRequest) {

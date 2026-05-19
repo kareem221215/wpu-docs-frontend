@@ -11,6 +11,7 @@
 
 <p-table
   (onLazyLoad)="onLazyLoad($event)"
+  [first]="skip()"
   [loading]="loading()"
   [rows]="pageSize"
   [totalRecords]="requests().total"

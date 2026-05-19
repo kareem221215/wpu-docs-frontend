@@ -1,6 +1,6 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute } from '@angular/router';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AutoComplete, AutoCompleteCompleteEvent } from 'primeng/autocomplete';
 import { Button } from 'primeng/button';
 import { DialogService } from 'primeng/dynamicdialog';
@@ -32,13 +32,15 @@ export class RequestList implements OnInit {
   readonly #dialogService = inject(DialogService);
   readonly #requestsHttpService = inject(RequestsHttpService);
   readonly #requestsService = inject(RequestsService);
+  readonly #router = inject(Router);
   readonly #studentsHttpService = inject(StudentsHttpService);
 
   readonly pageSize = 8;
 
-  readonly currentPage = signal(0);
   readonly loading = signal(true);
   readonly requests = signal<IHttpListResponse<IRequest>>({ data: [], total: 0 });
+  readonly searchTxt = signal('');
+  readonly skip = signal(0);
   readonly students = signal<IStudent[]>([]);
 
   readonly colleges = toSignal(this.#collegesHttpService.fetch$(), { initialValue: [] });
@@ -48,10 +50,17 @@ export class RequestList implements OnInit {
     archived: undefined as boolean | undefined,
     collegeIds: undefined as number[] | undefined,
     notified: undefined as boolean | undefined,
-    skip: 0,
     studentIds: undefined as number[] | undefined,
     take: this.pageSize,
   };
+
+  constructor() {
+    this.#activatedRoute.queryParams.pipe(takeUntilDestroyed()).subscribe(({ skip }) => {
+      this.skip.set(skip ? +skip : 0);
+
+      this.fetch();
+    });
+  }
 
   ngOnInit(): void {
     const queryParamMap = this.#activatedRoute.snapshot.queryParamMap;
@@ -87,16 +96,17 @@ export class RequestList implements OnInit {
   }
 
   onLazyLoad({ first }: TableLazyLoadEvent) {
-    this.#search.skip = first || 0;
-
-    this.fetch();
+    this.#router.navigate([], {
+      queryParams: { skip: first || undefined },
+      queryParamsHandling: 'merge',
+    });
   }
 
   fetch() {
     this.loading.set(true);
 
     this.#requestsHttpService
-      .fetch$(this.#search)
+      .fetch$({ ...this.#search, skip: this.skip() })
       .pipe(
         finalize(() => {
           this.loading.set(false);
@@ -127,7 +137,7 @@ export class RequestList implements OnInit {
 
   onCollegeChange(collegeId: number | null) {
     this.#search.collegeIds = collegeId ? [collegeId] : undefined;
-    this.#search.skip = 0;
+    // this.#search.skip = 0;
 
     this.fetch();
   }
@@ -140,14 +150,14 @@ export class RequestList implements OnInit {
 
   onSelectStudent({ studentId }: IStudent) {
     this.#search.studentIds = studentId ? [studentId] : undefined;
-    this.#search.skip = 0;
+    // this.#search.skip = 0;
 
     this.fetch();
   }
 
   onClearStudent() {
     this.#search.studentIds = undefined;
-    this.#search.skip = 0;
+    // this.#search.skip = 0;
 
     this.fetch();
   }

@@ -67,13 +67,19 @@ export class RequestList {
 
         this.skip.set(skip ? +skip : 0);
 
-        if (first && studentId) {
-          this.#studentsHttpService.fetchById$(+studentId).subscribe((student) => {
-            this.student = student;
+        if (studentId) {
+          if (first) {
+            this.#studentsHttpService.fetchById$(+studentId).subscribe((student) => {
+              this.student = student;
 
+              this.fetch();
+            });
+          } else {
             this.fetch();
-          });
+          }
         } else {
+          this.student = null;
+
           this.fetch();
         }
 

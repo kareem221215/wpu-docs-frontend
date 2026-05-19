@@ -35,7 +35,6 @@ export class RequestList implements OnInit {
   readonly #requestsService = inject(RequestsService);
   readonly #studentsHttpService = inject(StudentsHttpService);
 
-  readonly isAdmin = toSignal(this.#authService.isAdmin$);
   readonly pageSize = 8;
 
   readonly currentPage = signal(0);
@@ -44,6 +43,7 @@ export class RequestList implements OnInit {
   readonly students = signal<IStudent[]>([]);
 
   readonly colleges = toSignal(this.#collegesHttpService.fetch$(), { initialValue: [] });
+  readonly isAdmin = toSignal(this.#authService.isAdmin$);
 
   @ViewChild('paginatorEl') paginatorEl!: Paginator;
 

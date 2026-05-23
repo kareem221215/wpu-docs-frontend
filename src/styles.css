@@ -57,6 +57,10 @@ body {
   }
 
   .p-datatable {
+    .p-overlay-mask {
+      @apply bg-transparent!;
+    }
+
     .p-datatable-header {
       @apply bg-white/10 shadow-md shadow-zinc-500;
     }

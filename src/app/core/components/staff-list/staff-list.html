@@ -18,7 +18,7 @@
   <hr />
 </div>
 
-<p-table [value]="staffCollegeList()">
+<p-table [value]="staffCollegeList()" [loading]="loading()">
   <ng-template #emptymessage>
     <tr>
       <td colspan="6" class="text-center">لم يتم تعيين أي مشرف.</td>

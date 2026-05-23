@@ -1,6 +1,6 @@
 <div class="flex flex-col lg:flex-row gap-2 text-white font-medium text-shadow-md justify-stretch">
   <div class="flex gap-2 justify-stretch w-full">
-    @if (stats().staffCount !== null) {
+    @if (isAdmin()) {
       <a class="stats-card" routerLink="/staff">
         <i class="pi pi-users"></i>
         <span>المشرفين</span>

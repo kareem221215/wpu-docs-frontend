@@ -2,43 +2,82 @@
   <div class="flex gap-2 justify-stretch w-full">
     @if (isAdmin()) {
       <a class="stats-card" routerLink="/staff">
-        <i class="pi pi-users"></i>
-        <span>المشرفين</span>
-        <span>{{ stats().staffCount }}</span>
+        <ng-container
+          *ngTemplateOutlet="
+            numTpl;
+            context: { $implicit: stats().staffCount, label: 'المشرفين', icon: 'pi-users' }
+          "
+        />
       </a>
     }
     <a class="stats-card" routerLink="/students">
-      <i class="pi pi-graduation-cap"></i>
-      <span>الطلاب</span>
-      <span>{{ stats().studentCount }}</span>
+      <ng-container
+        *ngTemplateOutlet="
+          numTpl;
+          context: { $implicit: stats().studentCount, label: 'الطلاب', icon: 'pi-graduation-cap' }
+        "
+      />
     </a>
     <a class="stats-card" routerLink="/requests">
-      <i class="pi pi-file"></i>
-      <span>اجمالي الطلبات</span>
-      <span>{{ stats().requestCount }}</span>
+      <ng-container
+        *ngTemplateOutlet="
+          numTpl;
+          context: { $implicit: stats().requestCount, label: 'اجمالي الطلبات', icon: 'pi-file' }
+        "
+      />
     </a>
   </div>
   <div class="flex gap-2 justify-stretch w-full">
     <a class="stats-card bg-red-600/20" routerLink="/requests" [queryParams]="{ notified: false }">
-      <i class="pi pi-ban"></i>
-      <span>الطلبات غير المرسلة</span>
-      <span>{{ stats().notNotifiedRequestCount }}</span>
+      <ng-container
+        *ngTemplateOutlet="
+          numTpl;
+          context: {
+            $implicit: stats().notNotifiedRequestCount,
+            label: 'الطلبات غير المرسلة',
+            icon: 'pi-ban',
+          }
+        "
+      />
     </a>
     <a
       class="stats-card bg-orange-500/20"
       routerLink="/requests"
       [queryParams]="{ archived: false, notified: true }"
     >
-      <i class="pi pi-hourglass"></i>
-      <span>الطلبات قيد الانتظار</span>
-      <span>
-        {{ stats().requestCount - stats().archivedRequestCount - stats().notNotifiedRequestCount }}
-      </span>
+      <ng-container
+        *ngTemplateOutlet="
+          numTpl;
+          context: {
+            $implicit:
+              stats().requestCount - stats().archivedRequestCount - stats().notNotifiedRequestCount,
+            label: 'الطلبات قيد الانتظار',
+            icon: 'pi-hourglass',
+          }
+        "
+      />
     </a>
     <a class="stats-card bg-green-800/20" routerLink="/requests" [queryParams]="{ archived: true }">
-      <i class="pi pi-folder"></i>
-      <span>الطلبات المؤرشفة</span>
-      <span>{{ stats().archivedRequestCount }}</span>
+      <ng-container
+        *ngTemplateOutlet="
+          numTpl;
+          context: {
+            $implicit: stats().archivedRequestCount,
+            label: 'الطلبات المؤرشفة',
+            icon: 'pi-folder',
+          }
+        "
+      />
     </a>
   </div>
 </div>
+
+<ng-template #numTpl let-num let-label="label" let-icon="icon">
+  <i class="pi" [ngClass]="icon"></i>
+  <span>{{ label }}</span>
+  @if (loading()) {
+    <i class="pi pi-spinner pi-spin leading-normal!"></i>
+  } @else {
+    <span>{{ num }}</span>
+  }
+</ng-template>

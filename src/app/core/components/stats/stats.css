@@ -9,7 +9,7 @@
   padding: calc(var(--spacing) * 4);
   width: 100%;
 
-  .pi {
+  .pi:first-child {
     font-size: var(--text-3xl);
   }
 

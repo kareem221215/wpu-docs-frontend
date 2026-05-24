@@ -1,4 +1,5 @@
 import { Component, inject, input, OnInit, signal } from '@angular/core';
+import { Badge } from 'primeng/badge';
 import { Button } from 'primeng/button';
 import { DynamicDialogRef } from 'primeng/dynamicdialog';
 import { Message } from 'primeng/message';
@@ -13,7 +14,7 @@ import { RequestsService } from '../../services/requests.service';
 @Component({
   selector: 'app-request',
   templateUrl: './request.html',
-  imports: [DialogHeader, Message, Button],
+  imports: [DialogHeader, Message, Button, Badge],
   styles: ':host { display: contents; }',
 })
 export class RequestComponent implements OnInit {

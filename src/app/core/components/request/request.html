@@ -52,6 +52,7 @@
         <!-- <div class="flex gap-4 items-center"> -->
         <span>{{ $index + 1 }}</span>
         <span class="font-medium">{{ doc.name }}</span>
+        <p-badge [value]="doc.count" />
         <!-- </div> -->
       </div>
     }

@@ -182,11 +182,7 @@ export class RequestList {
         ),
       )
       .subscribe(({ documents, student }) => {
-        this.#requestsService.send(
-          student,
-          [],
-          documents.map(({ name }) => name),
-        );
+        this.#requestsService.send(student, documents);
       });
   }
 

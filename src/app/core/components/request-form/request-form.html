@@ -50,6 +50,7 @@
         <sup class="text-red-500">*</sup>
       </label>
       <p-listbox
+        (onChange)="onDocumentSelectionChange($event)"
         [multiple]="true"
         [options]="documents()"
         [pt]="{ list: { class: 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3' } }"
@@ -59,27 +60,28 @@
         formControlName="documentIds"
         id="documentIds"
         optionLabel="name"
-        optionLabel="name"
         optionValue="documentId"
         scrollHeight="100%"
       />
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        @for (control of form.controls.documentNames.controls; track $index) {
-          <div class="flex gap-1">
-            <input
-              [formControl]="control"
-              fluid
-              pInputText
-              placeholder="مثال: غير محكوم"
-              type="text"
-            />
-            <p-button
-              (onClick)="onRemoveCustomRequest($index)"
-              icon="pi pi-trash"
-              outlined
-              severity="danger"
-            />
-          </div>
+        @for (control of form.controls.documents.controls; track $index) {
+          @if (control.controls.docType.value === 'special') {
+            <div class="flex gap-1">
+              <input
+                [formControl]="control.controls.name"
+                fluid
+                pInputText
+                placeholder="مثال: غير محكوم"
+                type="text"
+              />
+              <p-button
+                (onClick)="onRemoveCustomRequest($index)"
+                icon="pi pi-trash"
+                outlined
+                severity="danger"
+              />
+            </div>
+          }
         }
       </div>
       <p-button

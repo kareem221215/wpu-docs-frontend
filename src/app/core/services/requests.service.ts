@@ -5,10 +5,15 @@ import { RequestForm } from '../components/request-form/request-form';
 import { DocumentsHttpService } from '../http-services/documents.http-service';
 import { RequestsHttpService } from '../http-services/requests.http-service';
 import { IDocument } from '../interfaces/document.interface';
+import { IRequestDocumentCreate } from '../interfaces/request-document-create.interface';
 import { IRequest } from '../interfaces/request.interface';
 import { IStudent } from '../interfaces/student.interface';
 import { ConfirmService } from './confirm.service';
 import { ToastService } from './toast.service';
+
+const HEADER_TEXT = 'الطلاب الاعزاء، نذكركم بوجوب استكمال الوثائق التالية في مدة لاتتجاوز الاسبوع.';
+const FOOTER_TEXT = `مديرية شؤون الطلاب المركزية - الجامعة الوطنية الخاصة
+شكراَ لتعاونكم`;
 
 @Injectable({ providedIn: 'root' })
 export class RequestsService {
@@ -61,17 +66,18 @@ export class RequestsService {
     });
   }
 
-  send(student: IStudent, documentIds: number[], documentNames: string[]) {
+  send(student: IStudent, reqDocs: IRequestDocumentCreate[]) {
     this.#documentsHttpService.fetch$().subscribe((documents) => {
-      const documentNamesStr = this.#getDocumentNamesStr(documents, documentIds, documentNames);
+      const documentNamesStr = this.#getDocumentNamesStr(documents, reqDocs);
       const date = new Date().toLocaleDateString();
       const senderName = this.#authService.accessTokenPayload!.name;
-      const text = `الطلاب الاعزاء، نذكركم بوجوب استكمال الوثائق التالية في مدة لاتتجاوز الاسبوع.
+      const text = `${HEADER_TEXT}
 الطالب(ة) ${student.name}.
 الوثائق المطلوبة:
 ${documentNamesStr}
 التاريخ: ${date}
-صادر عن (${senderName}) - مديرية شؤون الطلاب المركزية - الجامعة الوطنية الخاصة - شكرا لتعاونكم`;
+صادر عن: ${senderName}
+${FOOTER_TEXT}`;
 
       if (student.phone) {
         window.open(`https://wa.me/${student.phone}?text=${encodeURIComponent(text)}`, '_blank');
@@ -79,11 +85,18 @@ ${documentNamesStr}
     });
   }
 
-  #getDocumentNamesStr(documents: IDocument[], documentIds: number[], documentNames: string[]) {
-    return documentIds
-      .map((docId) => documents.find((doc) => doc.documentId === docId)!.name)
-      .concat(documentNames)
-      .map((name, index) => `${index + 1}. ${name}`)
+  #getDocumentNamesStr(documents: IDocument[], reqDocs: IRequestDocumentCreate[]) {
+    return reqDocs
+      .reduce((acc: string[], { count, docType, documentId, name }, index) => {
+        const nameStr =
+          docType === 'regular'
+            ? documents.find((doc) => doc.documentId === documentId)!.name
+            : name!;
+
+        acc.push(`${index + 1} - ${nameStr} - عدد (${count})`);
+
+        return acc;
+      }, [])
       .join('\n');
   }
 }

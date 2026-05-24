@@ -44,11 +44,7 @@ export class RequestComponent implements OnInit {
   }
 
   send() {
-    this.#requestsService.send(
-      this.student()!,
-      [],
-      this.documents().map(({ name }) => name),
-    );
+    this.#requestsService.send(this.student()!, this.documents());
   }
 
   setNotified(evt: MouseEvent) {

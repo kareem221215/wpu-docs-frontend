@@ -6,6 +6,7 @@ import { IHttpFetchPayload } from '../../shared/interfaces/http-fetch-payload.in
 import { IHttpListResponse } from '../../shared/interfaces/http-list-response.interface';
 import { HttpService } from '../../shared/services/http.service';
 import { DOCS_SERVICE_URL_TOKEN } from '../../shared/tokens/docs-service-url.token';
+import { IRequestDocumentCreate } from '../interfaces/request-document-create.interface';
 import { IRequestDocument } from '../interfaces/request-document.interface';
 import { IRequest } from '../interfaces/request.interface';
 
@@ -90,7 +91,7 @@ export class RequestsHttpService {
     return this.#httpClient.post<void>(url, {});
   }
 
-  create$(data: { studentId: number; documentIds: number[]; documentNames: string[] }) {
+  create$(data: { studentId: number; documents: IRequestDocumentCreate[] }) {
     return this.#httpClient.post<void>(this.#baseUrl, data);
   }
 

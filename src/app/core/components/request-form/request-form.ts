@@ -10,11 +10,14 @@ import {
 } from '@angular/forms';
 import { AutoComplete, AutoCompleteCompleteEvent } from 'primeng/autocomplete';
 import { Button } from 'primeng/button';
+import { Checkbox } from 'primeng/checkbox';
 import { DynamicDialogRef } from 'primeng/dynamicdialog';
 import { IconField } from 'primeng/iconfield';
 import { InputIcon } from 'primeng/inputicon';
+import { InputNumber } from 'primeng/inputnumber';
 import { InputText } from 'primeng/inputtext';
-import { Listbox, ListboxChangeEvent } from 'primeng/listbox';
+import { Ripple } from 'primeng/ripple';
+import { map } from 'rxjs';
 import { DialogHeader } from '../../../shared/components/dialog-header/dialog-header';
 import { DocumentsHttpService } from '../../http-services/documents.http-service';
 import { RequestsHttpService } from '../../http-services/requests.http-service';
@@ -34,13 +37,15 @@ type IReqDocumentForm = {
   imports: [
     AutoComplete,
     Button,
+    Checkbox,
     DialogHeader,
+    FormsModule,
     IconField,
     InputIcon,
+    InputNumber,
     InputText,
-    Listbox,
     ReactiveFormsModule,
-    FormsModule,
+    Ripple,
   ],
   styles: ':host { display: contents; }',
 })
@@ -58,9 +63,14 @@ export class RequestForm implements OnInit {
   readonly loading = signal(false);
   readonly students = signal<IStudent[]>([]);
 
-  readonly documents = toSignal(this.#documentsHttpService.fetch$(), {
-    initialValue: [],
-  });
+  readonly documents = toSignal(
+    this.#documentsHttpService
+      .fetch$()
+      .pipe(map((docs) => docs.sort((a, b) => (a.name.length > b.name.length ? 1 : -1)))),
+    {
+      initialValue: [],
+    },
+  );
 
   readonly form = this.#fb.group({
     studentId: this.#fb.control(null as unknown as number, Validators.required),
@@ -99,22 +109,21 @@ export class RequestForm implements OnInit {
     );
   }
 
-  onDocumentSelectionChange(evt: ListboxChangeEvent) {
-    const specialGroups = this.form.controls.documents.controls.filter(
-      (group) => group.controls.docType.value === 'special',
-    );
+  onDocumentSelectionChange(documentId: number, evt: Event) {
+    const documentsArr = this.form.controls.documents;
+    const inputEl = evt.target as HTMLInputElement;
 
-    const regularGroups = (evt.value as number[]).map((id: number) =>
-      this.#buildReqDocumentForm({ count: 1, docType: 'regular', documentId: id, name: null }),
-    );
+    if (inputEl.checked) {
+      documentsArr.push(
+        this.#buildReqDocumentForm({ count: 1, docType: 'regular', documentId, name: null }),
+      );
+    } else {
+      const index = documentsArr.controls.findIndex(
+        (group) => group.controls.documentId.value === documentId,
+      );
 
-    this.form.setControl(
-      'documents',
-      this.#fb.array<FormGroup<IReqDocumentForm>>(
-        [...specialGroups, ...regularGroups],
-        [Validators.required, Validators.minLength(1)],
-      ),
-    );
+      documentsArr.removeAt(index);
+    }
   }
 
   onRemoveCustomRequest(index: number) {
@@ -144,6 +153,14 @@ export class RequestForm implements OnInit {
         this.loading.set(false);
       },
     });
+  }
+
+  getDocumentFormGroupById(documentId: number) {
+    const group = this.form.controls.documents.controls.find(
+      (group) => group.controls.documentId.value === documentId,
+    );
+
+    return group;
   }
 
   #buildReqDocumentForm({ count, docType, documentId, name }: IRequestDocumentCreate) {

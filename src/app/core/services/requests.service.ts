@@ -41,14 +41,14 @@ export class RequestsService {
 
   openFormDialog(student: IStudent) {
     this.#dialogService.open(RequestForm, {
+      closable: false,
       closeOnEscape: true,
       dismissableMask: true,
       draggable: false,
+      inputValues: { student },
       resizable: false,
       showHeader: false,
-      width: '48rem',
-      closable: false,
-      inputValues: { student },
+      width: '58rem',
     });
   }
 

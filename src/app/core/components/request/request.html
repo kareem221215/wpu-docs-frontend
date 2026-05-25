@@ -49,14 +49,12 @@
       <div
         class="bg-transparent shadow-md border border-zinc-200 p-2 px-4 rounded-lg flex gap-2 items-center"
       >
-        <!-- <div class="flex gap-4 items-center"> -->
-        <p-badge severity="secondary" [value]="$index + 1" />
+        <span class="font-medium">{{ $index + 1 }}.</span>
         <span class="font-medium">{{ doc.name }}</span>
-        <p-badge [value]="doc.count" size="small" />
+        <p-badge [value]="doc.count" />
         <!-- </div> -->
       </div>
     }
-    <!-- </div> -->
   </div>
 
   <div

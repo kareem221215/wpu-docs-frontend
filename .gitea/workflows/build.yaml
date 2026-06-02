@@ -32,8 +32,6 @@ jobs:
           context: .
           push: true
           tags: ${{ vars.REGISTRY_HOST }}/${{ gitea.repository_owner }}/${{ gitea.event.repository.name }}:latest
-          # cache-from: type=registry,ref=${{ vars.REGISTRY_HOST }}/${{ gitea.repository_owner }}/${{ gitea.event.repository.name }}:latest
-          # cache-to: type=inline
           cache-from: type=registry,ref=${{ vars.REGISTRY_HOST }}/${{ gitea.repository_owner }}/${{ gitea.event.repository.name }}:buildcache
           cache-to: type=registry,ref=${{ vars.REGISTRY_HOST }}/${{ gitea.repository_owner }}/${{ gitea.event.repository.name }}:buildcache,mode=max
 

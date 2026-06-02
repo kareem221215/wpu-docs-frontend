@@ -57,47 +57,74 @@
     }
   </div>
 
-  <div
-    class="bg-transparent shadow-md border border-zinc-200 p-2 px-4 rounded-lg flex gap-2 items-center"
-  >
-    <i class="pi pi-calendar"></i>
-    <span>تاريخ الإضافة:</span>
-    <span>
-      {{ request().createdAt.toLocaleDateString() }} -
-      {{ request().createdAt.toLocaleTimeString() }}
-    </span>
+  <div class="flex flex-col gap-2 shadow-md border border-zinc-200 py-2 px-4 rounded-lg">
+    <div class="flex gap-2 items-center">
+      <i class="pi pi-user"></i>
+      <span>أضيف بواسطة:</span>
+      <span>
+        {{ request().createdByName }}
+      </span>
+    </div>
+
+    <div class="flex gap-2 items-center">
+      <i class="pi pi-calendar"></i>
+      <span>تاريخ الإضافة:</span>
+      <span>
+        {{ request().createdAt.toLocaleDateString() }} -
+        {{ request().createdAt.toLocaleTimeString() }}
+      </span>
+    </div>
   </div>
 
-  <div
-    class="bg-transparent shadow-md border border-zinc-200 p-2 px-4 rounded-lg flex gap-2 items-center"
-  >
-    <i class="pi pi-calendar"></i>
-    <span>تاريخ الارسال:</span>
-
-    @if (request().notified) {
-      <span>
-        {{ request().notifiedAt!.toLocaleDateString() }} -
-        {{ request().notifiedAt!.toLocaleTimeString() }}
-      </span>
-    } @else {
-      لم يرسل بعد.
+  <div class="flex flex-col gap-2 shadow-md border border-zinc-200 py-2 px-4 rounded-lg">
+    @if (request().notifiedByName) {
+      <div class="flex gap-2 items-center">
+        <i class="pi pi-user"></i>
+        <span>أرسل بواسطة:</span>
+        <span>
+          {{ request().notifiedByName }}
+        </span>
+      </div>
     }
+
+    <div class="flex gap-2 items-center">
+      <i class="pi pi-calendar"></i>
+      <span>تاريخ الارسال:</span>
+
+      @if (request().notified) {
+        <span>
+          {{ request().notifiedAt!.toLocaleDateString() }} -
+          {{ request().notifiedAt!.toLocaleTimeString() }}
+        </span>
+      } @else {
+        لم يرسل بعد.
+      }
+    </div>
   </div>
 
-  <div
-    class="bg-transparent shadow-md border border-zinc-200 p-2 px-4 rounded-lg flex gap-2 items-center"
-  >
-    <i class="pi pi-calendar"></i>
-    <span>تاريخ الأرشفة:</span>
-
-    @if (request().archived) {
-      <span>
-        {{ request().archivedAt!.toLocaleDateString() }} -
-        {{ request().archivedAt!.toLocaleTimeString() }}
-      </span>
-    } @else {
-      لم يؤرشف بعد.
+  <div class="flex flex-col gap-2 shadow-md border border-zinc-200 py-2 px-4 rounded-lg">
+    @if (request().archivedByName) {
+      <div class="flex gap-2 items-center">
+        <i class="pi pi-user"></i>
+        <span>أرشف بواسطة:</span>
+        <span>
+          {{ request().archivedByName }}
+        </span>
+      </div>
     }
+    <div class="flex gap-2 items-center">
+      <i class="pi pi-calendar"></i>
+      <span>تاريخ الأرشفة:</span>
+
+      @if (request().archived) {
+        <span>
+          {{ request().archivedAt!.toLocaleDateString() }} -
+          {{ request().archivedAt!.toLocaleTimeString() }}
+        </span>
+      } @else {
+        لم يؤرشف بعد.
+      }
+    </div>
   </div>
   <hr />
   <div class="flex gap-2">

@@ -1,4 +1,4 @@
-FROM node:lts-slim AS build
+FROM node:24-alpine AS build
 
 WORKDIR /src
 
@@ -12,7 +12,7 @@ COPY . ./
 
 RUN ng build wpu-docs-frontend -c production
 
-FROM nginx:stable AS final
+FROM nginx:stable-alpine AS final
 
 COPY --from=build src/dist/wpu-docs-frontend/browser  /usr/share/nginx/html
 

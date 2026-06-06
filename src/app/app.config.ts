@@ -134,6 +134,7 @@ export const appConfig: ApplicationConfig = {
     {
       provide: USERS_SERVICE_URL_TOKEN,
       useValue: 'http://172.25.3.20/wpu-users/apis',
+      // useValue: 'http://localhost:3001/wpu-users/apis',
     },
     {
       provide: DOCS_SERVICE_URL_TOKEN,

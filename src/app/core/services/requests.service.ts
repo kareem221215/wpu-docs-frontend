@@ -104,10 +104,10 @@ ${FOOTER_TEXT}`;
       .reduce((acc: string[], { count, docType, documentId, name }, index) => {
         const nameStr =
           docType === 'regular'
-            ? documents.find((doc) => doc.documentId === documentId)!.name
+            ? `${documents.find((doc) => doc.documentId === documentId)!.name} - عدد (${count})`
             : name!;
 
-        acc.push(`${index + 1} - ${nameStr} - عدد (${count})`);
+        acc.push(`${index + 1} - ${nameStr}`);
 
         return acc;
       }, [])

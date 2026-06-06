@@ -85,6 +85,12 @@ export class RequestsHttpService {
     return this.#httpClient.post<void>(url, {});
   }
 
+  delete$(requestId: number) {
+    const url = [this.#baseUrl, requestId].join('/');
+
+    return this.#httpClient.delete<void>(url);
+  }
+
   notify$(requestId: number) {
     const url = [this.#baseUrl, requestId, 'notify'].join('/');
 

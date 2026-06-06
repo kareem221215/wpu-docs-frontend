@@ -46,6 +46,7 @@ export class RequestList {
 
   readonly colleges = toSignal(this.#collegesHttpService.fetch$(), { initialValue: [] });
   readonly isAdmin = toSignal(this.#authService.isAdmin$);
+  readonly isSuperAdmin = toSignal(this.#authService.isSuperAdmin$);
 
   readonly #search = {
     archived: undefined as boolean | undefined,
@@ -188,6 +189,12 @@ export class RequestList {
 
   setNotified(evt: MouseEvent, request: IRequest) {
     this.#requestsService.setNotified(evt, request).then(() => {
+      this.fetch();
+    });
+  }
+
+  delete(evt: MouseEvent, request: IRequest) {
+    this.#requestsService.delete(evt, request).then(() => {
       this.fetch();
     });
   }

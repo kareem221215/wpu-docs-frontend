@@ -31,7 +31,7 @@ export class RequestsService {
         () =>
           new Promise<void>((resolve) => {
             this.#requestsHttpService.archive$(request.requestId).subscribe(() => {
-              this.#toastService.success(`تمت أرشفة الطلب بنجاح`);
+              this.#toastService.success(`تمت أرشفة الطلب #${request.requestId} بنجاح`);
 
               resolve();
             });
@@ -55,10 +55,24 @@ export class RequestsService {
   setNotified(evt: MouseEvent, request: IRequest) {
     return new Promise<void>((resolve) => {
       this.#confirmService
-        .confirm(evt, `هل تم بالعفل ارسال الطلب #${request.requestId} عبر تطبيق Whatsapp؟`)
+        .confirm(evt, `هل تم بالفعل ارسال الطلب #${request.requestId} عبر تطبيق Whatsapp؟`)
         .then(() => {
           this.#requestsHttpService.notify$(request.requestId).subscribe(() => {
-            this.#toastService.success('تم حفظ الطلب كمرسل!');
+            this.#toastService.success(`تم حفظ الطلب #${request.requestId} كمرسل!`);
+
+            resolve();
+          });
+        });
+    });
+  }
+
+  delete(evt: MouseEvent, request: IRequest) {
+    return new Promise<void>((resolve) => {
+      this.#confirmService
+        .confirm(evt, `هل تريد بالفعل حذف الطلب #${request.requestId} نهائياً؟`)
+        .then(() => {
+          this.#requestsHttpService.delete$(request.requestId).subscribe(() => {
+            this.#toastService.success(`تم حذف الطلب #${request.requestId} بنجاح!`);
 
             resolve();
           });

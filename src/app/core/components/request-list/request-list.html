@@ -202,6 +202,16 @@
             class="shrink-0"
           />
         }
+
+        @if (isSuperAdmin()) {
+          <p-button
+            (click)="delete($event, request)"
+            icon="pi pi-trash"
+            label="حذف"
+            severity="danger"
+            size="small"
+          />
+        }
       </td>
     </tr>
   </ng-template>

@@ -12,6 +12,7 @@ export class AuthService {
   #accessTokenPayload$ = new BehaviorSubject<IAccessTokenPayload | null>(null);
 
   readonly adminRoles = Object.freeze([UserRoleEnum.ADMIN, UserRoleEnum.DOCS_ADMIN]);
+  readonly superAdminRoles = Object.freeze([UserRoleEnum.ADMIN]);
 
   get accessToken() {
     return this.#accessToken$.value;
@@ -22,13 +23,25 @@ export class AuthService {
   }
 
   get isAdmin() {
-    return this.#isAdmin(this.accessTokenPayload);
+    return this.#hasRoles(this.accessTokenPayload, this.adminRoles);
   }
 
   get isAdmin$() {
     return this.#accessTokenPayload$.pipe(
       map((accessTokenPayload) => {
-        return this.#isAdmin(accessTokenPayload);
+        return this.#hasRoles(accessTokenPayload, this.adminRoles);
+      }),
+    );
+  }
+
+  get isSuperAdmin() {
+    return this.#hasRoles(this.accessTokenPayload, this.superAdminRoles);
+  }
+
+  get isSuperAdmin$() {
+    return this.#accessTokenPayload$.pipe(
+      map((accessTokenPayload) => {
+        return this.#hasRoles(accessTokenPayload, this.superAdminRoles);
       }),
     );
   }
@@ -72,11 +85,11 @@ export class AuthService {
     this.#accessTokenPayload$.next(null);
   }
 
-  #isAdmin(accessTokenPayload: IAccessTokenPayload | null) {
+  #hasRoles(accessTokenPayload: IAccessTokenPayload | null, roles: readonly UserRoleEnum[]) {
     if (!accessTokenPayload) {
       return false;
     }
 
-    return accessTokenPayload.roles.some((role) => this.adminRoles.includes(role));
+    return accessTokenPayload.roles.some((role) => roles.includes(role));
   }
 }

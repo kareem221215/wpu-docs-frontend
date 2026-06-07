@@ -13,7 +13,7 @@ export class StudentsHttpService {
   readonly #httpClient = inject(HttpClient);
   readonly #httpService = inject(HttpService);
 
-  readonly #baseUrl = `${this.#docsServiceUrl}/students`;
+  readonly #baseUrl = `${this.#docsServiceUrl}/apis/students`;
 
   fetch$(payload: IHttpFetchPayload & { collegeIds?: number[] }) {
     let params = this.#httpService.fetchPayloadToParams(payload);

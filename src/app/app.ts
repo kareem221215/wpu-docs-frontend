@@ -5,6 +5,7 @@ import { ButtonDirective, ButtonIcon, ButtonLabel } from 'primeng/button';
 import { ConfirmPopup } from 'primeng/confirmpopup';
 import { Toast } from 'primeng/toast';
 import { AuthService } from './shared/services/auth.service';
+import { USERS_SERVICE_URL_TOKEN } from './shared/tokens/users-service-url.token';
 
 @Component({
   selector: 'app-root',
@@ -22,11 +23,12 @@ import { AuthService } from './shared/services/auth.service';
 })
 export class App {
   readonly #authService = inject(AuthService);
+  readonly #usersServiceUrl = inject<string>(USERS_SERVICE_URL_TOKEN);
 
   readonly isAuthed = toSignal(this.#authService.isAuthenticated$);
 
   getAuthHref(login: boolean) {
-    const baseUrl = `http://172.25.3.20/wpu-users?`;
+    const baseUrl = `${this.#usersServiceUrl}?`;
     const redirectParam = `redirect_to=${window.location.href}`;
 
     if (!login) {

@@ -12,7 +12,7 @@ export class CollegesHttpService {
   readonly #httpClient = inject(HttpClient);
   readonly #usersServiceUrl = inject<string>(USERS_SERVICE_URL_TOKEN);
 
-  readonly #baseUrl = `${this.#usersServiceUrl}/colleges`;
+  readonly #baseUrl = `${this.#usersServiceUrl}/apis/colleges`;
 
   fetch$() {
     if (!this.#authService.isAdmin) {

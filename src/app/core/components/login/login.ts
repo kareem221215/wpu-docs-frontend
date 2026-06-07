@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { ButtonDirective, ButtonIcon, ButtonLabel } from 'primeng/button';
 import { Card } from 'primeng/card';
+import { USERS_SERVICE_URL_TOKEN } from '../../../shared/tokens/users-service-url.token';
 
 @Component({
   selector: 'app-login',
@@ -8,7 +9,9 @@ import { Card } from 'primeng/card';
   imports: [Card, ButtonDirective, ButtonIcon, ButtonLabel],
 })
 export class Login {
+  readonly #usersServiceUrl = inject<string>(USERS_SERVICE_URL_TOKEN);
+
   getAuthHref() {
-    return `http://172.25.3.20/wpu-users?redirect_to=${window.location.href}`;
+    return `${this.#usersServiceUrl}?redirect_to=${window.location.href}`;
   }
 }

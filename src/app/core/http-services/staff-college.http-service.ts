@@ -8,7 +8,7 @@ export class StaffCollegeHttpService {
   readonly #docsServiceUrl = inject<string>(DOCS_SERVICE_URL_TOKEN);
   readonly #httpClient = inject(HttpClient);
 
-  readonly #baseUrl = `${this.#docsServiceUrl}/staff-college`;
+  readonly #baseUrl = `${this.#docsServiceUrl}/apis/staff-college`;
 
   create$(data: { collegeId: number; staffId: number }) {
     return this.#httpClient.post<void>(this.#baseUrl, data);

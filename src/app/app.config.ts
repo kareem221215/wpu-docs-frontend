@@ -133,13 +133,13 @@ export const appConfig: ApplicationConfig = {
     DialogService,
     {
       provide: USERS_SERVICE_URL_TOKEN,
-      useValue: 'http://172.25.3.20/wpu-users/apis',
-      // useValue: 'http://localhost:3001/wpu-users/apis',
+      useValue: 'http://172.25.3.20/wpu-users',
+      // useValue: 'http://localhost:3001/wpu-users',
     },
     {
       provide: DOCS_SERVICE_URL_TOKEN,
-      useValue: 'http://172.25.3.20/wpu-docs/apis',
-      // useValue: 'http://localhost:3000/wpu-docs/apis',
+      useValue: 'http://172.25.3.20/wpu-docs',
+      // useValue: 'http://localhost:3000/wpu-docs',
     },
   ],
 };

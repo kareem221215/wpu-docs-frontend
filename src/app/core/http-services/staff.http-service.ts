@@ -13,7 +13,7 @@ export class StaffHttpService {
   readonly #httpService = inject(HttpService);
   readonly #usersServiceUrl = inject<string>(USERS_SERVICE_URL_TOKEN);
 
-  readonly #baseUrl = `${this.#usersServiceUrl}/staff`;
+  readonly #baseUrl = `${this.#usersServiceUrl}/apis/staff`;
 
   fetch$(payload: IHttpFetchPayload) {
     const params = this.#httpService.fetchPayloadToParams(payload);

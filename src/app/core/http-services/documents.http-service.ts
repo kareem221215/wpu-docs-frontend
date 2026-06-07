@@ -9,7 +9,7 @@ export class DocumentsHttpService {
   readonly #docsServiceUrl = inject<string>(DOCS_SERVICE_URL_TOKEN);
   readonly #httpClient = inject(HttpClient);
 
-  readonly #baseUrl = `${this.#docsServiceUrl}/documents`;
+  readonly #baseUrl = `${this.#docsServiceUrl}/apis/documents`;
 
   fetch$() {
     return this.#httpClient.get<IDocument[]>(this.#baseUrl, {

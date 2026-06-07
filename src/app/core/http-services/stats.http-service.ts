@@ -8,7 +8,7 @@ export class StatsHttpService {
   readonly #docsServiceUrl = inject<string>(DOCS_SERVICE_URL_TOKEN);
   readonly #httpClient = inject(HttpClient);
 
-  readonly #baseUrl = `${this.#docsServiceUrl}/stats`;
+  readonly #baseUrl = `${this.#docsServiceUrl}/apis/stats`;
 
   fetch$() {
     return this.#httpClient.get<IStats>(this.#baseUrl);

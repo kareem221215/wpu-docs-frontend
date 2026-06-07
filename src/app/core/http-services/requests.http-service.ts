@@ -23,7 +23,7 @@ export class RequestsHttpService {
   readonly #httpClient = inject(HttpClient);
   readonly #httpService = inject(HttpService);
 
-  readonly #baseUrl = `${this.#docsServiceUrl}/requests`;
+  readonly #baseUrl = `${this.#docsServiceUrl}/apis/requests`;
 
   fetch$(payload: IHttpFetchPayload & IRequestsHttpFetchPayload) {
     const params = this.#handleRequestsHttpFetchPayload(

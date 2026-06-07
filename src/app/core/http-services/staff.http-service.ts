@@ -4,16 +4,16 @@ import { CACHE_HTTP_CONTEXT_TOKEN } from '../../shared/http-context-tokens/cache
 import { IHttpFetchPayload } from '../../shared/interfaces/http-fetch-payload.interface';
 import { IHttpListResponse } from '../../shared/interfaces/http-list-response.interface';
 import { HttpService } from '../../shared/services/http.service';
-import { USERS_SERVICE_URL_TOKEN } from '../../shared/tokens/users-service-url.token';
+import { USERS_APIS_SERVICE_URL_TOKEN } from '../../shared/tokens/users-apis-service-url.token';
 import { IStaff } from '../interfaces/staff.interface';
 
 @Injectable({ providedIn: 'root' })
 export class StaffHttpService {
   readonly #httpClient = inject(HttpClient);
   readonly #httpService = inject(HttpService);
-  readonly #usersServiceUrl = inject<string>(USERS_SERVICE_URL_TOKEN);
+  readonly #usersServiceUrl = inject<string>(USERS_APIS_SERVICE_URL_TOKEN);
 
-  readonly #baseUrl = `${this.#usersServiceUrl}/apis/staff`;
+  readonly #baseUrl = `${this.#usersServiceUrl}/staff`;
 
   fetch$(payload: IHttpFetchPayload) {
     const params = this.#httpService.fetchPayloadToParams(payload);

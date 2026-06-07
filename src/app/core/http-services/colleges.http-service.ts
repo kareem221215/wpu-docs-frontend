@@ -3,16 +3,16 @@ import { inject, Injectable } from '@angular/core';
 import { of } from 'rxjs';
 import { CACHE_HTTP_CONTEXT_TOKEN } from '../../shared/http-context-tokens/cache.http-context-token';
 import { AuthService } from '../../shared/services/auth.service';
-import { USERS_SERVICE_URL_TOKEN } from '../../shared/tokens/users-service-url.token';
+import { USERS_APIS_SERVICE_URL_TOKEN } from '../../shared/tokens/users-apis-service-url.token';
 import { ICollege } from '../interfaces/college.interface';
 
 @Injectable({ providedIn: 'root' })
 export class CollegesHttpService {
   readonly #authService = inject(AuthService);
   readonly #httpClient = inject(HttpClient);
-  readonly #usersServiceUrl = inject<string>(USERS_SERVICE_URL_TOKEN);
+  readonly #usersServiceUrl = inject<string>(USERS_APIS_SERVICE_URL_TOKEN);
 
-  readonly #baseUrl = `${this.#usersServiceUrl}/apis/colleges`;
+  readonly #baseUrl = `${this.#usersServiceUrl}/colleges`;
 
   fetch$() {
     if (!this.#authService.isAdmin) {

@@ -10,8 +10,9 @@ import { routes } from './app.routes';
 import { accessTokenInitilizer } from './shared/initilizers/access-token.initilizer';
 import { cacheInterceptor } from './shared/interceptors/cache.interceptor';
 import { jwtInterceptor } from './shared/interceptors/jwt.interceptor';
-import { DOCS_SERVICE_URL_TOKEN } from './shared/tokens/docs-service-url.token';
-import { USERS_SERVICE_URL_TOKEN } from './shared/tokens/users-service-url.token';
+import { DOCS_APIS_SERVICE_URL_TOKEN } from './shared/tokens/docs-apis-service-url.token';
+import { USERS_APIS_SERVICE_URL_TOKEN } from './shared/tokens/users-apis-service-url.token';
+import { USERS_FRONTEND_SERVICE_URL_TOKEN } from './shared/tokens/users-frontend-service-url.token';
 
 const MyPreset = definePreset(Aura, {
   semantic: {
@@ -132,12 +133,17 @@ export const appConfig: ApplicationConfig = {
     ConfirmationService,
     DialogService,
     {
-      provide: USERS_SERVICE_URL_TOKEN,
-      useValue: 'http://172.25.3.20/wpu-users',
-      // useValue: 'http://localhost:3001/wpu-users',
+      provide: USERS_APIS_SERVICE_URL_TOKEN,
+      useValue: 'http://172.25.3.20/wpu-users/apis',
+      // useValue: 'http://localhost:3001/wpu-users/apis',
     },
     {
-      provide: DOCS_SERVICE_URL_TOKEN,
+      provide: USERS_FRONTEND_SERVICE_URL_TOKEN,
+      useValue: 'http://172.25.3.20/wpu-users',
+      // useValue: 'http://localhost:4201/wpu-users',
+    },
+    {
+      provide: DOCS_APIS_SERVICE_URL_TOKEN,
       useValue: 'http://172.25.3.20/wpu-docs',
       // useValue: 'http://localhost:3000/wpu-docs',
     },

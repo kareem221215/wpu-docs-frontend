@@ -5,7 +5,7 @@ import { CACHE_HTTP_CONTEXT_TOKEN } from '../../shared/http-context-tokens/cache
 import { IHttpFetchPayload } from '../../shared/interfaces/http-fetch-payload.interface';
 import { IHttpListResponse } from '../../shared/interfaces/http-list-response.interface';
 import { HttpService } from '../../shared/services/http.service';
-import { DOCS_SERVICE_URL_TOKEN } from '../../shared/tokens/docs-service-url.token';
+import { DOCS_APIS_SERVICE_URL_TOKEN } from '../../shared/tokens/docs-apis-service-url.token';
 import { IRequestDocumentCreate } from '../interfaces/request-document-create.interface';
 import { IRequestDocument } from '../interfaces/request-document.interface';
 import { IRequest } from '../interfaces/request.interface';
@@ -19,11 +19,11 @@ interface IRequestsHttpFetchPayload {
 
 @Injectable({ providedIn: 'root' })
 export class RequestsHttpService {
-  readonly #docsServiceUrl = inject<string>(DOCS_SERVICE_URL_TOKEN);
+  readonly #docsServiceUrl = inject<string>(DOCS_APIS_SERVICE_URL_TOKEN);
   readonly #httpClient = inject(HttpClient);
   readonly #httpService = inject(HttpService);
 
-  readonly #baseUrl = `${this.#docsServiceUrl}/apis/requests`;
+  readonly #baseUrl = `${this.#docsServiceUrl}/requests`;
 
   fetch$(payload: IHttpFetchPayload & IRequestsHttpFetchPayload) {
     const params = this.#handleRequestsHttpFetchPayload(

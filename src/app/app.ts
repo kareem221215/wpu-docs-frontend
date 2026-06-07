@@ -5,7 +5,7 @@ import { ButtonDirective, ButtonIcon, ButtonLabel } from 'primeng/button';
 import { ConfirmPopup } from 'primeng/confirmpopup';
 import { Toast } from 'primeng/toast';
 import { AuthService } from './shared/services/auth.service';
-import { USERS_SERVICE_URL_TOKEN } from './shared/tokens/users-service-url.token';
+import { USERS_FRONTEND_SERVICE_URL_TOKEN } from './shared/tokens/users-frontend-service-url.token';
 
 @Component({
   selector: 'app-root',
@@ -23,7 +23,7 @@ import { USERS_SERVICE_URL_TOKEN } from './shared/tokens/users-service-url.token
 })
 export class App {
   readonly #authService = inject(AuthService);
-  readonly #usersServiceUrl = inject<string>(USERS_SERVICE_URL_TOKEN);
+  readonly #usersServiceUrl = inject<string>(USERS_FRONTEND_SERVICE_URL_TOKEN);
 
   readonly isAuthed = toSignal(this.#authService.isAuthenticated$);
 

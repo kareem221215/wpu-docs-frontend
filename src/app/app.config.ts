@@ -144,8 +144,8 @@ export const appConfig: ApplicationConfig = {
     },
     {
       provide: DOCS_APIS_SERVICE_URL_TOKEN,
-      useValue: 'http://172.25.3.20/wpu-docs',
-      // useValue: 'http://localhost:3000/wpu-docs',
+      useValue: 'http://172.25.3.20/wpu-docs/apis',
+      // useValue: 'http://localhost:3000/wpu-docs/apis',
     },
   ],
 };

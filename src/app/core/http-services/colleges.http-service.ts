@@ -10,9 +10,9 @@ import { ICollege } from '../interfaces/college.interface';
 export class CollegesHttpService {
   readonly #authService = inject(AuthService);
   readonly #httpClient = inject(HttpClient);
-  readonly #usersServiceUrl = inject<string>(USERS_APIS_SERVICE_URL_TOKEN);
+  readonly #usersApisServiceUrl = inject<string>(USERS_APIS_SERVICE_URL_TOKEN);
 
-  readonly #baseUrl = `${this.#usersServiceUrl}/colleges`;
+  readonly #baseUrl = `${this.#usersApisServiceUrl}/colleges`;
 
   fetch$() {
     if (!this.#authService.isAdmin) {

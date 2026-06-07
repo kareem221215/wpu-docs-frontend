@@ -9,11 +9,11 @@ import { IStudent } from '../interfaces/student.interface';
 
 @Injectable({ providedIn: 'root' })
 export class StudentsHttpService {
-  readonly #docsServiceUrl = inject<string>(DOCS_APIS_SERVICE_URL_TOKEN);
+  readonly #docsApisServiceUrl = inject<string>(DOCS_APIS_SERVICE_URL_TOKEN);
   readonly #httpClient = inject(HttpClient);
   readonly #httpService = inject(HttpService);
 
-  readonly #baseUrl = `${this.#docsServiceUrl}/students`;
+  readonly #baseUrl = `${this.#docsApisServiceUrl}/students`;
 
   fetch$(payload: IHttpFetchPayload & { collegeIds?: number[] }) {
     let params = this.#httpService.fetchPayloadToParams(payload);

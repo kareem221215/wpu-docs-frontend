@@ -9,9 +9,9 @@ import { USERS_FRONTEND_SERVICE_URL_TOKEN } from '../../../shared/tokens/users-f
   imports: [Card, ButtonDirective, ButtonIcon, ButtonLabel],
 })
 export class Login {
-  readonly #usersServiceUrl = inject<string>(USERS_FRONTEND_SERVICE_URL_TOKEN);
+  readonly #usersFrontendServiceUrl = inject<string>(USERS_FRONTEND_SERVICE_URL_TOKEN);
 
   getAuthHref() {
-    return `${this.#usersServiceUrl}?redirect_to=${window.location.href}`;
+    return `${this.#usersFrontendServiceUrl}/login?redirect_to=${window.location.href}`;
   }
 }

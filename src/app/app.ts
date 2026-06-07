@@ -23,12 +23,12 @@ import { USERS_FRONTEND_SERVICE_URL_TOKEN } from './shared/tokens/users-frontend
 })
 export class App {
   readonly #authService = inject(AuthService);
-  readonly #usersServiceUrl = inject<string>(USERS_FRONTEND_SERVICE_URL_TOKEN);
+  readonly #usersFrontendServiceUrl = inject<string>(USERS_FRONTEND_SERVICE_URL_TOKEN);
 
   readonly isAuthed = toSignal(this.#authService.isAuthenticated$);
 
   getAuthHref(login: boolean) {
-    const baseUrl = `${this.#usersServiceUrl}?`;
+    const baseUrl = `${this.#usersFrontendServiceUrl}/login?`;
     const redirectParam = `redirect_to=${window.location.href}`;
 
     if (!login) {

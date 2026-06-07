@@ -11,9 +11,9 @@ import { IStaff } from '../interfaces/staff.interface';
 export class StaffHttpService {
   readonly #httpClient = inject(HttpClient);
   readonly #httpService = inject(HttpService);
-  readonly #usersServiceUrl = inject<string>(USERS_APIS_SERVICE_URL_TOKEN);
+  readonly #usersApisServiceUrl = inject<string>(USERS_APIS_SERVICE_URL_TOKEN);
 
-  readonly #baseUrl = `${this.#usersServiceUrl}/staff`;
+  readonly #baseUrl = `${this.#usersApisServiceUrl}/staff`;
 
   fetch$(payload: IHttpFetchPayload) {
     const params = this.#httpService.fetchPayloadToParams(payload);

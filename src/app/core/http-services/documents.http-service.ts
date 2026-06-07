@@ -6,10 +6,10 @@ import { IDocument } from '../interfaces/document.interface';
 
 @Injectable({ providedIn: 'root' })
 export class DocumentsHttpService {
-  readonly #docsServiceUrl = inject<string>(DOCS_APIS_SERVICE_URL_TOKEN);
+  readonly #docsApisServiceUrl = inject<string>(DOCS_APIS_SERVICE_URL_TOKEN);
   readonly #httpClient = inject(HttpClient);
 
-  readonly #baseUrl = `${this.#docsServiceUrl}/documents`;
+  readonly #baseUrl = `${this.#docsApisServiceUrl}/documents`;
 
   fetch$() {
     return this.#httpClient.get<IDocument[]>(this.#baseUrl, {

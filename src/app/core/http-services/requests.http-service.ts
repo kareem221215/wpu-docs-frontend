@@ -19,11 +19,11 @@ interface IRequestsHttpFetchPayload {
 
 @Injectable({ providedIn: 'root' })
 export class RequestsHttpService {
-  readonly #docsServiceUrl = inject<string>(DOCS_APIS_SERVICE_URL_TOKEN);
+  readonly #docsApisServiceUrl = inject<string>(DOCS_APIS_SERVICE_URL_TOKEN);
   readonly #httpClient = inject(HttpClient);
   readonly #httpService = inject(HttpService);
 
-  readonly #baseUrl = `${this.#docsServiceUrl}/requests`;
+  readonly #baseUrl = `${this.#docsApisServiceUrl}/requests`;
 
   fetch$(payload: IHttpFetchPayload & IRequestsHttpFetchPayload) {
     const params = this.#handleRequestsHttpFetchPayload(

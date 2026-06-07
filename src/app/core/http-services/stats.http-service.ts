@@ -5,10 +5,10 @@ import { IStats } from '../interfaces/stats.interface';
 
 @Injectable({ providedIn: 'root' })
 export class StatsHttpService {
-  readonly #docsServiceUrl = inject<string>(DOCS_APIS_SERVICE_URL_TOKEN);
+  readonly #docsApisServiceUrl = inject<string>(DOCS_APIS_SERVICE_URL_TOKEN);
   readonly #httpClient = inject(HttpClient);
 
-  readonly #baseUrl = `${this.#docsServiceUrl}/stats`;
+  readonly #baseUrl = `${this.#docsApisServiceUrl}/stats`;
 
   fetch$() {
     return this.#httpClient.get<IStats>(this.#baseUrl);

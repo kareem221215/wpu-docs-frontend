@@ -19,7 +19,7 @@ interface IRequestsHttpFetchPayload {
 
 @Injectable({ providedIn: 'root' })
 export class RequestsHttpService {
-  readonly #docsApisServiceUrl = inject<string>(DOCS_APIS_SERVICE_URL_TOKEN);
+  readonly #docsApisServiceUrl = inject(DOCS_APIS_SERVICE_URL_TOKEN);
   readonly #httpClient = inject(HttpClient);
   readonly #httpService = inject(HttpService);
 

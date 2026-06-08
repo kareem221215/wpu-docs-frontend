@@ -5,7 +5,7 @@ import { IStaffCollege } from '../interfaces/staff-college.interface';
 
 @Injectable({ providedIn: 'root' })
 export class StaffCollegeHttpService {
-  readonly #docsApisServiceUrl = inject<string>(DOCS_APIS_SERVICE_URL_TOKEN);
+  readonly #docsApisServiceUrl = inject(DOCS_APIS_SERVICE_URL_TOKEN);
   readonly #httpClient = inject(HttpClient);
 
   readonly #baseUrl = `${this.#docsApisServiceUrl}/staff-college`;

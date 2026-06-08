@@ -1,22 +1,11 @@
 import { inject, provideAppInitializer } from '@angular/core';
 import { AuthService } from '../services/auth.service';
-
-const takeoutParam = (searchParams: URLSearchParams, param: string) => {
-  searchParams.delete(param);
-
-  const url = new URL(window.location.href.replace(/\?.+/, ''));
-
-  if (searchParams.size) {
-    url.search += `?${searchParams.toString()}`;
-  }
-
-  return window.location.replace(url.toString());
-};
+import { USERS_FRONTEND_SERVICE_URL_TOKEN } from '../tokens/users-frontend-service-url.token';
 
 export const accessTokenInitilizer = provideAppInitializer(() => {
   const authService = inject(AuthService);
-
-  const queryParams = URL.parse(window.location.href)!.searchParams;
+  const originUrl = URL.parse(window.location.href)!;
+  const usersFrontendServiceUrl = inject(USERS_FRONTEND_SERVICE_URL_TOKEN);
 
   authService.restoreAccessToken();
 
@@ -24,13 +13,24 @@ export const accessTokenInitilizer = provideAppInitializer(() => {
     return;
   }
 
-  const accessToken = queryParams.get('access_token');
+  const accessToken = originUrl.searchParams.get('access_token');
 
-  if (!accessToken) {
-    return;
+  if (accessToken) {
+    authService.storeAccessToken(accessToken);
+
+    originUrl.searchParams.delete('access_token');
+    originUrl.searchParams.delete('checked');
+
+    return window.location.replace(originUrl);
   }
 
-  authService.storeAccessToken(accessToken);
+  const checked = originUrl.searchParams.get('checked') === 'true';
 
-  takeoutParam(queryParams, 'access_token');
+  if (!checked) {
+    const url = new URL(usersFrontendServiceUrl);
+    url.searchParams.append('action', 'check');
+    url.searchParams.append('redirect_to', window.location.href);
+
+    window.location.replace(url);
+  }
 });

@@ -11,7 +11,7 @@ import { IStaff } from '../interfaces/staff.interface';
 export class StaffHttpService {
   readonly #httpClient = inject(HttpClient);
   readonly #httpService = inject(HttpService);
-  readonly #usersApisServiceUrl = inject<string>(USERS_APIS_SERVICE_URL_TOKEN);
+  readonly #usersApisServiceUrl = inject(USERS_APIS_SERVICE_URL_TOKEN);
 
   readonly #baseUrl = `${this.#usersApisServiceUrl}/staff`;
 

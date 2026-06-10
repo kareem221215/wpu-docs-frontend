@@ -5,7 +5,7 @@ import { ButtonDirective, ButtonIcon, ButtonLabel } from 'primeng/button';
 import { ConfirmPopup } from 'primeng/confirmpopup';
 import { Toast } from 'primeng/toast';
 import { AuthService } from './shared/services/auth.service';
-import { USERS_FRONTEND_SERVICE_URL_TOKEN } from './shared/tokens/users-frontend-service-url.token';
+import { GATE_FRONTEND_SERVICE_URL_TOKEN } from './shared/tokens/gate-frontend-service-url.token';
 
 @Component({
   selector: 'app-root',
@@ -23,12 +23,12 @@ import { USERS_FRONTEND_SERVICE_URL_TOKEN } from './shared/tokens/users-frontend
 })
 export class App {
   readonly #authService = inject(AuthService);
-  readonly #usersFrontendServiceUrl = inject(USERS_FRONTEND_SERVICE_URL_TOKEN);
+  readonly #gateFrontendServiceUrl = inject(GATE_FRONTEND_SERVICE_URL_TOKEN);
 
   readonly isAuthed = toSignal(this.#authService.isAuthenticated$);
 
   getAuthHref(login: boolean) {
-    const url = new URL(`${this.#usersFrontendServiceUrl}`);
+    const url = new URL(`${this.#gateFrontendServiceUrl}`);
     url.searchParams.append('action', login ? 'login' : 'logout');
     url.searchParams.append('redirect_to', window.location.href);
 

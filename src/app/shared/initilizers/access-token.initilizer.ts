@@ -1,11 +1,11 @@
 import { inject, provideAppInitializer } from '@angular/core';
 import { AuthService } from '../services/auth.service';
-import { USERS_FRONTEND_SERVICE_URL_TOKEN } from '../tokens/users-frontend-service-url.token';
+import { GATE_FRONTEND_SERVICE_URL_TOKEN } from '../tokens/gate-frontend-service-url.token';
 
 export const accessTokenInitilizer = provideAppInitializer(() => {
   const authService = inject(AuthService);
+  const gateFrontendServiceUrl = inject(GATE_FRONTEND_SERVICE_URL_TOKEN);
   const originUrl = URL.parse(window.location.href)!;
-  const usersFrontendServiceUrl = inject(USERS_FRONTEND_SERVICE_URL_TOKEN);
 
   authService.restoreAccessToken();
 
@@ -27,7 +27,7 @@ export const accessTokenInitilizer = provideAppInitializer(() => {
   const checked = originUrl.searchParams.get('checked') === 'true';
 
   if (!checked) {
-    const url = new URL(usersFrontendServiceUrl);
+    const url = new URL(gateFrontendServiceUrl);
     url.searchParams.append('action', 'check');
     url.searchParams.append('redirect_to', window.location.href);
 

@@ -134,8 +134,8 @@ export const appConfig: ApplicationConfig = {
     DialogService,
     {
       provide: GATE_APIS_SERVICE_URL_TOKEN,
-      useValue: 'http://172.25.3.20/wpu-users/apis',
-      // useValue: 'http://localhost:3001/wpu-users/apis',
+      useValue: 'http://172.25.3.20/wpu-gate/apis',
+      // useValue: 'http://localhost:3001/wpu-gate/apis',
     },
     {
       provide: GATE_FRONTEND_SERVICE_URL_TOKEN,

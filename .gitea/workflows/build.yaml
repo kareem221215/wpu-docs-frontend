@@ -35,6 +35,10 @@ jobs:
           cache-from: type=registry,ref=${{ vars.REGISTRY_HOST }}/${{ gitea.repository_owner }}/${{ gitea.event.repository.name }}:buildcache
           cache-to: type=registry,ref=${{ vars.REGISTRY_HOST }}/${{ gitea.repository_owner }}/${{ gitea.event.repository.name }}:buildcache,mode=max
 
+  Deploy:
+    runs-on: ubuntu-latest
+    needs: Build
+    steps:
       - name: Pull Image
         run: |
           docker pull ${{ vars.REGISTRY_HOST }}/${{ gitea.repository_owner }}/${{ gitea.event.repository.name }}:latest

@@ -80,6 +80,7 @@ export class AuthService {
 
   resetAccessToken() {
     window.sessionStorage.removeItem(accessTokenStorageToken);
+    window.localStorage.removeItem(accessTokenStorageToken);
 
     this.#accessToken$.next(null);
     this.#accessTokenPayload$.next(null);

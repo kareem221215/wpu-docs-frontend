@@ -5,7 +5,7 @@ import { GATE_FRONTEND_SERVICE_URL_TOKEN } from '../tokens/gate-frontend-service
 export const accessTokenInitilizer = provideAppInitializer(() => {
   const authService = inject(AuthService);
   const gateFrontendServiceUrl = inject(GATE_FRONTEND_SERVICE_URL_TOKEN);
-  const originUrl = URL.parse(window.location.href)!;
+  const originUrl = new URL(window.location.href);
 
   authService.restoreAccessToken();
 

@@ -20,7 +20,7 @@ export const authGuard: (shouldBeAuthenticated: boolean) => CanActivateFn =
 
     const queryParams: Record<string, string> = {};
 
-    URL.parse(window.location.href)?.searchParams.forEach((val, key) => {
+    new URL(window.location.href).searchParams.forEach((val, key) => {
       queryParams[key] = val;
     });
 
